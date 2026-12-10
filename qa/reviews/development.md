@@ -22,3 +22,7 @@ Frame strips showed the rat sliding upright after a kick. A damped recoil folds 
 ### 06 · Throw arc and the second impact
 
 Before, the rat flew in a standing pose and a chair collision swallowed most of its momentum. Added centre-of-body tumble, planted shadow and landing squash. In the seeded throw the chair broke at release and the second rat was hit by frame 33 versus 53. Keep the heavy landing; stage a better chair position later to give both impacts room.
+
+### 07 · The second racketeer takes the long way
+
+Two rats converged into one outline and shared a windup. A rear attacker now crosses the open lane around the leader, giving the player a choice to intercept or reposition. Frame 60 shows two distinct silhouettes, and the same stationary control still lost eight HP. Next: make the first rat's windup readable without relying on a color change.

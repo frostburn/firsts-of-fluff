@@ -270,6 +270,7 @@ class Belt {
     const braced =
       e.wind > 0 && (e.max >= 300 || (e.type === "bulldog" && force < 200));
     if (!braced) e.wind = 0;
+    e.flank = null;
     e.impactAge = 0;
     e.impactSize = braced ? 0.34 : force > 200 ? 1 : 0.60;
     e.impactDir = dir;
@@ -497,7 +498,7 @@ class Belt {
       : e.type === "cotton"
         ? 134
         : 88;
-    if (Math.abs(dx) < reach && Math.abs(dy) < 29 && e.cd <= 0) {
+    if (!e.flank && Math.abs(dx) < reach && Math.abs(dy) < 29 && e.cd <= 0) {
       e.wind =
         e.type === "clown"
           ? 0.85
@@ -507,6 +508,21 @@ class Belt {
               ? 0.44
               : 0.51;
       e.maxWind = e.wind;
+      return;
+    }
+    // A second fighter circles via the open lane while the first occupies the front.
+    const partner = this.enemies.find(other => other !== e && other.hp > 0 &&
+      !other.flank && Math.sign(other.x - t.x) === Math.sign(e.x - t.x) &&
+      Math.abs(other.x - t.x) + 8 < Math.abs(dx) && Math.abs(other.x - e.x) < 105);
+    if (!e.flank && partner && Math.abs(dx) < 230 && !huntsPatch && e.max < 300)
+      e.flank = { side: Math.sign(e.x - t.x) || 1, lane: t.y > 580 ? -1 : 1 };
+    if (e.flank) {
+      const fx = FO.clamp(t.x - e.flank.side * 100, 34, this.limit() - 10);
+      const fy = FO.clamp(t.y + e.flank.lane * 64, 508, 658);
+      e.y += FO.clamp(fy - e.y, -85 * dt, 85 * dt);
+      e.x += FO.clamp(fx - e.x, -e.speed * dt, e.speed * dt);
+      e.walk = true;
+      if (Math.abs(fx - e.x) < 10 || e.stun > 0) e.flank = null;
       return;
     }
     const moveX = Math.abs(dx) > reach * 0.68 ? Math.sign(dx) : 0;
