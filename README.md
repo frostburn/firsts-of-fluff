@@ -23,7 +23,7 @@ The game saves at each encounter when the browser permits local storage. **Conti
 
 ## Source and build
 
-The source distribution includes the game, final art assets, automated tests, packaging script, design document and progress ledger. Edit the HTML, CSS and JavaScript directly. The runtime has no build-time dependencies.
+The source distribution includes the game, final art assets, automated tests and packaging script. Edit the HTML, CSS and JavaScript directly. The runtime has no build-time dependencies.
 
 - **src/campaign.js** contains enemies, stage layouts, inputs and dialogue.
 - **src/engine.js** runs the 60 Hz simulation, movement, AI, combat and progression.

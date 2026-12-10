@@ -40,7 +40,7 @@ def write_zip(edition, contents):
 
 runtime = {"index.html": portable_html(), "LICENSE": (root / "LICENSE").read_bytes(),
            "FONT-LICENSE": (root / "assets/FONT-LICENSE").read_bytes()}
-files = [root / name for name in ("index.html", "style.css", "LICENSE", "README.md", "DESIGN.md", "PROGRESS.md")]
+files = [root / name for name in ("index.html", "style.css", "LICENSE", "README.md", ".gitignore")]
 for directory in ("assets", "src", "tests", "scripts"):
     files.extend(p for p in (root / directory).iterdir() if p.is_file())
 write_zip("browser", runtime)
