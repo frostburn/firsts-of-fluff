@@ -154,7 +154,10 @@ class Belt {
       return;
     }
     if (a === "dodge") {
-      p.inv = 0.46;
+      const length = Math.hypot(p.inputX, p.inputY) || 1;
+      p.dashX = (p.inputX || (p.inputY ? 0 : p.face)) / length;
+      p.dashY = (p.inputY || 0) / length;
+      p.inv = 0.25;
       p.dash = 0.25;
       p.cd = 0.55;
       this.pose("walk", 0.3);
@@ -513,7 +516,9 @@ class Belt {
     let dx = Number(keys.has("right")) - Number(keys.has("left")),
       dy = Number(keys.has("down")) - Number(keys.has("up"));
     p.walk = !!(dx || dy);
-    if (dx) p.face = dx;
+    p.inputX = dx;
+    p.inputY = dy;
+    if (dx && !(p.dash > 0)) p.face = dx;
     const speed =
       (this.carry ? 165 : this.holding ? 115 : 252) *
       (p.poseTime > 0 && p.pose !== "walk" ? 0.34 : 1);
@@ -525,7 +530,10 @@ class Belt {
     p.stride = (p.stride || 0) + Math.hypot(p.vx, p.vy) * dt / 19;
     if (p.dash > 0) {
       p.dash -= dt;
-      p.x += p.face * 515 * dt;
+      const drive = 295 + 520 * Math.max(0, p.dash) / 0.25;
+      p.x += p.dashX * drive * dt;
+      p.y += p.dashY * drive * 0.67 * dt;
+      p.vx = p.vy = 0;
     }
     p.x = FO.clamp(p.x + dt * p.vx, 28, this.limit());
     p.y = FO.clamp(p.y + dt * p.vy, 505, 661);

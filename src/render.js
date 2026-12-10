@@ -328,6 +328,8 @@ class PuppetStage {
     const stride = p.stride || 0;
     const gait = p.pose === "idle" ? Math.min(1, Math.hypot(p.vx || 0, p.vy || 0) / 230) : 0;
     if (name === "idle" && gait > 0.36 && Math.cos(stride) > -0.25) name = "walk";
+    const tuck = p.dash > 0 ? Math.sin(Math.PI * Math.max(0, 1 - p.dash / 0.25)) : 0;
+    if (p.dash > 0) name = "idle";
     const bob =
       p.walk && p.pose === "idle"
         ? Math.abs(Math.sin(stride)) * 5 * gait
@@ -339,8 +341,8 @@ class PuppetStage {
       h,
       p.face,
       p.dash > 0 ? 0.16 : gait * (0.035 + 0.026 * Math.cos(stride)),
-      1 + gait * Math.cos(2 * stride) * 0.027,
-      bob,
+      1 + gait * Math.cos(2 * stride) * 0.027 + tuck * 0.22,
+      bob + tuck * 5,
       p.inv > 0 && p.pose === "hurt" ? 0.75 : 1,
     );
     if (g.carry)
