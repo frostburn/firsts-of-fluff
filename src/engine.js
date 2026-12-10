@@ -276,7 +276,7 @@ class Belt {
     e.impactDir = dir;
     e.stun = (force > 200 ? 0.43 : 0.24) * (e.max >= 90 ? 0.68 : 1);
     e.slide = dir * force * (e.max >= 90 ? 0.68 : 1);
-    e.cd = Math.max(e.cd, 0.4);
+    if (e.max < 300) e.cd = Math.max(e.cd, 0.4);
     if (braced) {
       e.stun = 0;
       e.slide *= 0.12;
@@ -428,7 +428,8 @@ class Belt {
       e.dead -= dt;
       return;
     }
-    if (e.stun > 0 || e.flight > 0) return;
+    e.recovery = Math.max(0, (e.recovery || 0) - dt);
+    if (e.stun > 0 || e.flight > 0 || e.recovery > 0) return;
     const p = this.p,
       guard = this.escort;
     const huntsPatch =
@@ -472,7 +473,7 @@ class Belt {
         const rush = ["bunny", "rabbit", "monkey"].includes(e.type);
         if (rush)
           e.x = FO.clamp(
-            e.x + e.face * (e.type === "bunny" ? 95 : 58),
+            e.x + e.face * Math.min(e.type === "bunny" ? 95 : 58, e.aimDistance),
             25,
             this.limit(),
           );
@@ -484,10 +485,11 @@ class Belt {
           this.hurt(t, e.power + (e.phase || 0) * 2, e.face);
         e.cd =
           e.type === "bunny"
-            ? 0.48
+            ? 0.85
             : e.type === "cotton"
-              ? 0.61
+              ? 0.95
               : 0.75 + Math.random() * 0.55;
+        e.recovery = e.max >= 300 ? 0.36 : 0.16;
         this.sound("swing");
       }
       return;
@@ -507,6 +509,7 @@ class Belt {
             : e.type === "bunny"
               ? 0.44
               : 0.51;
+      e.aimDistance = Math.max(12, Math.abs(dx) - 48);
       e.maxWind = e.wind;
       this.sound(e.max >= 90 ? "strain" : "windup");
       return;

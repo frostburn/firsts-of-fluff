@@ -30,3 +30,7 @@ Two rats converged into one outline and shared a windup. A rear attacker now cro
 ### 08 · Show the direction and time of a threat
 
 The old ring was identical at frames 1 and 31. The rat now gathers into its shoulder while a stitched line fills along the committed direction; heavier enemies have a lower cloth-pull cue. Stationary control still takes eight damage at the same time. Next: let bosses reach those windups.
+
+### 09 · A boss can answer pressure
+
+Removing the boss cooldown reset initially produced rushes that sailed behind a stationary target. Rejected that result. Locking travel distance during the tell left Bear at 64 HP after 225 jab frames, versus 100 before, with unchanged boss health. Bunny can be punished in grounded recovery. Next: make a narrowly timed evade lead into an intentional reply.

@@ -417,5 +417,42 @@
         30
       ]
     ]
+  },
+  "slip": {
+    "setup": "g.enemies=g.enemies.slice(0,1);Object.assign(g.enemies[0],{x:441,stun:0,cd:0,hp:80,max:80})",
+    "steps": [
+      [
+        "",
+        22
+      ],
+      [
+        "",
+        4
+      ],
+      [
+        "Space",
+        3
+      ],
+      [
+        "",
+        9
+      ],
+      [
+        "",
+        8
+      ],
+      [
+        "a j",
+        5
+      ],
+      [
+        "",
+        9
+      ],
+      [
+        "",
+        9
+      ]
+    ]
   }
 }
