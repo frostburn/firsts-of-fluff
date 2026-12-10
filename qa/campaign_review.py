@@ -3,6 +3,7 @@
 import argparse
 import contextlib
 import functools
+import hashlib
 import json
 import os
 import threading
@@ -207,7 +208,20 @@ def start_campaign(browser, url, seed, start):
     return ctx, page, errors
 
 
-def run(browser, url, out, style, seed, max_ticks, capture, start, end):
+def build_fingerprint(root):
+    """Fingerprint exactly the served game files without including QA outputs."""
+    digest = hashlib.sha256()
+    paths = [root / "index.html", root / "style.css"]
+    for folder in ("src", "assets"):
+        paths.extend(path for path in (root / folder).rglob("*") if path.is_file())
+    for path in sorted(paths):
+        if path.is_file():
+            digest.update(path.relative_to(root).as_posix().encode() + b"\0")
+            digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def run(browser, url, out, style, seed, max_ticks, capture, start, end, fingerprint):
     out.mkdir(parents=True, exist_ok=True)
     ctx, page, errors = start_campaign(browser, url, seed, start)
     held = set()
@@ -329,6 +343,7 @@ def run(browser, url, out, style, seed, max_ticks, capture, start, end):
         "final_mode": mode,
         "viewport": [960, 540],
         "input_sample_frames": 8,
+        "game_files_sha256": fingerprint,
     }
     if not completed:
         page.screenshot(path=str(out / "failure.jpg"), type="jpeg", quality=80)
@@ -362,6 +377,7 @@ def main():
     args = parser.parse_args()
     if args.max_ticks < 1:
         parser.error("--max-ticks must be positive")
+    fingerprint = None if args.url else build_fingerprint(args.root)
     passed = True
     with serve(args.root) as local, sync_playwright() as pw:
         browser = pw.chromium.launch(
@@ -380,6 +396,7 @@ def main():
                     args.capture,
                     args.start,
                     args.end,
+                    fingerprint,
                 )
         browser.close()
     raise SystemExit(0 if passed else 1)
