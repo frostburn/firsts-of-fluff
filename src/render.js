@@ -1,0 +1,416 @@
+"use strict";
+class PuppetStage {
+  constructor(canvas, art) {
+    this.canvas = canvas;
+    this.c = canvas.getContext("2d");
+    this.art = art;
+  }
+  paint(g) {
+    const c = this.c,
+      canvas = this.canvas,
+      rect = canvas.getBoundingClientRect();
+    const width = Math.max(
+      575,
+      Math.min(1650, (720 * rect.width) / Math.max(1, rect.height)),
+    );
+    const dpr = Math.min(1.75, window.devicePixelRatio || 1);
+    const w = Math.round(rect.width * dpr),
+      h = Math.round(rect.height * dpr);
+    if (!w || !h) return;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    c.setTransform(w / width, 0, 0, h / 720, 0, 0);
+    c.clearRect(0, 0, width, 720);
+    const cam = FO.clamp(g.camera - width * 0.35, 0, 2220 - width);
+    c.save();
+    if (
+      g.shake > 0 &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      c.translate(
+        Math.sin(g.time * 124) * g.shake,
+        Math.cos(g.time * 143) * g.shake * 0.46,
+      );
+    const bg = this.art[g.revolt || g.uprising ? "uprising" : g.data.bg],
+      split = Math.round(
+        bg.height *
+          [0.733, 0.683, 0.645, 0.704, 0.67][
+            g.revolt || g.uprising ? 4 : g.stage === 4 ? 3 : g.stage
+          ],
+      );
+    c.drawImage(bg, 0, 0, bg.width, split, -cam * 0.65 - 2, -2, 2224, 491);
+    c.drawImage(
+      bg,
+      0,
+      split,
+      bg.width,
+      bg.height - split,
+      -cam * 0.65 - 2,
+      488,
+      2224,
+      235,
+    );
+    const tint = c.createLinearGradient(0, 0, 0, 720);
+    tint.addColorStop(0, "rgba(9,11,11,.2)");
+    tint.addColorStop(0.55, "rgba(9,11,11,0)");
+    tint.addColorStop(1, "rgba(6,10,10,.34)");
+    c.fillStyle = tint;
+    c.fillRect(0, 0, width, 720);
+    c.translate(-cam, 0);
+    if (g.stage >= 3) for (const x of [1000, 1710]) this.zone(g, x, 552);
+    if (g.revolt || g.uprising) {
+      for (let i = 0; i < 5; i++)
+        this.figure(
+          ["velvet-strike", "rat", "clown", "patch", "rabbit"][i],
+          g.p.x - 250 + i * 95,
+          492 + Math.sin(g.time * 4 + i) * 3,
+          95 + (i % 2) * 18,
+          i % 2 ? 1 : -1,
+        );
+    }
+    for (const ring of g.hoops) {
+      c.strokeStyle = "rgba(245,204,148," + (1 - ring.t / 0.75) + ")";
+      c.lineWidth = 5;
+      c.beginPath();
+      c.ellipse(ring.x, ring.y, ring.t * 300, ring.t * 143, 0, 0, Math.PI * 2);
+      c.stroke();
+    }
+    const layer = [];
+    if (g.stage === 3 && !g.carry) {
+      c.strokeStyle = "#4b4539";
+      c.lineWidth = 3;
+      c.beginPath();
+      c.moveTo(1630, 400);
+      c.lineTo(1840, 420);
+      c.lineTo(1980, 407);
+      c.stroke();
+      layer.push([502, () => this.figure("brother", 1830, 508, 97, 1)]);
+    }
+    for (const o of g.props) {
+      if (o.hp <= 0) {
+        if (o.escape > 0)
+          layer.push([
+            o.y,
+            () =>
+              this.figure(
+                "bear",
+                o.x - (1.2 - o.escape) * 184,
+                o.y - 18,
+                90,
+                -1,
+              ),
+          ]);
+        continue;
+      }
+      layer.push([
+        o.y,
+        () => {
+          const size = {
+            window: 200,
+            cage: 153,
+            chair: 112,
+            press: 219,
+            washer: 131,
+            crate: 76,
+          }[o.type];
+          this.figure(
+            o.type,
+            o.x + (o.flash ? Math.sin(o.flash * 80) * 3 : 0),
+            o.y,
+            size,
+            1,
+          );
+          if (o.type === "washer" && g.time % 4.5 > 2.1 && g.time % 4.5 < 3.1)
+            this.label("SPIN CYCLE", o.x, o.y - size - 15, "#ed936f");
+          if (o.type === "cage" || (o.type === "press" && g.revolt))
+            this.label(
+              o.type === "cage" ? "BREAK LOCK" : "DESTROY",
+              o.x,
+              o.y - size - 15,
+              "#f1cb85",
+            );
+        },
+      ]);
+    }
+    for (const d of g.drops) layer.push([d.y, () => this.pickup(d, g.time)]);
+    for (const e of g.enemies) layer.push([e.y, () => this.enemy(e, g)]);
+    if (g.stage === 1 || g.stage === 2)
+      layer.push([
+        g.escort.y,
+        () =>
+          this.figure(
+            g.escort.inv > 1 ? "patch-strike" : "patch",
+            g.escort.x,
+            g.escort.y,
+            104 + Math.sin(g.time * 6) * 1.5,
+            g.p.face,
+          ),
+      ]);
+    layer.push([g.p.y, () => this.hero(g)]);
+    layer.sort((a, b) => a[0] - b[0]);
+    for (const [, draw] of layer) draw();
+    for (const f of g.fx) {
+      c.globalAlpha = Math.min(1, f.life * 2);
+      if (f.kind === "limb") {
+        const im = this.art[f.key];
+        c.save();
+        c.translate(f.x, f.y);
+        c.rotate(f.life * 7);
+        c.drawImage(
+          im,
+          im.width * 0.63,
+          im.height * 0.62,
+          im.width * 0.28,
+          im.height * 0.36,
+          -11,
+          -13,
+          22,
+          28,
+        );
+        c.restore();
+        continue;
+      }
+      c.fillStyle = {
+        fluff: "#e9e0ca",
+        wood: "#b38b63",
+        button: "#c4a26b",
+        patch: "#735541",
+      }[f.kind];
+      c.beginPath();
+      c.ellipse(
+        f.x,
+        f.y,
+        f.r * (f.kind === "patch" ? 2 : 1),
+        f.r * 0.65,
+        f.life * 5,
+        0,
+        Math.PI * 2,
+      );
+      c.fill();
+      if (f.kind === "button") {
+        c.fillStyle = "#534338";
+        c.fillRect(f.x - 1, f.y - 1, 2, 2);
+      }
+    }
+    c.globalAlpha = 1;
+    c.restore();
+    if (g.stage === 0 || g.stage === 2 || g.revolt || g.uprising) {
+      c.strokeStyle =
+        g.revolt || g.uprising
+          ? "rgba(253,194,108,.5)"
+          : "rgba(184,200,209,.27)";
+      c.lineWidth = 1;
+      c.beginPath();
+      for (let i = 0; i < 45; i++) {
+        const x =
+            (((i * 193 + g.time * (g.revolt ? -13 : 50)) % width) + width) %
+            width,
+          y = (i * 67 + g.time * (g.revolt ? 44 : 408)) % 720;
+        c.moveTo(x, y);
+        c.lineTo(x - 2, y + (g.revolt ? 3 : 12));
+      }
+      c.stroke();
+    }
+  }
+  label(text, x, y, color) {
+    const c = this.c;
+    c.save();
+    c.font = "bold 12px monospace";
+    c.textAlign = "center";
+    const w = c.measureText(text).width + 14;
+    c.fillStyle = "#141815dc";
+    c.fillRect(x - w / 2, y - 13, w, 19);
+    c.fillStyle = color;
+    c.fillText(text, x, y + 1);
+    c.restore();
+  }
+  shadow(x, y, h) {
+    const c = this.c;
+    c.fillStyle = "rgba(8,8,7,.38)";
+    c.beginPath();
+    c.ellipse(x, y - 2, h * 0.31, h * 0.052, 0, 0, Math.PI * 2);
+    c.fill();
+  }
+  figure(key, x, y, h, face, lean = 0, stretch = 1, lift = 0, alpha = 1) {
+    const c = this.c,
+      im = this.art[key];
+    this.shadow(x, y, h);
+    c.save();
+    c.globalAlpha = alpha;
+    c.translate(x, y - lift);
+    c.scale(face * stretch, 1 / stretch);
+    c.rotate(lean);
+    const w = (h * im.width) / im.height;
+    c.drawImage(im, -w / 2, -h, w, h);
+    c.restore();
+  }
+  enemy(e, g) {
+    let h =
+      e.height *
+      (0.91 + (e.y - 500) / 850) *
+      (1 + (e.type === "cotton" ? e.phase * 0.12 : 0));
+    const wind = e.wind > 0,
+      dying = e.hp <= 0,
+      strike = e.swing > 0 || (e.type === "cotton" && e.phase > 0);
+    const lift =
+      e.flight > 0 ? Math.sin(Math.PI * (1 - e.flight / 0.58)) * 85 : 0;
+    const bounce = e.walk && !wind ? Math.sin(e.step * 10) * 0.012 : 0;
+    if (wind) {
+      if (e.type === "cotton" && e.phase > 0)
+        this.label("EVADE THE SHOCKWAVE", e.x, e.y - h - 14, "#ffd9a1");
+      const c = this.c;
+      c.strokeStyle = "#e49d63";
+      c.lineWidth = 3;
+      c.beginPath();
+      c.ellipse(e.x + e.face * 42, e.y - 2, 75, 12, 0, 0, Math.PI * 2);
+      c.stroke();
+    }
+    let angle = dying
+      ? -(1 - Math.max(0, e.dead) / 0.64) * 1.25
+      : wind
+        ? -0.12
+        : e.stun > 0
+          ? -0.15
+          : strike
+            ? 0.12
+            : bounce;
+    this.figure(
+      e.type + (strike ? "-strike" : ""),
+      e.x,
+      e.y,
+      h,
+      e.face,
+      angle,
+      1 + bounce + (wind ? 0.04 : 0),
+      lift,
+      dying ? FO.clamp(e.dead / 0.35, 0, 1) : 1,
+    );
+    if (e.hp > 0 && e.hp < e.max * 0.68) {
+      const c = this.c,
+        px = e.x - e.face * h * 0.09,
+        py = e.y - h * 0.42 - lift;
+      c.strokeStyle = "#513e32";
+      c.lineWidth = 3;
+      c.beginPath();
+      c.moveTo(px - 9, py + 5);
+      c.lineTo(px + 9, py - 5);
+      c.stroke();
+      for (let i = 0; i < (e.hp < e.max * 0.34 ? 6 : 3); i++) {
+        c.fillStyle = i % 2 ? "#c5b7a4" : "#e8dfc9";
+        c.beginPath();
+        c.ellipse(
+          px + Math.sin(i * 12) * 9,
+          py + i * 1.6,
+          4 + i * 0.48,
+          2.4 + i * 0.45,
+          i,
+          0,
+          Math.PI * 2,
+        );
+        c.fill();
+      }
+    }
+    if (e.hp > 0 && e.hp < e.max && e.max < 300) {
+      const c = this.c;
+      c.fillStyle = "#201f1be8";
+      c.fillRect(e.x - 24, e.y - h - 11, 48, 4);
+      c.fillStyle = "#d3a469";
+      c.fillRect(e.x - 24, e.y - h - 11, (48 * e.hp) / e.max, 4);
+    }
+  }
+  hero(g) {
+    const p = g.p,
+      h = 197 * (0.95 + (p.y - 500) / 900);
+    let name = p.pose;
+    if (g.holding) name = "grab";
+    else if (name === "idle" && p.walk)
+      name = Math.sin(g.time * 14) > -0.35 ? "walk" : "idle";
+    const bob =
+      p.walk && p.pose === "idle"
+        ? Math.abs(Math.sin(g.time * 8)) * 4
+        : Math.sin(g.time * 3) * 1.25;
+    this.figure(
+      name,
+      p.x,
+      p.y,
+      h,
+      p.face,
+      p.dash > 0 ? 0.16 : 0,
+      1,
+      bob,
+      p.inv > 0 && p.pose === "hurt" ? 0.75 : 1,
+    );
+    if (g.carry)
+      this.figure(
+        "brother",
+        p.x + 31 * p.face,
+        p.y - h * 0.28,
+        h * 0.61,
+        -p.face,
+        0.4,
+      );
+    if (p.club > 0) {
+      const c = this.c;
+      c.save();
+      c.translate(p.x + 41 * p.face, p.y - h * 0.5);
+      c.rotate(p.face * (p.pose === "punch" ? 1.3 : 0.43));
+      c.fillStyle = "#976b48";
+      c.fillRect(-5, -63, 9, 66);
+      c.restore();
+    }
+  }
+  pickup(d, t) {
+    const c = this.c,
+      x = d.x,
+      y = d.y - 8 + Math.sin(t * 4 + d.x) * 2.5;
+    this.shadow(x, d.y, 44);
+    if (d.type === "fluff") {
+      for (let i = 0; i < 7; i++) {
+        c.fillStyle = i % 2 ? "#d8cbb5" : "#eae2d4";
+        c.beginPath();
+        c.ellipse(x + Math.sin(i * 4.4) * 9, y - i, 6, 4, i, 0, Math.PI * 2);
+        c.fill();
+      }
+    } else if (d.type === "club") {
+      c.save();
+      c.translate(x, y);
+      c.rotate(-0.43);
+      c.fillStyle = "#b2845c";
+      c.fillRect(-22, -4, 45, 9);
+      c.restore();
+      this.label("L · EQUIP", x, y - 18, "#f2cd84");
+    } else {
+      c.fillStyle = "#d5b278";
+      c.fillRect(x - 9, y - 12, 18, 3);
+      c.fillRect(x - 9, y + 3, 18, 3);
+      c.fillStyle = "#b75543";
+      c.fillRect(x - 6, y - 9, 12, 12);
+    }
+  }
+  zone(g, x, y) {
+    const c = this.c,
+      t = g.time % 4.5;
+    c.fillStyle = t > 3 ? "rgba(234,106,65,.4)" : "rgba(218,175,88,.13)";
+    c.fillRect(x - 61, y - 22, 122, 44);
+    c.strokeStyle = t > 3 ? "#ed936f" : "#a18558";
+    c.setLineDash([6, 8]);
+    c.strokeRect(x - 61, y - 22, 122, 44);
+    c.setLineDash([]);
+    if (t > 3.64 && t < 4.02) {
+      c.fillStyle = "rgba(235,220,192,.65)";
+      for (let i = 0; i < 14; i++) {
+        c.beginPath();
+        c.arc(
+          x + Math.sin(i * 75) * 42,
+          y - 10 - i * 11,
+          12 + i * 0.9,
+          0,
+          Math.PI * 2,
+        );
+        c.fill();
+      }
+    }
+  }
+}

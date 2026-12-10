@@ -1,0 +1,102 @@
+"use strict";
+class Soundtrack {
+  constructor() {
+    this.on = true;
+    this.beat = 0;
+    this.next = 0;
+    this.ctx = null;
+  }
+  unlock() {
+    try {
+      if (!this.ctx) {
+        this.ctx = new AudioContext();
+        this.master = this.ctx.createGain();
+        this.master.gain.value = 0.29;
+        this.master.connect(this.ctx.destination);
+        this.noise = this.ctx.createBuffer(
+          1,
+          this.ctx.sampleRate,
+          this.ctx.sampleRate,
+        );
+        const a = this.noise.getChannelData(0);
+        for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1;
+      }
+      if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+    } catch {}
+  }
+  tone(f, d, v, type = "sine", end = f, delay = 0) {
+    if (!this.ctx || !this.on) return;
+    const t = this.ctx.currentTime + delay,
+      o = this.ctx.createOscillator(),
+      g = this.ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(f, t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(20, end), t + d);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g);
+    g.connect(this.master);
+    o.start(t);
+    o.stop(t + d + 0.02);
+  }
+  hiss(d, v, f) {
+    if (!this.ctx || !this.on) return;
+    const c = this.ctx,
+      s = c.createBufferSource(),
+      filter = c.createBiquadFilter(),
+      g = c.createGain(),
+      t = c.currentTime;
+    s.buffer = this.noise;
+    filter.type = "bandpass";
+    filter.frequency.value = f;
+    g.gain.setValueAtTime(v, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + d);
+    s.connect(filter);
+    filter.connect(g);
+    g.connect(this.master);
+    s.start(t);
+    s.stop(t + d);
+  }
+  fx(id) {
+    if (!this.on || !this.ctx) return;
+    if (["hit", "kick", "hurt", "wood", "grab", "collapse"].includes(id)) {
+      this.tone(id === "kick" ? 123 : 152, 0.14, 0.67, "sine", 40);
+      this.hiss(
+        id === "collapse" ? 0.8 : 0.15,
+        0.7,
+        id === "wood" ? 1600 : 860,
+      );
+    } else if (id === "button" || id === "pickup" || id === "repair") {
+      this.tone(650, 0.1, 0.13, "triangle", 1150);
+      this.tone(1370, 0.12, 0.08, "sine", 1000, 0.065);
+    } else if (id === "squeak") this.tone(750, 0.13, 0.14, "sine", 270);
+    else if (id === "clear") {
+      this.tone(196, 0.26, 0.18, "triangle");
+      this.tone(294, 0.3, 0.16, "triangle", 294, 0.15);
+    } else this.hiss(0.13, 0.25, 1450);
+  }
+  play(stage) {
+    if (!this.on || !this.ctx || this.ctx.state !== "running") return;
+    const t = this.ctx.currentTime;
+    if (t < this.next) return;
+    const i = this.beat++ % 32,
+      base = [55, 65.41, 49, 58.27][Math.floor(i / 8)];
+    this.next = t + (i % 2 ? 0.27 : 0.37);
+    if (i % 2 === 0)
+      this.tone(
+        base * [1, 1.5, 1.2, 1.335][(i / 2) % 4],
+        0.29,
+        0.34,
+        "triangle",
+        base,
+      );
+    if (i % 4 === 0) this.tone(70, 0.14, 0.26, "sine", 36);
+    if (i % 4 === 2) this.hiss(0.15, 0.26, 1650);
+    if (i % 8 === 1 || i % 8 === 6)
+      for (const mult of [2.4, 3, 3.55])
+        this.tone(base * mult, 0.48, 0.055, "triangle");
+    this.hiss(0.045, 0.13, 5400);
+    if (stage >= 3 && i % 3 === 0) this.tone(142, 0.12, 0.09, "square", 45);
+  }
+}

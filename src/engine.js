@@ -1,0 +1,684 @@
+"use strict";
+class Belt {
+  constructor(stage, wave, score, emit, openCages = []) {
+    this.stage = stage;
+    this.data = FO.stages[stage];
+    this.wave = wave;
+    this.score = score;
+    this.emit = emit;
+    this.p = {
+      x: [230, 815, 1515][wave],
+      y: 579,
+      face: 1,
+      hp: 100,
+      thread: 2,
+      cd: 0,
+      inv: 1,
+      pose: "idle",
+      poseTime: 0,
+      chain: 0,
+      chainTime: 0,
+      walk: false,
+      club: 0,
+    };
+    this.escort = { x: this.p.x - 85, y: 567, hp: 100 };
+    this.enemies = [];
+    this.drops = [];
+    this.fx = [];
+    this.hoops = [];
+    this.props = this.data.props.map(([type, x, y]) => ({
+      type,
+      x,
+      y,
+      hp: type === "press" ? 120 : type === "cage" ? 36 : 25,
+    }));
+    this.time = 0;
+    this.shake = 0;
+    this.hitstop = 0;
+    this.camera = this.p.x;
+    this.hits = 0;
+    this.comboTime = 0;
+    this.freed = 0;
+    this.holding = null;
+    this.finished = false;
+    this.buffered = null;
+    this.carry = false;
+    this.revolt = false;
+    this.notice = "";
+    this.noticeTime = 0;
+    if (stage === 3)
+      for (const o of this.props)
+        if (o.type === "cage" && openCages.includes(o.x)) {
+          o.hp = 0;
+          this.freed++;
+        }
+    if (stage === 4 && wave === 2) this.revolt = true;
+    this.spawnWave();
+    this.updateGoal();
+  }
+  spawn(type, x, y) {
+    const [name, hp, speed, power, height] = FO.units[type];
+    this.enemies.push({
+      type,
+      name,
+      x: FO.clamp(x, 30, 2160),
+      y: FO.clamp(y, 510, 661),
+      hp,
+      max: hp,
+      speed,
+      power,
+      height,
+      face: -1,
+      cd: 1 + Math.random() * 0.55,
+      wind: 0,
+      stun: 0.22,
+      slide: 0,
+      flight: 0,
+      step: Math.random() * 5,
+      phase: 0,
+      dead: 0,
+    });
+  }
+  spawnWave() {
+    this.active = true;
+    this.data.groups[this.wave].forEach((t, i) =>
+      this.spawn(t, this.p.x + 360 + i * 105, 556 + i * 30),
+    );
+    if (this.stage === 4 && this.wave === 2) {
+      this.revolt = true;
+      this.message("VELVET  /  The doors are open. Bring that press down!", 5);
+    }
+  }
+  updateGoal() {
+    if (this.carry) this.goal = "Carry your brother to the exit →";
+    else if (this.stage === 4 && this.revolt)
+      this.goal = this.props.some((o) => o.type === "press" && o.hp > 0)
+        ? "Destroy the extraction press"
+        : this.active
+          ? "Clear the extraction floor"
+          : "Lead the survivors to the exit →";
+    else if (!this.active && this.wave < 2)
+      this.goal = "Advance through the district →";
+    else if (!this.active && this.stage === 3 && this.freed < 2)
+      this.goal = "Break both cage locks · " + this.freed + "/2";
+    else if (!this.active && this.stage === 3)
+      this.goal = "Find your brother on the clothesline →";
+    else if (!this.active) this.goal = "Reach the exit →";
+    else this.goal = this.data.mission;
+  }
+  message(s, t = 2) {
+    this.notice = s;
+    this.noticeTime = t;
+  }
+  sound(s) {
+    this.emit("sound", s);
+  }
+  burst(x, y, n = 10, kind = "fluff", dir = 0) {
+    for (let i = 0; i < n; i++)
+      this.fx.push({
+        x,
+        y,
+        vx: dir * 75 + (Math.random() - 0.5) * 190,
+        vy: -40 - Math.random() * 130,
+        life: 0.45 + Math.random() * 0.65,
+        kind,
+        r: 2 + Math.random() * 4,
+      });
+  }
+  drop(x, y, type = "fluff") {
+    this.drops.push({ x, y, type, age: 0 });
+  }
+  pose(name, duration) {
+    this.p.pose = name;
+    this.p.poseTime = duration;
+  }
+  queueAction(action) {
+    this.buffered = { action, until: this.time + 0.16 };
+  }
+  attack(a) {
+    const p = this.p;
+    if (p.cd > 0 || this.finished || this.carry) return;
+    if (a === "repair") {
+      if (!p.thread || p.hp >= 100) {
+        this.message(!p.thread ? "Out of thread" : "Seams intact", 1);
+        p.cd = 0.35;
+        return;
+      }
+      p.thread--;
+      p.hp = Math.min(100, p.hp + 40);
+      p.cd = 0.62;
+      p.inv = 0.8;
+      this.pose("repair", 0.58);
+      this.sound("repair");
+      this.message("Emergency stitch  +40", 1.3);
+      return;
+    }
+    if (a === "dodge") {
+      p.inv = 0.46;
+      p.dash = 0.25;
+      p.cd = 0.55;
+      this.pose("walk", 0.3);
+      this.sound("swish");
+      return;
+    }
+    if (this.holding) {
+      this.toss();
+      return;
+    }
+    let nearby = this.enemies
+      .filter((e) => e.hp > 0 && Math.abs(e.y - p.y) < 52)
+      .sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x));
+    if (nearby[0] && Math.abs(nearby[0].x - p.x) < 64)
+      p.face = Math.sign(nearby[0].x - p.x) || p.face;
+    const forward = (e, range) =>
+      Math.abs(e.y - p.y) < 55 &&
+      (e.x - p.x) * p.face >= -18 &&
+      (e.x - p.x) * p.face < range;
+    if (a === "grab") {
+      const tool = this.drops.find(
+        (d) =>
+          d.type === "club" &&
+          Math.abs(d.x - p.x) < 95 &&
+          Math.abs(d.y - p.y) < 52,
+      );
+      if (tool) {
+        p.club = 4;
+        this.drops.splice(this.drops.indexOf(tool), 1);
+        this.message("Chair leg  ·  4 swings");
+        p.cd = 0.25;
+        return;
+      }
+      this.pose("grab", 0.28);
+      p.cd = 0.3;
+      const e = nearby.find((e) => forward(e, 105));
+      if (e && (e.max < 90 || e.hp < e.max * 0.57 || e.stun > 0.16)) {
+        this.holding = e;
+        e.wind = 0;
+        this.grabTime = 1.6;
+        this.message("Grappled  ·  attack to throw", 1.2);
+        this.sound("grab");
+      } else if (e) this.message("Too heavy  ·  stagger or weaken first", 1.2);
+      return;
+    }
+    const kick = a === "kick",
+      club = p.club > 0 && !kick;
+    p.chain = !kick && p.chainTime > 0 ? (p.chain + 1) % 3 : 0;
+    p.chainTime = 0.65;
+    const finisher = !kick && p.chain === 2,
+      damage = club ? 32 : kick ? 25 : finisher ? 29 : 17;
+    const reach = club ? 161 : kick ? 143 : 123;
+    p.cd = kick ? 0.45 : finisher ? 0.37 : 0.25;
+    this.pose(kick ? "kick" : "punch", p.cd * 0.86);
+    if (club) p.club--;
+    p.x = FO.clamp(p.x + p.face * (kick ? 8 : 11), 28, this.limit());
+    let hit = false;
+    for (const e of nearby)
+      if (forward(e, reach)) {
+        this.damage(e, damage, p.face, kick || club || finisher ? 275 : 78);
+        hit = true;
+      }
+    for (const o of this.props)
+      if (o.hp > 0 && forward(o, reach)) {
+        this.breakProp(o, damage);
+        hit = true;
+      }
+    if (hit) {
+      this.hitstop = 0.045;
+      this.shake = kick ? 7 : 4;
+      this.sound(club ? "wood" : kick ? "kick" : "hit");
+    } else this.sound("swish");
+  }
+  toss() {
+    const p = this.p,
+      e = this.holding;
+    this.holding = null;
+    e.x = p.x + p.face * 65;
+    e.y = p.y;
+    e.flight = 0.58;
+    e.wall = false;
+    e.struck = new Set();
+    this.damage(e, 30, p.face, 690);
+    e.slide = p.face * 690;
+    e.stun = 0.85;
+    p.cd = 0.5;
+    p.inv = 0.3;
+    this.pose("throw", 0.42);
+    this.sound("kick");
+    this.message("Throw", 0.7);
+  }
+  damage(e, amount, dir, force) {
+    if (e.hp <= 0) return;
+    const old = e.hp;
+    e.hp = Math.max(0, e.hp - amount);
+    const braced =
+      e.wind > 0 && (e.max >= 300 || (e.type === "bulldog" && force < 200));
+    if (!braced) e.wind = 0;
+    e.stun = (force > 200 ? 0.43 : 0.24) * (e.max >= 90 ? 0.68 : 1);
+    e.slide = dir * force * (e.max >= 90 ? 0.68 : 1);
+    e.cd = Math.max(e.cd, 0.4);
+    if (braced) {
+      e.stun = 0;
+      e.slide *= 0.12;
+    }
+    this.hits = this.comboTime > 0 ? this.hits + 1 : 1;
+    this.comboTime = 1.3;
+    this.score += amount * 3;
+    this.burst(e.x, e.y - e.height * 0.58, amount > 20 ? 11 : 5, "fluff", dir);
+    if (old > e.max * 0.5 && e.hp <= e.max * 0.5) {
+      this.burst(e.x, e.y - e.height * 0.65, 3, "button", dir);
+      this.sound("button");
+    }
+    if (old > e.max * 0.32 && e.hp <= e.max * 0.32) {
+      const key = e.type + "-strike";
+      this.fx.push({
+        x: e.x + dir * 27,
+        y: e.y - e.height * 0.48,
+        vx: dir * 120,
+        vy: -115,
+        life: 1.1,
+        kind: "limb",
+        key,
+        r: 9,
+      });
+    }
+    if (!e.hp) {
+      e.dead = 0.64;
+      this.score += e.max * 3;
+      this.drop(e.x, e.y);
+      this.burst(e.x, e.y - 65, 2, "patch", dir);
+      this.sound("squeak");
+    }
+  }
+  breakProp(o, dmg) {
+    if (o.type === "press" && !this.revolt) {
+      this.message("The press is still shielded");
+      return;
+    }
+    o.hp -= dmg;
+    o.flash = 0.18;
+    this.burst(o.x, o.y - 50, 7, "wood");
+    this.sound("wood");
+    if (o.hp <= 0) {
+      this.score += 120;
+      this.shake = 6;
+      if (o.type === "cage") {
+        this.freed++;
+        this.message("Prisoner freed  ·  " + this.freed + "/2");
+        o.escape = 1.2;
+      } else if (o.type === "chair") this.drop(o.x, o.y, "club");
+      else if (o.type === "crate") {
+        this.drop(o.x, o.y, "thread");
+        this.drop(o.x + 25, o.y);
+      } else if (o.type === "press") {
+        this.sound("collapse");
+        this.burst(o.x, o.y - 110, 55, "wood");
+        this.message("Extraction line destroyed");
+      }
+      this.updateGoal();
+    }
+  }
+  hurt(target, damage, dir) {
+    if (target === this.p) {
+      if (target.inv > 0) return;
+      target.hp = Math.max(0, target.hp - damage);
+      target.inv = 0.82;
+      target.cd = Math.max(target.cd, 0.21);
+      this.pose("hurt", 0.23);
+      target.x = FO.clamp(target.x + dir * 27, 28, this.limit());
+      if (this.holding) {
+        this.holding.stun = 0.4;
+        this.holding = null;
+      }
+    } else {
+      if (target.inv > 0) return;
+      target.hp = Math.max(0, target.hp - damage);
+      target.inv = 1.5;
+    }
+    this.burst(target.x, target.y - 94, 10);
+    this.shake = 6;
+    this.sound("hurt");
+    this.comboTime = 0;
+    if (target.hp <= 0) {
+      this.finished = true;
+      this.emit(
+        "loss",
+        target === this.p ? "Bear’s seams gave way." : "Patch was taken.",
+      );
+    }
+  }
+  limit() {
+    return this.active ? [800, 1490, 2200][this.wave] : 2200;
+  }
+  updateEnemy(e, dt) {
+    e.step += dt;
+    e.cd -= dt;
+    e.stun -= dt;
+    e.swing = Math.max(0, (e.swing || 0) - dt);
+    if (e === this.holding) {
+      e.x = this.p.x + this.p.face * 74;
+      e.y = this.p.y;
+      return;
+    }
+    if (Math.abs(e.slide) > 5) {
+      e.x += e.slide * dt;
+      e.slide *= Math.exp(-dt * (e.flight > 0 ? 1.9 : 7));
+      if (e.flight > 0) {
+        for (const o of this.props)
+          if (
+            o.hp > 0 &&
+            !e.struck.has(o) &&
+            Math.abs(o.x - e.x) < 76 &&
+            Math.abs(o.y - e.y) < 53
+          ) {
+            e.struck.add(o);
+            this.breakProp(o, 65);
+            this.damage(e, 12, Math.sign(e.slide), 180);
+          }
+        for (const other of this.enemies)
+          if (
+            other !== e &&
+            other.hp > 0 &&
+            !e.struck.has(other) &&
+            Math.abs(other.x - e.x) < 67 &&
+            Math.abs(other.y - e.y) < 46
+          ) {
+            e.struck.add(other);
+            this.damage(other, 28, Math.sign(e.slide), 300);
+          }
+        if (!e.wall && (e.x < 35 || e.x > this.limit() - 15)) {
+          e.wall = true;
+          this.damage(e, 19, -Math.sign(e.slide), 135);
+          this.shake = 7;
+          this.sound("wood");
+        }
+      }
+    }
+    e.flight = Math.max(0, e.flight - dt);
+    e.x = FO.clamp(e.x, 25, this.limit());
+    if (e.hp <= 0) {
+      e.dead -= dt;
+      return;
+    }
+    if (e.stun > 0 || e.flight > 0) return;
+    const p = this.p,
+      guard = this.escort;
+    const huntsPatch =
+      this.stage === 1 &&
+      ["clown", "worker"].includes(e.type) &&
+      Math.abs(e.x - p.x) > 105;
+    const t = huntsPatch ? guard : p,
+      dx = t.x - e.x,
+      dy = t.y - e.y;
+    if (e.type === "bunny" && !e.phase && e.hp < e.max * 0.64) {
+      e.phase = 1;
+      this.spawn("rabbit", p.x + 285, p.y - 36);
+      this.message("Bunny whistles for backup", 2);
+    }
+    if (
+      e.type === "cotton" &&
+      e.phase < 2 &&
+      e.hp < e.max * (e.phase === 0 ? 0.68 : 0.33)
+    ) {
+      e.phase++;
+      this.drop(e.x - 60, e.y);
+      this.burst(e.x, e.y - 135, 27);
+      this.message(
+        e.phase === 1
+          ? "Cotton’s lining splits"
+          : "Velvet and the rejected toys breach the gates",
+        3,
+      );
+      if (e.phase === 2) this.uprising = true;
+    }
+    if (e.wind > 0) {
+      e.wind -= dt;
+      if (e.wind <= 0) {
+        e.swing = 0.28;
+        if (e.type === "cotton" && e.phase > 0) {
+          this.shake = 8;
+          this.burst(e.x, e.y - 35, 19);
+          this.sound("kick");
+          this.hoops.push({ x: e.x, y: e.y, t: 0, tagged: false });
+        }
+        const rush = ["bunny", "rabbit", "monkey"].includes(e.type);
+        if (rush)
+          e.x = FO.clamp(
+            e.x + e.face * (e.type === "bunny" ? 95 : 58),
+            25,
+            this.limit(),
+          );
+        if (
+          Math.abs(t.x - e.x) < (e.type === "cotton" ? 166 : 120) &&
+          Math.abs(t.y - e.y) < 44 &&
+          (t.x - e.x) * e.face > -41
+        )
+          this.hurt(t, e.power + (e.phase || 0) * 2, e.face);
+        e.cd =
+          e.type === "bunny"
+            ? 0.48
+            : e.type === "cotton"
+              ? 0.61
+              : 0.75 + Math.random() * 0.55;
+        this.sound("swing");
+      }
+      return;
+    }
+    e.face = Math.sign(dx) || e.face;
+    const reach = ["bunny", "rabbit", "monkey"].includes(e.type)
+      ? 146
+      : e.type === "cotton"
+        ? 134
+        : 88;
+    if (Math.abs(dx) < reach && Math.abs(dy) < 29 && e.cd <= 0) {
+      e.wind =
+        e.type === "clown"
+          ? 0.85
+          : e.type === "bulldog"
+            ? 0.68
+            : e.type === "bunny"
+              ? 0.44
+              : 0.51;
+      e.maxWind = e.wind;
+      return;
+    }
+    const moveX = Math.abs(dx) > reach * 0.68 ? Math.sign(dx) : 0;
+    e.x += moveX * e.speed * dt;
+    e.y +=
+      Math.sign(dy) *
+      Math.min(Math.abs(dy), dt * (e.type === "monkey" ? 109 : 67));
+    if (e.type === "monkey" && Math.abs(dx) > 145)
+      e.y += Math.sin(e.step * 6) * 48 * dt;
+    if (e.type === "clown" && e.cd > 0.3) e.x -= Math.sin(e.step * 5) * 45 * dt;
+    e.y = FO.clamp(e.y, 505, 663);
+    e.walk = !!moveX || Math.abs(dy) > 4;
+  }
+  step(dt, keys) {
+    if (this.finished) return;
+    if (this.hitstop > 0) {
+      this.hitstop -= dt;
+      return;
+    }
+    this.time += dt;
+    this.noticeTime -= dt;
+    this.shake = Math.max(0, this.shake - dt * 42);
+    this.comboTime -= dt;
+    const p = this.p,
+      esc = this.escort;
+    p.cd -= dt;
+    p.inv -= dt;
+    p.poseTime -= dt;
+    p.chainTime -= dt;
+    esc.inv = (esc.inv || 0) - dt;
+    if (p.poseTime <= 0) p.pose = "idle";
+    let dx = Number(keys.has("right")) - Number(keys.has("left")),
+      dy = Number(keys.has("down")) - Number(keys.has("up"));
+    p.walk = !!(dx || dy);
+    if (dx) p.face = dx;
+    const speed =
+      (this.carry ? 165 : this.holding ? 115 : 252) *
+      (p.poseTime > 0 && p.pose !== "walk" ? 0.34 : 1);
+    if (p.dash > 0) {
+      p.dash -= dt;
+      p.x += p.face * 515 * dt;
+    }
+    p.x = FO.clamp(p.x + dx * dt * speed * (dy ? 0.78 : 1), 28, this.limit());
+    p.y = FO.clamp(p.y + dy * dt * speed * 0.67, 505, 661);
+    if (this.holding) {
+      this.grabTime -= dt;
+      if (this.grabTime <= 0) this.toss();
+    }
+    if (this.buffered && this.buffered.until < this.time) this.buffered = null;
+    if (p.cd <= 0) {
+      const action =
+        this.buffered?.action || FO.actions.find((name) => keys.has(name));
+      if (action) this.attack(action);
+      this.buffered = null;
+    }
+    if (this.stage === 1 || this.stage === 2) {
+      esc.x += (p.x - 83 - esc.x) * Math.min(1, dt * 3);
+      esc.y += (p.y - 12 - esc.y) * Math.min(1, dt * 3);
+    }
+    for (const e of this.enemies) {
+      this.updateEnemy(e, dt);
+      if (this.finished) return;
+    }
+    this.enemies = this.enemies.filter(
+      (e) => e.hp > 0 || e.dead > 0 || e.flight > 0,
+    );
+    for (const o of this.props) {
+      o.flash = Math.max(0, (o.flash || 0) - dt);
+      o.escape = Math.max(0, (o.escape || 0) - dt);
+    }
+    for (const ring of this.hoops) {
+      ring.t += dt;
+      const radius = ring.t * 300,
+        dist = Math.hypot(p.x - ring.x, (p.y - ring.y) * 2.1);
+      if (!ring.tagged && Math.abs(dist - radius) < 15) {
+        ring.tagged = true;
+        this.hurt(p, 9, Math.sign(p.x - ring.x) || 1);
+      }
+    }
+    this.hoops = this.hoops.filter((h) => h.t < 0.75);
+    if (this.revolt && !this.finished && this.time > (this.allyAt || 0)) {
+      this.allyAt = this.time + 3.1;
+      const target = this.enemies.find((e) => e.hp > 0);
+      if (target) {
+        this.damage(target, 9, 1, 100);
+        this.fx.push({
+          kind: "button",
+          x: target.x - 49,
+          y: target.y - 100,
+          vx: 180,
+          vy: -14,
+          life: 0.45,
+          r: 6,
+        });
+      }
+    }
+    this.hazards(dt);
+    if (this.finished) return;
+    this.drops = this.drops.filter((d) => {
+      d.age += dt;
+      if (
+        d.type === "club" ||
+        Math.abs(d.x - p.x) > 61 ||
+        Math.abs(d.y - p.y) > 42 ||
+        d.age < 0.22
+      )
+        return true;
+      if (d.type === "thread") {
+        if (p.thread >= 4) return true;
+        p.thread++;
+        this.message("Spool collected", 1);
+      } else {
+        if (p.hp >= 100) return true;
+        p.hp = Math.min(100, p.hp + 13);
+      }
+      this.sound("pickup");
+      return false;
+    });
+    this.fx = this.fx.filter((f) => {
+      f.life -= dt;
+      f.x += f.vx * dt;
+      f.y += f.vy * dt;
+      f.vy += 250 * dt;
+      return f.life > 0;
+    });
+    this.camera += (p.x - this.camera) * Math.min(1, dt * 4);
+    if (this.active && !this.enemies.some((e) => e.hp > 0)) {
+      this.active = false;
+      this.updateGoal();
+      this.sound("clear");
+    }
+    if (!this.active && this.wave < 2 && p.x >= [780, 1460][this.wave]) {
+      this.wave++;
+      this.emit("checkpoint", {
+        stage: this.stage,
+        wave: this.wave,
+        score: this.score,
+        cages: this.props
+          .filter((o) => o.type === "cage" && o.hp <= 0)
+          .map((o) => o.x),
+      });
+      this.spawnWave();
+      this.updateGoal();
+    }
+    if (
+      !this.active &&
+      this.wave === 2 &&
+      this.stage === 3 &&
+      this.freed === 2 &&
+      !this.carry &&
+      p.x >= 1745
+    ) {
+      this.finished = true;
+      this.emit("brother");
+      return;
+    }
+    if (!this.active && this.wave === 2 && p.x > 2085) {
+      if (this.stage === 3 && this.freed < 2) {
+        this.message("A prisoner is still locked in a cage", 1);
+        return;
+      }
+      if (
+        this.stage === 4 &&
+        this.props.some((o) => o.type === "press" && o.hp > 0)
+      ) {
+        this.message("Strike the extraction press", 1);
+        return;
+      }
+      this.finished = true;
+      this.emit("clear");
+    }
+  }
+  hazards(dt) {
+    if (this.stage < 3) return;
+    const cycle = this.time % 4.5;
+    const washer = this.props.find((o) => o.type === "washer" && o.hp > 0);
+    if (
+      washer &&
+      cycle > 2.65 &&
+      cycle < 3.12 &&
+      Math.abs(this.p.x - washer.x) < 70 &&
+      Math.abs(this.p.y - washer.y) < 36
+    )
+      this.hurt(this.p, 8, Math.sign(this.p.x - washer.x) || 1);
+    for (const x of [1000, 1710]) {
+      if (this.stage === 3 && Math.abs(this.p.x - x) < 110 && this.p.y > 610)
+        this.p.x -= 32 * dt;
+      if (cycle < 3.65 || cycle > 3.9) continue;
+      if (Math.abs(this.p.x - x) < 60 && Math.abs(this.p.y - 552) < 35)
+        this.hurt(this.p, 13, -1);
+      for (const e of this.enemies)
+        if (
+          e.hp > 0 &&
+          Math.abs(e.x - x) < 60 &&
+          Math.abs(e.y - 552) < 35 &&
+          (e.hazardAt || 0) < this.time
+        ) {
+          this.damage(e, 22, 1, 190);
+          e.hazardAt = this.time + 1;
+        }
+    }
+  }
+}
