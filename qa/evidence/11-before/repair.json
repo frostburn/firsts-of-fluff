@@ -1,0 +1,337 @@
+{
+ "scene": "repair",
+ "url": "http://127.0.0.1:3032/",
+ "samples": [
+  {
+   "frame": 1,
+   "mode": "play",
+   "x": 360,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 1,
+   "pose": "repair",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break up the protection racket",
+   "notice": "Emergency stitch  +40",
+   "events": [
+    [
+     1,
+     "sound",
+     "repair"
+    ]
+   ]
+  },
+  {
+   "frame": 6,
+   "mode": "play",
+   "x": 360,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 1,
+   "pose": "repair",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break up the protection racket",
+   "notice": "Emergency stitch  +40",
+   "events": []
+  },
+  {
+   "frame": 15,
+   "mode": "play",
+   "x": 360,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 1,
+   "pose": "repair",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break up the protection racket",
+   "notice": "Emergency stitch  +40",
+   "events": []
+  },
+  {
+   "frame": 25,
+   "mode": "play",
+   "x": 360,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 1,
+   "pose": "repair",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break up the protection racket",
+   "notice": "Emergency stitch  +40",
+   "events": []
+  },
+  {
+   "frame": 33,
+   "mode": "play",
+   "x": 360,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 1,
+   "pose": "repair",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break up the protection racket",
+   "notice": "Emergency stitch  +40",
+   "events": []
+  },
+  {
+   "frame": 43,
+   "mode": "play",
+   "x": 360,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 1,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break up the protection racket",
+   "notice": "Emergency stitch  +40",
+   "events": []
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,349 @@
+{
+ "scene": "route",
+ "url": "http://127.0.0.1:3032/",
+ "samples": [
+  {
+   "frame": 12,
+   "mode": "play",
+   "x": 2057.8,
+   "y": 582,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     16
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Free the prisoner  \u00b7  1/2",
+   "notice": "",
+   "events": [
+    [
+     1,
+     "sound",
+     "clear"
+    ]
+   ]
+  },
+  {
+   "frame": 24,
+   "mode": "play",
+   "x": 2108.2,
+   "y": 582,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     16
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Free the prisoner  \u00b7  1/2",
+   "notice": "Patch is waiting at the lock",
+   "events": []
+  },
+  {
+   "frame": 32,
+   "mode": "play",
+   "x": 2111.7,
+   "y": 582,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     16
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Free the prisoner  \u00b7  1/2",
+   "notice": "Patch is waiting at the lock",
+   "events": []
+  },
+  {
+   "frame": 47,
+   "mode": "play",
+   "x": 2051.2,
+   "y": 582,
+   "face": -1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     16
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Free the prisoner  \u00b7  1/2",
+   "notice": "Patch is waiting at the lock",
+   "events": []
+  },
+  {
+   "frame": 62,
+   "mode": "play",
+   "x": 1988.2,
+   "y": 582,
+   "face": -1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     16
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Free the prisoner  \u00b7  1/2",
+   "notice": "Patch is waiting at the lock",
+   "events": []
+  },
+  {
+   "frame": 77,
+   "mode": "play",
+   "x": 1925.2,
+   "y": 582,
+   "face": -1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     16
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Free the prisoner  \u00b7  1/2",
+   "notice": "Patch is waiting at the lock",
+   "events": []
+  },
+  {
+   "frame": 92,
+   "mode": "play",
+   "x": 1862.2,
+   "y": 582,
+   "face": -1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     16
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Free the prisoner  \u00b7  1/2",
+   "notice": "Patch is waiting at the lock",
+   "events": []
+  },
+  {
+   "frame": 107,
+   "mode": "play",
+   "x": 1799.2,
+   "y": 582,
+   "face": -1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     16
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Free the prisoner  \u00b7  1/2",
+   "notice": "Patch is waiting at the lock",
+   "events": []
+  }
+ ],
+ "errors": []
+}

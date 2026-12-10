@@ -1,0 +1,446 @@
+{
+ "scene": "unbrace",
+ "url": "http://127.0.0.1:3032/",
+ "samples": [
+  {
+   "frame": 4,
+   "mode": "play",
+   "x": 371,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "punch",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0.017,
+   "enemies": [
+    {
+     "type": "bulldog",
+     "x": 442.9,
+     "y": 579,
+     "hp": 81,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break up the protection racket",
+   "notice": "",
+   "events": [
+    [
+     3,
+     "sound",
+     "hit"
+    ]
+   ]
+  },
+  {
+   "frame": 22,
+   "mode": "play",
+   "x": 382,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "punch",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0.017,
+   "enemies": [
+    {
+     "type": "bulldog",
+     "x": 442.5,
+     "y": 579,
+     "hp": 66,
+     "wind": 0.6,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break up the protection racket",
+   "notice": "",
+   "events": [
+    [
+     21,
+     "sound",
+     "strain"
+    ],
+    [
+     21,
+     "sound",
+     "hit"
+    ]
+   ]
+  },
+  {
+   "frame": 30,
+   "mode": "play",
+   "x": 382,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "punch",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "bulldog",
+     "x": 446.5,
+     "y": 579,
+     "hp": 66,
+     "wind": 0.49,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break up the protection racket",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 44,
+   "mode": "play",
+   "x": 390,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "kick",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0.033,
+   "enemies": [
+    {
+     "type": "bulldog",
+     "x": 451.9,
+     "y": 579,
+     "hp": 29,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [
+    "paw",
+    "club"
+   ],
+   "goal": "Break up the protection racket",
+   "notice": "Guard unstitched",
+   "events": [
+    [
+     42,
+     "sound",
+     "button"
+    ],
+    [
+     42,
+     "sound",
+     "pop"
+    ],
+    [
+     42,
+     "sound",
+     "wood"
+    ],
+    [
+     42,
+     "sound",
+     "kick"
+    ]
+   ]
+  },
+  {
+   "frame": 60,
+   "mode": "play",
+   "x": 390,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "kick",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": -0.017,
+   "enemies": [
+    {
+     "type": "bulldog",
+     "x": 471.6,
+     "y": 579,
+     "hp": 29,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [
+    "paw",
+    "club"
+   ],
+   "goal": "Break up the protection racket",
+   "notice": "Guard unstitched",
+   "events": []
+  },
+  {
+   "frame": 75,
+   "mode": "play",
+   "x": 390,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": -0.017,
+   "enemies": [
+    {
+     "type": "bulldog",
+     "x": 469,
+     "y": 579,
+     "hp": 29,
+     "wind": 0.61,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [
+    "paw",
+    "club"
+   ],
+   "goal": "Break up the protection racket",
+   "notice": "Guard unstitched",
+   "events": [
+    [
+     71,
+     "sound",
+     "strain"
+    ]
+   ]
+  },
+  {
+   "frame": 77,
+   "mode": "play",
+   "x": 390,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "grab",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": -0.017,
+   "enemies": [
+    {
+     "type": "bulldog",
+     "x": 469.2,
+     "y": 579,
+     "hp": 29,
+     "wind": 0.58,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [
+    "club"
+   ],
+   "goal": "Break up the protection racket",
+   "notice": "Borrowed fist  \u00b7  punch to lob",
+   "events": [
+    [
+     76,
+     "sound",
+     "grab"
+    ]
+   ]
+  },
+  {
+   "frame": 87,
+   "mode": "play",
+   "x": 390,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": -0.017,
+   "enemies": [
+    {
+     "type": "bulldog",
+     "x": 469.3,
+     "y": 579,
+     "hp": 29,
+     "wind": 0.41,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [
+    "club"
+   ],
+   "goal": "Break up the protection racket",
+   "notice": "Borrowed fist  \u00b7  punch to lob",
+   "events": []
+  }
+ ],
+ "errors": []
+}

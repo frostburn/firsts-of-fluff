@@ -1,0 +1,351 @@
+{
+ "scene": "carry",
+ "url": "http://127.0.0.1:3032/",
+ "samples": [
+  {
+   "frame": 3,
+   "score": 0,
+   "mode": "play",
+   "x": 1810,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Carry your brother to the exit \u2192",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 12,
+   "score": 0,
+   "mode": "play",
+   "x": 1833.1,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Carry your brother to the exit \u2192",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 20,
+   "score": 0,
+   "mode": "play",
+   "x": 1855.1,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Carry your brother to the exit \u2192",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 28,
+   "score": 0,
+   "mode": "play",
+   "x": 1877.1,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Carry your brother to the exit \u2192",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 36,
+   "score": 0,
+   "mode": "play",
+   "x": 1899.1,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Carry your brother to the exit \u2192",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 44,
+   "score": 0,
+   "mode": "play",
+   "x": 1921.1,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Carry your brother to the exit \u2192",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 52,
+   "score": 0,
+   "mode": "play",
+   "x": 1943.1,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Carry your brother to the exit \u2192",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 60,
+   "score": 0,
+   "mode": "play",
+   "x": 1945.3,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     0
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Carry your brother to the exit \u2192",
+   "notice": "",
+   "events": []
+  }
+ ],
+ "errors": []
+}

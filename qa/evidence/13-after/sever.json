@@ -1,0 +1,419 @@
+{
+ "scene": "sever",
+ "url": "http://127.0.0.1:3032/",
+ "samples": [
+  {
+   "frame": 6,
+   "mode": "play",
+   "x": 368,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "kick",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0.067,
+   "enemies": [
+    {
+     "type": "bulldog",
+     "x": 459.1,
+     "y": 579,
+     "hp": 22,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [
+    "paw",
+    "club"
+   ],
+   "goal": "Break up the protection racket",
+   "notice": "",
+   "events": [
+    [
+     6,
+     "sound",
+     "pop"
+    ],
+    [
+     6,
+     "sound",
+     "wood"
+    ],
+    [
+     6,
+     "sound",
+     "kick"
+    ]
+   ]
+  },
+  {
+   "frame": 12,
+   "mode": "play",
+   "x": 368,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "kick",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": -0.017,
+   "enemies": [
+    {
+     "type": "bulldog",
+     "x": 461.9,
+     "y": 579,
+     "hp": 22,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [
+    "paw",
+    "club"
+   ],
+   "goal": "Break up the protection racket",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 22,
+   "mode": "play",
+   "x": 368,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "kick",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": -0.017,
+   "enemies": [
+    {
+     "type": "bulldog",
+     "x": 477.3,
+     "y": 579,
+     "hp": 22,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [
+    "paw",
+    "club"
+   ],
+   "goal": "Break up the protection racket",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 37,
+   "mode": "play",
+   "x": 368,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": -0.017,
+   "enemies": [
+    {
+     "type": "bulldog",
+     "x": 472.9,
+     "y": 579,
+     "hp": 22,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [
+    "paw",
+    "club"
+   ],
+   "goal": "Break up the protection racket",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 47,
+   "mode": "play",
+   "x": 407.4,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": -0.017,
+   "enemies": [
+    {
+     "type": "bulldog",
+     "x": 464.3,
+     "y": 579,
+     "hp": 22,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [
+    "paw",
+    "club"
+   ],
+   "goal": "Break up the protection racket",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 56,
+   "mode": "play",
+   "x": 445.2,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": -0.017,
+   "enemies": [
+    {
+     "type": "bulldog",
+     "x": 464.3,
+     "y": 579,
+     "hp": 22,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [
+    "paw",
+    "club"
+   ],
+   "goal": "Break up the protection racket",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 58,
+   "mode": "play",
+   "x": 448,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "grab",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": -0.017,
+   "enemies": [
+    {
+     "type": "bulldog",
+     "x": 464.3,
+     "y": 579,
+     "hp": 22,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [
+    "club"
+   ],
+   "goal": "Break up the protection racket",
+   "notice": "Borrowed fist  \u00b7  punch to lob",
+   "events": [
+    [
+     57,
+     "sound",
+     "grab"
+    ]
+   ]
+  },
+  {
+   "frame": 70,
+   "mode": "play",
+   "x": 448.7,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": -0.017,
+   "enemies": [
+    {
+     "type": "bulldog",
+     "x": 464.3,
+     "y": 579,
+     "hp": 22,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     0
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [
+    "club"
+   ],
+   "goal": "Break up the protection racket",
+   "notice": "Borrowed fist  \u00b7  punch to lob",
+   "events": []
+  }
+ ],
+ "errors": []
+}

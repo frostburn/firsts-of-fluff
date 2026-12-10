@@ -1,0 +1,267 @@
+{
+ "scene": "clear",
+ "url": "http://127.0.0.1:3032/",
+ "samples": [
+  {
+   "frame": 4,
+   "score": 45,
+   "mode": "play",
+   "x": 371,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "punch",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0.017,
+   "enemies": [
+    {
+     "type": "rat",
+     "x": 436.3,
+     "y": 579,
+     "hp": 15,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [],
+   "drops": [],
+   "goal": "Break up the protection racket",
+   "notice": "Tap punch again as Bear draws back.",
+   "events": [
+    [
+     3,
+     "sound",
+     "button"
+    ],
+    [
+     3,
+     "sound",
+     "hit"
+    ]
+   ]
+  },
+  {
+   "frame": 20,
+   "score": 45,
+   "mode": "play",
+   "x": 371,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "rat",
+     "x": 441.3,
+     "y": 579,
+     "hp": 15,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [],
+   "drops": [],
+   "goal": "Break up the protection racket",
+   "notice": "Tap punch again as Bear draws back.",
+   "events": []
+  },
+  {
+   "frame": 24,
+   "score": 475,
+   "mode": "play",
+   "x": 382,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "punch",
+   "chain": 1,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0.017,
+   "enemies": [
+    {
+     "type": "rat",
+     "x": 439.4,
+     "y": 579,
+     "hp": 0,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [],
+   "drops": [
+    "fluff"
+   ],
+   "goal": "Advance through the district \u2192",
+   "notice": "Clean work  +250",
+   "events": [
+    [
+     23,
+     "sound",
+     "squeak"
+    ],
+    [
+     23,
+     "sound",
+     "hit"
+    ],
+    [
+     23,
+     "sound",
+     "clear"
+    ]
+   ]
+  },
+  {
+   "frame": 32,
+   "score": 475,
+   "mode": "play",
+   "x": 382,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "punch",
+   "chain": 1,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "rat",
+     "x": 445.3,
+     "y": 579,
+     "hp": 0,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [],
+   "drops": [
+    "fluff"
+   ],
+   "goal": "Advance through the district \u2192",
+   "notice": "Clean work  +250",
+   "events": []
+  },
+  {
+   "frame": 50,
+   "score": 475,
+   "mode": "play",
+   "x": 382,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 1,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "rat",
+     "x": 449.2,
+     "y": 579,
+     "hp": 0,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [],
+   "drops": [
+    "fluff"
+   ],
+   "goal": "Advance through the district \u2192",
+   "notice": "Clean work  +250",
+   "events": []
+  },
+  {
+   "frame": 74,
+   "score": 475,
+   "mode": "play",
+   "x": 382,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 1,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [],
+   "drops": [
+    "fluff"
+   ],
+   "goal": "Advance through the district \u2192",
+   "notice": "Clean work  +250",
+   "events": []
+  },
+  {
+   "frame": 94,
+   "score": 475,
+   "mode": "play",
+   "x": 382,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 1,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [],
+   "drops": [
+    "fluff"
+   ],
+   "goal": "Advance through the district \u2192",
+   "notice": "Clean work  +250",
+   "events": []
+  },
+  {
+   "frame": 109,
+   "score": 475,
+   "mode": "play",
+   "x": 382,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "escort": 100,
+   "pose": "idle",
+   "chain": 1,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [],
+   "drops": [
+    "fluff"
+   ],
+   "goal": "Advance through the district \u2192",
+   "notice": "Clean work  +250",
+   "events": []
+  }
+ ],
+ "errors": []
+}

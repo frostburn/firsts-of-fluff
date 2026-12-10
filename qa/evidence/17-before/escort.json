@@ -1,0 +1,552 @@
+{
+ "scene": "escort",
+ "url": "http://127.0.0.1:3032/",
+ "samples": [
+  {
+   "frame": 24,
+   "mode": "play",
+   "x": 1500,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "clown",
+     "x": 1842,
+     "y": 567,
+     "hp": 68,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "worker",
+     "x": 1950.2,
+     "y": 573.7,
+     "hp": 76,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rabbit",
+     "x": 2048.7,
+     "y": 603.7,
+     "hp": 61,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Get Patch out alive",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 74,
+   "mode": "play",
+   "x": 1500,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "clown",
+     "x": 1779.5,
+     "y": 567,
+     "hp": 68,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "worker",
+     "x": 1882.7,
+     "y": 567,
+     "hp": 76,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rabbit",
+     "x": 1952.1,
+     "y": 579,
+     "hp": 61,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Get Patch out alive",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 110,
+   "mode": "play",
+   "x": 1500,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "clown",
+     "x": 1724.9,
+     "y": 567,
+     "hp": 68,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "worker",
+     "x": 1834.1,
+     "y": 567,
+     "hp": 76,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rabbit",
+     "x": 1882.5,
+     "y": 579,
+     "hp": 61,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Get Patch out alive",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 134,
+   "mode": "play",
+   "x": 1569.3,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "punch",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "clown",
+     "x": 1688.5,
+     "y": 567,
+     "hp": 68,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "worker",
+     "x": 1801.7,
+     "y": 567,
+     "hp": 76,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rabbit",
+     "x": 1836.1,
+     "y": 579,
+     "hp": 61,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Get Patch out alive",
+   "notice": "",
+   "events": [
+    [
+     113,
+     "sound",
+     "swish"
+    ],
+    [
+     129,
+     "sound",
+     "swish"
+    ]
+   ]
+  },
+  {
+   "frame": 158,
+   "mode": "play",
+   "x": 1624.5,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "clown",
+     "x": 1685.3,
+     "y": 570.4,
+     "hp": 53,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "worker",
+     "x": 1772,
+     "y": 567,
+     "hp": 76,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rabbit",
+     "x": 1793.5,
+     "y": 598.8,
+     "hp": 61,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     10
+    ]
+   ],
+   "drops": [],
+   "goal": "Get Patch out alive",
+   "notice": "",
+   "events": [
+    [
+     143,
+     "sound",
+     "windup"
+    ],
+    [
+     145,
+     "sound",
+     "wood"
+    ],
+    [
+     145,
+     "sound",
+     "hit"
+    ]
+   ]
+  },
+  {
+   "frame": 206,
+   "mode": "play",
+   "x": 1660.1,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 3,
+   "pose": "punch",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "clown",
+     "x": 1712.3,
+     "y": 577.1,
+     "hp": 8,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "worker",
+     "x": 1758.2,
+     "y": 568.4,
+     "hp": 46,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rabbit",
+     "x": 1766.9,
+     "y": 630,
+     "hp": 31,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     -5
+    ]
+   ],
+   "drops": [
+    "fluff"
+   ],
+   "goal": "Get Patch out alive",
+   "notice": "Spool collected",
+   "events": [
+    [
+     163,
+     "sound",
+     "wood"
+    ],
+    [
+     163,
+     "sound",
+     "hit"
+    ],
+    [
+     178,
+     "sound",
+     "pickup"
+    ],
+    [
+     181,
+     "sound",
+     "button"
+    ],
+    [
+     181,
+     "sound",
+     "hit"
+    ],
+    [
+     199,
+     "sound",
+     "hit"
+    ]
+   ]
+  },
+  {
+   "frame": 251,
+   "mode": "play",
+   "x": 1660.1,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 3,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "clown",
+     "x": 1717.4,
+     "y": 579,
+     "hp": 8,
+     "wind": 0.42,
+     "flight": 0
+    },
+    {
+     "type": "worker",
+     "x": 1713.4,
+     "y": 620.8,
+     "hp": 46,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rabbit",
+     "x": 1700.5,
+     "y": 643,
+     "hp": 31,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     -5
+    ]
+   ],
+   "drops": [
+    "fluff"
+   ],
+   "goal": "Get Patch out alive",
+   "notice": "Spool collected",
+   "events": [
+    [
+     225,
+     "sound",
+     "windup"
+    ]
+   ]
+  },
+  {
+   "frame": 281,
+   "mode": "play",
+   "x": 1633.1,
+   "y": 579,
+   "face": 1,
+   "hp": 91,
+   "thread": 3,
+   "pose": "hurt",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "clown",
+     "x": 1717.4,
+     "y": 579,
+     "hp": 8,
+     "wind": -0.0,
+     "flight": 0
+    },
+    {
+     "type": "worker",
+     "x": 1672.9,
+     "y": 643,
+     "hp": 46,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rabbit",
+     "x": 1642.5,
+     "y": 643,
+     "hp": 31,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     -5
+    ]
+   ],
+   "drops": [
+    "fluff"
+   ],
+   "goal": "Get Patch out alive",
+   "notice": "Spool collected",
+   "events": [
+    [
+     276,
+     "sound",
+     "hurt"
+    ],
+    [
+     276,
+     "sound",
+     "swing"
+    ]
+   ]
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,439 @@
+{
+ "scene": "footwork",
+ "url": "http://127.0.0.1:3031/",
+ "samples": [
+  {
+   "frame": 1,
+   "mode": "play",
+   "x": 364.2,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break up the protection racket",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 4,
+   "mode": "play",
+   "x": 376.8,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break up the protection racket",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 12,
+   "mode": "play",
+   "x": 410.4,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break up the protection racket",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 13,
+   "mode": "play",
+   "x": 410.4,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break up the protection racket",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 16,
+   "mode": "play",
+   "x": 410.4,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break up the protection racket",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 19,
+   "mode": "play",
+   "x": 397.8,
+   "y": 579,
+   "face": -1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break up the protection racket",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 27,
+   "mode": "play",
+   "x": 364.2,
+   "y": 579,
+   "face": -1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break up the protection racket",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 32,
+   "mode": "play",
+   "x": 364.2,
+   "y": 579,
+   "face": -1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rat",
+     "x": 720,
+     "y": 579,
+     "hp": 45,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "chair",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "window",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break up the protection racket",
+   "notice": "",
+   "events": []
+  }
+ ],
+ "errors": []
+}

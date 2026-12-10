@@ -1,0 +1,507 @@
+{
+ "scene": "boss",
+ "url": "http://127.0.0.1:3032/",
+ "samples": [
+  {
+   "frame": 15,
+   "mode": "play",
+   "x": 371,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "punch",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "bunny",
+     "x": 443.8,
+     "y": 579,
+     "hp": 310,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Survive the railway ambush",
+   "notice": "",
+   "events": [
+    [
+     3,
+     "sound",
+     "hit"
+    ]
+   ]
+  },
+  {
+   "frame": 45,
+   "mode": "play",
+   "x": 393,
+   "y": 579,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "punch",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "bunny",
+     "x": 451.9,
+     "y": 579,
+     "hp": 280,
+     "wind": 0.26,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Survive the railway ambush",
+   "notice": "",
+   "events": [
+    [
+     21,
+     "sound",
+     "hit"
+    ],
+    [
+     32,
+     "sound",
+     "strain"
+    ],
+    [
+     39,
+     "sound",
+     "hit"
+    ]
+   ]
+  },
+  {
+   "frame": 75,
+   "mode": "play",
+   "x": 377,
+   "y": 579,
+   "face": 1,
+   "hp": 83,
+   "thread": 2,
+   "pose": "hurt",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "bunny",
+     "x": 431.8,
+     "y": 579,
+     "hp": 265,
+     "wind": -0.01,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Survive the railway ambush",
+   "notice": "",
+   "events": [
+    [
+     57,
+     "sound",
+     "hit"
+    ],
+    [
+     63,
+     "sound",
+     "hurt"
+    ],
+    [
+     63,
+     "sound",
+     "swing"
+    ]
+   ]
+  },
+  {
+   "frame": 105,
+   "mode": "play",
+   "x": 399,
+   "y": 579,
+   "face": 1,
+   "hp": 83,
+   "thread": 2,
+   "pose": "punch",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "bunny",
+     "x": 443.5,
+     "y": 579,
+     "hp": 235,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Survive the railway ambush",
+   "notice": "",
+   "events": [
+    [
+     78,
+     "sound",
+     "hit"
+    ],
+    [
+     96,
+     "sound",
+     "hit"
+    ]
+   ]
+  },
+  {
+   "frame": 135,
+   "mode": "play",
+   "x": 421,
+   "y": 579,
+   "face": 1,
+   "hp": 83,
+   "thread": 2,
+   "pose": "punch",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "bunny",
+     "x": 452.4,
+     "y": 579,
+     "hp": 205,
+     "wind": 0.31,
+     "flight": 0
+    },
+    {
+     "type": "rabbit",
+     "x": 706,
+     "y": 543,
+     "hp": 61,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "crate",
+     10
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Survive the railway ambush",
+   "notice": "Bunny whistles for backup",
+   "events": [
+    [
+     114,
+     "sound",
+     "hit"
+    ],
+    [
+     125,
+     "sound",
+     "strain"
+    ],
+    [
+     132,
+     "sound",
+     "wood"
+    ],
+    [
+     132,
+     "sound",
+     "hit"
+    ]
+   ]
+  },
+  {
+   "frame": 165,
+   "mode": "play",
+   "x": 405,
+   "y": 579,
+   "face": 1,
+   "hp": 64,
+   "thread": 2,
+   "pose": "hurt",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "bunny",
+     "x": 440.8,
+     "y": 579,
+     "hp": 190,
+     "wind": -0.01,
+     "flight": 0
+    },
+    {
+     "type": "rabbit",
+     "x": 673.1,
+     "y": 562,
+     "hp": 61,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "crate",
+     -5
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [
+    "thread",
+    "fluff"
+   ],
+   "goal": "Survive the railway ambush",
+   "notice": "Bunny whistles for backup",
+   "events": [
+    [
+     150,
+     "sound",
+     "wood"
+    ],
+    [
+     150,
+     "sound",
+     "hit"
+    ],
+    [
+     156,
+     "sound",
+     "hurt"
+    ],
+    [
+     156,
+     "sound",
+     "swing"
+    ]
+   ]
+  },
+  {
+   "frame": 195,
+   "mode": "play",
+   "x": 427,
+   "y": 579,
+   "face": 1,
+   "hp": 64,
+   "thread": 2,
+   "pose": "punch",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "bunny",
+     "x": 451.1,
+     "y": 579,
+     "hp": 160,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "rabbit",
+     "x": 622.9,
+     "y": 579,
+     "hp": 61,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "crate",
+     -5
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [
+    "thread",
+    "fluff"
+   ],
+   "goal": "Survive the railway ambush",
+   "notice": "Bunny whistles for backup",
+   "events": [
+    [
+     171,
+     "sound",
+     "hit"
+    ],
+    [
+     189,
+     "sound",
+     "button"
+    ],
+    [
+     189,
+     "sound",
+     "hit"
+    ]
+   ]
+  },
+  {
+   "frame": 225,
+   "mode": "play",
+   "x": 449,
+   "y": 579,
+   "face": 1,
+   "hp": 64,
+   "thread": 2,
+   "pose": "punch",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0.033,
+   "enemies": [
+    {
+     "type": "bunny",
+     "x": 461.2,
+     "y": 579,
+     "hp": 130,
+     "wind": 0.32,
+     "flight": 0
+    },
+    {
+     "type": "rabbit",
+     "x": 572,
+     "y": 579,
+     "hp": 46,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "crate",
+     -5
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "chair",
+     25
+    ]
+   ],
+   "drops": [
+    "thread",
+    "fluff"
+   ],
+   "goal": "Survive the railway ambush",
+   "notice": "Bunny whistles for backup",
+   "events": [
+    [
+     207,
+     "sound",
+     "hit"
+    ],
+    [
+     218,
+     "sound",
+     "strain"
+    ],
+    [
+     225,
+     "sound",
+     "hit"
+    ]
+   ]
+  }
+ ],
+ "errors": []
+}

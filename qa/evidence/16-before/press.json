@@ -1,0 +1,379 @@
+{
+ "scene": "press",
+ "url": "http://127.0.0.1:3032/",
+ "samples": [
+  {
+   "frame": 5,
+   "mode": "play",
+   "x": 1916,
+   "y": 578,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "press",
+     56
+    ]
+   ],
+   "drops": [],
+   "goal": "Destroy the extraction press",
+   "notice": "VELVET  /  The doors are open. Bring that press down!",
+   "events": [
+    [
+     1,
+     "sound",
+     "clear"
+    ]
+   ]
+  },
+  {
+   "frame": 13,
+   "mode": "play",
+   "x": 1924,
+   "y": 578,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "kick",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0.033,
+   "enemies": [],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "press",
+     31
+    ]
+   ],
+   "drops": [],
+   "goal": "Destroy the extraction press",
+   "notice": "VELVET  /  The doors are open. Bring that press down!",
+   "events": [
+    [
+     11,
+     "sound",
+     "wood"
+    ],
+    [
+     11,
+     "sound",
+     "kick"
+    ]
+   ]
+  },
+  {
+   "frame": 38,
+   "mode": "play",
+   "x": 1924,
+   "y": 578,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": -0.017,
+   "enemies": [],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "press",
+     31
+    ]
+   ],
+   "drops": [],
+   "goal": "Destroy the extraction press",
+   "notice": "VELVET  /  The doors are open. Bring that press down!",
+   "events": []
+  },
+  {
+   "frame": 46,
+   "mode": "play",
+   "x": 1932,
+   "y": 578,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "kick",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0.033,
+   "enemies": [],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "press",
+     6
+    ]
+   ],
+   "drops": [],
+   "goal": "Destroy the extraction press",
+   "notice": "VELVET  /  The doors are open. Bring that press down!",
+   "events": [
+    [
+     44,
+     "sound",
+     "wood"
+    ],
+    [
+     44,
+     "sound",
+     "kick"
+    ]
+   ]
+  },
+  {
+   "frame": 70,
+   "mode": "play",
+   "x": 1932,
+   "y": 578,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": -0.017,
+   "enemies": [],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "press",
+     6
+    ]
+   ],
+   "drops": [],
+   "goal": "Destroy the extraction press",
+   "notice": "VELVET  /  The doors are open. Bring that press down!",
+   "events": []
+  },
+  {
+   "frame": 74,
+   "mode": "play",
+   "x": 1943,
+   "y": 578,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "punch",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0.033,
+   "enemies": [],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "press",
+     -9
+    ]
+   ],
+   "drops": [],
+   "goal": "Lead the survivors to the exit \u2192",
+   "notice": "Extraction line destroyed",
+   "events": [
+    [
+     74,
+     "sound",
+     "wood"
+    ],
+    [
+     74,
+     "sound",
+     "collapse"
+    ],
+    [
+     74,
+     "sound",
+     "hit"
+    ]
+   ]
+  },
+  {
+   "frame": 89,
+   "mode": "play",
+   "x": 1943,
+   "y": 578,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "press",
+     -9
+    ]
+   ],
+   "drops": [],
+   "goal": "Lead the survivors to the exit \u2192",
+   "notice": "Extraction line destroyed",
+   "events": []
+  },
+  {
+   "frame": 108,
+   "mode": "play",
+   "x": 2020.2,
+   "y": 578,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [],
+   "props": [
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "press",
+     -9
+    ]
+   ],
+   "drops": [],
+   "goal": "Lead the survivors to the exit \u2192",
+   "notice": "Extraction line destroyed",
+   "events": []
+  }
+ ],
+ "errors": []
+}

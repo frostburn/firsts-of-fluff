@@ -1,0 +1,430 @@
+{
+ "scene": "cage",
+ "url": "http://127.0.0.1:3032/",
+ "samples": [
+  {
+   "frame": 4,
+   "mode": "play",
+   "x": 527,
+   "y": 550,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "worker",
+     "x": 545,
+     "y": 550,
+     "hp": 76,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "worker",
+     "x": 720,
+     "y": 579,
+     "hp": 76,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "cage",
+     36
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     36
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break the locks \u00b7 free the prisoners",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 12,
+   "mode": "play",
+   "x": 527,
+   "y": 550,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "worker",
+     "x": 545,
+     "y": 550,
+     "hp": 76,
+     "wind": 0.48,
+     "flight": 0
+    },
+    {
+     "type": "worker",
+     "x": 720,
+     "y": 579,
+     "hp": 76,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "cage",
+     36
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     36
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break the locks \u00b7 free the prisoners",
+   "notice": "",
+   "events": [
+    [
+     10,
+     "sound",
+     "windup"
+    ]
+   ]
+  },
+  {
+   "frame": 22,
+   "mode": "play",
+   "x": 527,
+   "y": 550,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "worker",
+     "x": 545,
+     "y": 550,
+     "hp": 76,
+     "wind": 0.31,
+     "flight": 0
+    },
+    {
+     "type": "worker",
+     "x": 720,
+     "y": 579,
+     "hp": 76,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "cage",
+     36
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     36
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break the locks \u00b7 free the prisoners",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 30,
+   "mode": "play",
+   "x": 527,
+   "y": 550,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0,
+   "enemies": [
+    {
+     "type": "worker",
+     "x": 545,
+     "y": 550,
+     "hp": 76,
+     "wind": 0.18,
+     "flight": 0
+    },
+    {
+     "type": "worker",
+     "x": 720,
+     "y": 579,
+     "hp": 76,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "cage",
+     36
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     36
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break the locks \u00b7 free the prisoners",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 38,
+   "mode": "play",
+   "x": 535,
+   "y": 550,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "kick",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": 0.033,
+   "enemies": [
+    {
+     "type": "worker",
+     "x": 549.6,
+     "y": 550,
+     "hp": 51,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "worker",
+     "x": 720,
+     "y": 579,
+     "hp": 76,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "cage",
+     11
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     36
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break the locks \u00b7 free the prisoners",
+   "notice": "",
+   "events": [
+    [
+     36,
+     "sound",
+     "wood"
+    ],
+    [
+     36,
+     "sound",
+     "kick"
+    ]
+   ]
+  },
+  {
+   "frame": 48,
+   "mode": "play",
+   "x": 535,
+   "y": 550,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "kick",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": -0.017,
+   "enemies": [
+    {
+     "type": "worker",
+     "x": 570.3,
+     "y": 550,
+     "hp": 51,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "worker",
+     "x": 720,
+     "y": 579,
+     "hp": 76,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "cage",
+     11
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     36
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break the locks \u00b7 free the prisoners",
+   "notice": "",
+   "events": []
+  },
+  {
+   "frame": 60,
+   "mode": "play",
+   "x": 535,
+   "y": 550,
+   "face": 1,
+   "hp": 100,
+   "thread": 2,
+   "pose": "idle",
+   "chain": 0,
+   "dash": 0,
+   "holding": false,
+   "hitstop": -0.017,
+   "enemies": [
+    {
+     "type": "worker",
+     "x": 582.6,
+     "y": 550,
+     "hp": 51,
+     "wind": 0,
+     "flight": 0
+    },
+    {
+     "type": "worker",
+     "x": 720,
+     "y": 579,
+     "hp": 76,
+     "wind": 0,
+     "flight": 0
+    }
+   ],
+   "props": [
+    [
+     "cage",
+     11
+    ],
+    [
+     "crate",
+     25
+    ],
+    [
+     "washer",
+     25
+    ],
+    [
+     "cage",
+     36
+    ],
+    [
+     "crate",
+     25
+    ]
+   ],
+   "drops": [],
+   "goal": "Break the locks \u00b7 free the prisoners",
+   "notice": "",
+   "events": []
+  }
+ ],
+ "errors": []
+}

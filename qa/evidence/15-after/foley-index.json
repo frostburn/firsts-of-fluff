@@ -1,0 +1,80 @@
+[
+  {
+    "cue": "hit",
+    "startSec": 0.0,
+    "peakDbFS": -15.15,
+    "rmsDbFS": -40.58
+  },
+  {
+    "cue": "hurt",
+    "startSec": 0.9,
+    "peakDbFS": -20.18,
+    "rmsDbFS": -40.47
+  },
+  {
+    "cue": "grab",
+    "startSec": 1.8,
+    "peakDbFS": -21.5,
+    "rmsDbFS": -48.94
+  },
+  {
+    "cue": "kick",
+    "startSec": 2.7,
+    "peakDbFS": -14.78,
+    "rmsDbFS": -37.78
+  },
+  {
+    "cue": "wood",
+    "startSec": 3.6,
+    "peakDbFS": -12.75,
+    "rmsDbFS": -36.91
+  },
+  {
+    "cue": "button",
+    "startSec": 4.5,
+    "peakDbFS": -30.83,
+    "rmsDbFS": -56.48
+  },
+  {
+    "cue": "pickup",
+    "startSec": 5.4,
+    "peakDbFS": -29.18,
+    "rmsDbFS": -51.96
+  },
+  {
+    "cue": "thread",
+    "startSec": 6.3,
+    "peakDbFS": -27.51,
+    "rmsDbFS": -53.0
+  },
+  {
+    "cue": "knot",
+    "startSec": 7.2,
+    "peakDbFS": -27.09,
+    "rmsDbFS": -52.31
+  },
+  {
+    "cue": "pop",
+    "startSec": 8.1,
+    "peakDbFS": -19.81,
+    "rmsDbFS": -43.15
+  },
+  {
+    "cue": "plop",
+    "startSec": 9.0,
+    "peakDbFS": -20.78,
+    "rmsDbFS": -43.32
+  },
+  {
+    "cue": "slip",
+    "startSec": 9.9,
+    "peakDbFS": -29.06,
+    "rmsDbFS": -51.61
+  },
+  {
+    "cue": "hook",
+    "startSec": 10.8,
+    "peakDbFS": -17.87,
+    "rmsDbFS": -41.1
+  }
+]
