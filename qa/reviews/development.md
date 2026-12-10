@@ -42,3 +42,7 @@ A late dodge used to avoid the swing but swallowed the reply at frames 46–51. 
 ### 11 · Stitch in a safe opening
 
 At 77 health the old repair instantly displayed +40 despite yielding 23. Two interruptible knots now raise health to 97 and 100 at the test samples, with a matching +23 receipt. The visible thread loops and tightens during the spend. Next: cage art can hide Bear's hands during an attack.
+
+### 12 · Seeing the fight through a cage
+
+At the first factory lock the foreground prisoner hid nearly all of Bear. Tested the crowded lock at identical coordinates: a selective cutaway now reveals Bear's feet and kick without moving the lock or its collision. Hide its overhead label while the foreground object masks an active fight. Next: make losing a limb change the fight.

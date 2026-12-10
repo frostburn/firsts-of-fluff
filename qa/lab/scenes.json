@@ -494,5 +494,50 @@
       680,
       480
     ]
+  },
+  "sever": {
+    "stage": 0,
+    "wave": 1,
+    "setup": "g.enemies=g.enemies.filter(e=>e.type==='bulldog');Object.assign(g.enemies[0],{x:456,y:579,hp:47,stun:2});g.p.x=360",
+    "steps": [
+      [
+        "k",
+        6
+      ],
+      [
+        "",
+        6
+      ],
+      [
+        "",
+        10
+      ],
+      [
+        "",
+        15
+      ],
+      [
+        "d",
+        10
+      ],
+      [
+        "d",
+        9
+      ],
+      [
+        "l",
+        2
+      ],
+      [
+        "",
+        12
+      ]
+    ],
+    "crop": [
+      150,
+      220,
+      560,
+      475
+    ]
   }
 }

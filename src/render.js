@@ -115,16 +115,19 @@ class PuppetStage {
             washer: 131,
             crate: 76,
           }[o.type];
+          const occludes = [g.p, ...g.enemies].some(f => f.hp > 0 &&
+            f.y <= o.y && o.y - f.y < size * 0.75 && Math.abs(f.x - o.x) < size * 0.57);
+          const opacity = occludes ? Math.max(0.19, 0.85 - size / 235) : 1;
           this.figure(
             o.type,
             o.x + (o.flash ? Math.sin(o.flash * 80) * 3 : 0),
             o.y,
             size,
-            1,
+            1, 0, 1, 0, opacity,
           );
           if (o.type === "washer" && g.time % 4.5 > 2.1 && g.time % 4.5 < 3.1)
             this.label("SPIN CYCLE", o.x, o.y - size - 15, "#ed936f");
-          if (o.type === "cage" || (o.type === "press" && g.revolt))
+          if ((!occludes || !g.active) && (o.type === "cage" || (o.type === "press" && g.revolt)))
             this.label(
               o.type === "cage" ? "BREAK LOCK" : "DESTROY",
               o.x,
