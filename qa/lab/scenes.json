@@ -874,5 +874,83 @@
       385,
       455
     ]
+  },
+  "brace": {
+    "stage": 0,
+    "wave": 1,
+    "setup": "g.enemies=g.enemies.filter(e=>e.type==='bulldog');Object.assign(g.enemies[0],{x:444,y:579,stun:0,cd:.22})",
+    "steps": [
+      [
+        "j",
+        4
+      ],
+      [
+        "j",
+        18
+      ],
+      [
+        "j",
+        19
+      ],
+      [
+        "j",
+        18
+      ],
+      [
+        "j",
+        18
+      ],
+      [
+        "j",
+        18
+      ],
+      [
+        "j",
+        18
+      ],
+      [
+        "j",
+        18
+      ]
+    ]
+  },
+  "unbrace": {
+    "stage": 0,
+    "wave": 1,
+    "setup": "g.enemies=g.enemies.filter(e=>e.type==='bulldog');Object.assign(g.enemies[0],{x:444,y:579,stun:0,cd:.22})",
+    "steps": [
+      [
+        "j",
+        4
+      ],
+      [
+        "j",
+        18
+      ],
+      [
+        "",
+        8
+      ],
+      [
+        "k",
+        14
+      ],
+      [
+        "",
+        16
+      ],
+      [
+        "",
+        15
+      ],
+      [
+        "l",
+        2
+      ],
+      [
+        "",
+        10
+      ]
+    ]
   }
 }

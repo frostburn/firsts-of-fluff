@@ -363,6 +363,7 @@ class PuppetStage {
       dying && !air ? FO.clamp(e.dead / 0.35, 0, 1) : 1,
       air ? 0.48 : 0,
     );
+    if (e.guard > 0 && e.hp > 0) this.label("BRACED",e.x,e.y-h-18,"#e8c8a2");
     if (e.hp > 0 && e.collector && e.huntsPatch && g.escort.hp > 0)
       this.label("AFTER PATCH", e.x, e.y-h-21, "#e5ba85");
     if (e.hp > 0 && e.hp < e.max * 0.68) {

@@ -86,3 +86,7 @@ The complete nursery tours exposed a regression in the fixture-based verdict for
 ### 22 · Animate the planted and passing feet
 
 The close crop still alternated a frozen stride with a fighting guard. Sampled eight frames of free movement, then used the original walking cel as a deformable puppet: the two trouser legs pass about their hips on opposite phases, with a foot lift and return. A maximum of twenty small cels is cached. The previous and retained strips have identical position samples, including the stop. Some shoulder and hand movement remains baked into the original pose.
+
+### 23 · Read the padded guard
+
+A held jab beat a fresh bulldog without letting it start a swing. Padded enemies now brace after two light contacts and advertise the shoulder check. The same 131-frame hold took 15 damage and left 36 HP. Substituting K at the tell tore the seam for 37 damage with no injury and made the paw available. Retained the counterplay over a flat HP increase.

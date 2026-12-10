@@ -226,7 +226,7 @@ class Belt {
       this.pose("grab", 0.28);
       p.cd = 0.3;
       const e = nearby.find((e) => forward(e, 105));
-      if (e && (e.max < 90 || e.hp < e.max * 0.57 || e.stun > 0.16 || e.exposed > 0)) {
+      if (e && (!e.guard || e.exposed) && (e.max < 90 || e.hp < e.max * 0.57 || e.stun > 0.16 || e.exposed > 0)) {
         this.holding = e;
         e.wind = 0;
         this.grabTime = 1.6;
@@ -260,12 +260,32 @@ class Belt {
     let hit = false;
     for (const e of nearby)
       if (forward(e, reach)) {
-        const counter = e.exposed > 0;
+        const padded = ["bulldog","composite"].includes(e.type) && !e.unsewn;
+        if (padded && e.guard > 0 && !kick && !club && !finisher && !e.exposed) {
+          this.sound("pad");
+          this.message("Padded guard  ·  kick the seam", 0.85);
+          hit = true;
+          continue;
+        }
+        const brokeGuard = e.guard > 0;
+        const counter = e.exposed > 0 || brokeGuard;
+        e.guard = 0;
         this.damage(e, damage + (counter ? 12 : 0), face, kick || club || finisher ? 275 : 78);
         if (counter) {
           e.exposed = 0;
-          this.message("Seam counter", 0.75);
+          this.message(brokeGuard ? "Guard unstitched" : "Seam counter", 0.75);
         }
+        if (padded && e.hp > 0 && !kick && !finisher && !club && !counter) {
+          e.pressure = (e.pressure || 0) + 1;
+          if (e.pressure >= 2) {
+            e.pressure = 0;
+            e.guard = 0.70;
+            e.wind = e.maxWind = 0.62;
+            e.stun = 0;
+            e.face = -face;
+            this.sound("strain");
+          }
+        } else e.pressure = 0;
         hit = true;
       }
     for (const o of this.props)
@@ -420,6 +440,7 @@ class Belt {
     return this.active || (this.stage === 3 && this.wave < 2 && this.rescueLock()) ? [800, 1490, 2200][this.wave] : 2200;
   }
   updateEnemy(e, dt) {
+    e.guard = Math.max(0, (e.guard || 0) - dt);
     e.step += dt;
     if (e.impactAge !== undefined) e.impactAge += dt;
     e.cd -= dt;
