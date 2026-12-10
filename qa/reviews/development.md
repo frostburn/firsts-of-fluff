@@ -70,3 +70,7 @@ The rear clown now enters with Patch's warning and pursues him until Bear interv
 ### 18 · A vent with an honest footprint
 
 The old 44-unit painted rectangle hurt Bear across 70 units of depth and stayed red after its active window. Replayed a valid second-wave edge case at Y=581: the new inset grate encloses the same 13-damage hit, fills during the warning, and goes cold when the valve shuts. Discarded the first fixture because the first encounter wall clamped it outside the hazard.
+
+### 19 · Rescue without a full-floor backtrack
+
+A survivor missed in wave one could require a walk back across two cleared rooms after the clothesline. Each section now releases its next encounter after its local lock opens. An old wave-three save with a closed lock still works: its nearest live lock gains a direction marker and stays reachable. Use the same rule for all old cage-state combinations.

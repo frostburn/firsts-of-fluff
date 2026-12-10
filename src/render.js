@@ -160,6 +160,12 @@ class PuppetStage {
     layer.push([g.p.y, () => this.hero(g)]);
     layer.sort((a, b) => a[0] - b[0]);
     for (const [, draw] of layer) draw();
+    const lock=g.rescueLock();
+    if (lock) {
+      const px=FO.clamp(lock.x,cam+62,cam+width-62);
+      const dir = lock.x < g.p.x ? "←" : "→";
+      this.label(dir+"  CAGE LOCK",px,lock.y+24,"#f1cb85");
+    }
     for (const f of g.fx) {
       c.globalAlpha = Math.min(1, f.life * 2);
       if (f.kind === "limb") {

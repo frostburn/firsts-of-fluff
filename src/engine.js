@@ -95,6 +95,11 @@ class Belt {
       this.message("VELVET  /  The doors are open. Bring that press down!", 5);
     }
   }
+  rescueLock() {
+    if (this.stage !== 3 || this.active || this.carry) return null;
+    return this.props.filter(o => o.type === "cage" && o.hp > 0 && o.x <= [780,1460,2200][this.wave])
+      .sort((a,b) => Math.abs(this.p.x-a.x)-Math.abs(this.p.x-b.x))[0] || null;
+  }
   updateGoal() {
     if (this.carry) this.goal = "Carry your brother to the exit →";
     else if (this.stage === 4 && this.revolt)
@@ -103,6 +108,7 @@ class Belt {
         : this.active
           ? "Clear the extraction floor"
           : "Lead the survivors to the exit →";
+    else if (this.rescueLock()) this.goal = "Free the prisoner  ·  " + this.freed + "/2";
     else if (!this.active && this.wave < 2)
       this.goal = "Advance through the district →";
     else if (!this.active && this.stage === 3 && this.freed < 2)
@@ -405,7 +411,7 @@ class Belt {
     }
   }
   limit() {
-    return this.active ? [800, 1490, 2200][this.wave] : 2200;
+    return this.active || (this.stage === 3 && this.wave < 2 && this.rescueLock()) ? [800, 1490, 2200][this.wave] : 2200;
   }
   updateEnemy(e, dt) {
     e.step += dt;
@@ -758,7 +764,7 @@ class Belt {
       this.updateGoal();
       this.sound("clear");
     }
-    if (!this.active && this.wave < 2 && p.x >= [780, 1460][this.wave]) {
+    if (!this.active && this.wave < 2 && !this.rescueLock() && p.x >= [780, 1460][this.wave]) {
       this.wave++;
       this.emit("checkpoint", {
         stage: this.stage,
@@ -785,7 +791,7 @@ class Belt {
     }
     if (!this.active && this.wave === 2 && p.x > 2085) {
       if (this.stage === 3 && this.freed < 2) {
-        this.message("A prisoner is still locked in a cage", 1);
+        this.message("Patch is waiting at the lock", 1);
         return;
       }
       if (
