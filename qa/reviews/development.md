@@ -82,3 +82,7 @@ The prior opener listed six buttons yet gave no cue about lane alignment, the de
 ### 21 · Patch stops when cornered
 
 The complete nursery tours exposed a regression in the fixture-based verdict for pass 17: mobile players outran the clown with zero cost. Compared two variants in independent nursery runs. A nearby collector plus a frightened stop produced 18 escort damage for the frontliner and zero for the guardian, while a partial slow produced zero for both. Retained the stop until the player interrupts or clears the collector.
+
+### 22 · Animate the planted and passing feet
+
+The close crop still alternated a frozen stride with a fighting guard. Sampled eight frames of free movement, then used the original walking cel as a deformable puppet: the two trouser legs pass about their hips on opposite phases, with a foot lift and return. A maximum of twenty small cels is cached. The previous and retained strips have identical position samples, including the stop. Some shoulder and hand movement remains baked into the original pose.

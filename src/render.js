@@ -398,6 +398,30 @@ class PuppetStage {
       c.fillRect(e.x - 24, e.y - h - 11, (48 * e.hp) / e.max, 4);
     }
   }
+  walkCel(phase) {
+    // Deform each trouser leg about its hip. Bake at most twenty poses so the
+    // normal paint path remains one sprite blit, including on mobile.
+    const count=20, index=Math.floor(phase/(Math.PI*2)*count)%count;
+    const key="stride-"+index;
+    if (this.art[key]) return key;
+    const im=this.art.walk, w=im.width, h=im.height;
+    const cel=document.createElement("canvas"); cel.width=w; cel.height=h;
+    const c=cel.getContext("2d");
+    const a=2*Math.PI*index/count;
+    const hips=Math.floor(h*0.60), cut=Math.floor(w*0.48);
+    c.drawImage(im,0,0,w,hips,0,0,w,hips);
+    for(let side=0;side<2;side++) {
+      const x=side ? cut : 0, sw=side ? w-cut : cut;
+      const travel=(side ? -1 : 1)*(1-Math.cos(a))*h*0.167;
+      const lift=Math.max(0, Math.sin(a)*(side ? 1 : -1))*h*0.052;
+      for(let y=hips;y<h;y+=2) {
+        const f=(y-hips)/(h-hips), flex=f*f*(3-2*f);
+        c.drawImage(im,x,y,sw,Math.min(2,h-y),x+travel*flex,y-lift*flex,sw,2.4);
+      }
+    }
+    this.art[key]=cel;
+    return key;
+  }
   hero(g) {
     const p = g.p,
       h = 197 * (0.95 + (p.y - 500) / 900);
@@ -405,7 +429,7 @@ class PuppetStage {
     if (g.holding || p.sling) name = "grab";
     const stride = p.stride || 0;
     const gait = p.pose === "idle" ? Math.min(1, Math.hypot(p.vx || 0, p.vy || 0) / 230) : 0;
-    if (name === "idle" && gait > 0.36 && Math.cos(stride) > -0.25) name = "walk";
+    if (name === "idle" && gait > 0.36) name = this.walkCel(stride);
     const strike = p.strike;
     let reach = 0, coil = 0;
     if (strike) {
