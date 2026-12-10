@@ -239,8 +239,8 @@ class Belt {
     s.landed = hit;
     p.lastLanded = hit && !kick;
     if (hit) {
-      this.hitstop = 0.045;
-      this.shake = kick ? 7 : 4;
+      this.hitstop = (kick || finisher || club ? 4 : 2) / 60;
+      this.shake = kick || finisher ? 2 : 0;
       this.sound(club ? "wood" : kick ? "kick" : "hit");
     } else this.sound("swish");
   }
@@ -269,6 +269,9 @@ class Belt {
     const braced =
       e.wind > 0 && (e.max >= 300 || (e.type === "bulldog" && force < 200));
     if (!braced) e.wind = 0;
+    e.impactAge = 0;
+    e.impactSize = braced ? 0.34 : force > 200 ? 1 : 0.60;
+    e.impactDir = dir;
     e.stun = (force > 200 ? 0.43 : 0.24) * (e.max >= 90 ? 0.68 : 1);
     e.slide = dir * force * (e.max >= 90 ? 0.68 : 1);
     e.cd = Math.max(e.cd, 0.4);
@@ -368,6 +371,7 @@ class Belt {
   }
   updateEnemy(e, dt) {
     e.step += dt;
+    if (e.impactAge !== undefined) e.impactAge += dt;
     e.cd -= dt;
     e.stun -= dt;
     e.swing = Math.max(0, (e.swing || 0) - dt);

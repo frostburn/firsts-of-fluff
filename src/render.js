@@ -276,6 +276,11 @@ class PuppetStage {
           : strike
             ? 0.12
             : bounce;
+    // A cloth body first buckles across its seam, then stretches away and settles.
+    const impact = e.impactAge ?? 1;
+    const weight = (e.impactSize || 0) * Math.max(0, 1 - impact / 0.34);
+    const buckle = weight * Math.cos(impact * 24);
+    if (!dying && weight) angle = weight * (e.impactDir || 1) * e.face * (0.25 + 0.19 * Math.sin(impact * 15));
     this.figure(
       e.type + (strike ? "-strike" : ""),
       e.x,
@@ -283,7 +288,7 @@ class PuppetStage {
       h,
       e.face,
       angle,
-      1 + bounce + (wind ? 0.04 : 0),
+      1 + bounce + (wind ? 0.04 : 0) + buckle * 0.21,
       lift,
       dying ? FO.clamp(e.dead / 0.35, 0, 1) : 1,
     );

@@ -14,3 +14,7 @@ The baseline punch removed 17 health on frame one before the eye had a chance to
 ### 04 · Confirming a combination
 
 Holding J previously delivered the finisher automatically. In the 150-health fixture, three taps now dealt 15, 20 and 34; sustained input produced 15 per jab. The root and strike angle identify the hook. Preserved autorepeat for basic jabs. Next: the receiver still looks upright and unaffected.
+
+### 05 · Impact through the body
+
+Frame strips showed the rat sliding upright after a kick. A damped recoil folds the torso at contact and rebounds while momentum carries the feet. Punch and kick now use two and four freeze frames, respectively. Kept the kick damage, reduced shake to two units. Next: a thrown body still floats standing up.
