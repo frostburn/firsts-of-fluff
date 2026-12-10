@@ -32,7 +32,7 @@ CLOCK = """(() => {
  Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
 })()"""
 OBSERVE = """() => {let g=state.game,p=g.p;return {mode:state.mode,time:g.time,px:p.x,py:p.y,pose:p.pose, 
- hp:p.hp,phase:p.attackPhase||null,holding:!!g.holding,hitstop:g.hitstop,camera:g.camera, 
+ hp:p.hp,strike:p.strike?{age:p.strike.age,contact:p.strike.contact,landed:p.strike.landed}:null,holding:!!g.holding,hitstop:g.hitstop,camera:g.camera, 
  enemies:g.enemies.map(e=>({type:e.type,x:e.x,y:e.y,hp:e.hp,wind:e.wind,slide:e.slide,flight:e.flight}))}}"""
 
 
