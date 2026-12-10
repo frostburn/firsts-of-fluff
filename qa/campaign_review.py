@@ -12,6 +12,7 @@ from playwright.sync_api import sync_playwright
 
 QA = Path(__file__).parent
 STYLES = ("jabber", "boxer", "wrestler", "outfighter")
+DIAGNOSTIC_STYLES = ("stationary", "counter")
 
 class QuietServer(SimpleHTTPRequestHandler):
     def log_message(self, *args):
@@ -32,6 +33,10 @@ def serve(root):
 
 def decide(s, style):
     p, foes = s["player"], s["enemies"]
+    if style == "stationary":
+        if foes:
+            return {"j"}
+        style = "jabber"
     if s["holding"]:
         return {"j"}
     if p["hp"] < 60 and p["thread"] and not s["carry"]:
@@ -46,14 +51,23 @@ def decide(s, style):
     wanted = set()
     if abs(dy)>12:
         wanted.add("s" if dy>0 else "w")
-    stand = {"jabber":83,"boxer":83,"wrestler":65,"outfighter":111}[style]
+    stand = {"jabber":83,"boxer":83,"wrestler":65,"outfighter":111,"counter":76}[style]
     if distance>stand or (distance>10 and dx*p["face"]<0):
         wanted.add("d" if dx>0 else "a")
+    if style=="counter" and foes and distance<155 and abs(dy)<41:
+        if target["exposed"]>0 and distance<115:
+            return wanted | {"j"}
+        if target["wind"]>0:
+            if target["wind"]<0.18 and p["cd"]<0.04:
+                return {"a" if dx<0 else "d","Space"}
+            return wanted
+        if target["max"]>=90 and target["cd"]<0.25 and not target["stunned"]:
+            return wanted
     if style=="outfighter" and foes:
         threat = next((e for e in foes if 0 < e["wind"] < 0.32 and abs(e["x"]-p["x"])<157 and abs(e["y"]-p["y"])<42), None)
         if threat and p["cd"]<0.09:
             return {"s" if p["y"]<582 else "w","Space"}
-    if distance<({"jabber":126,"boxer":126,"wrestler":117,"outfighter":143}[style]) and abs(dy)<45:
+    if distance<({"jabber":126,"boxer":126,"wrestler":117,"outfighter":143,"counter":126}[style]) and abs(dy)<45:
         if style=="wrestler" and foes and distance<99 and not target["air"] and (
             target["max"]<90 or target["hp"]<target["max"]*.54 or target["stunned"]
         ):
@@ -150,6 +164,8 @@ def run(browser, url, out, style, seed, max_ticks, capture, start, end):
         m["cleared"] |= any(e["type"]=="clear" for e in relevant)
         m["windups"]=dict(Counter(e["foe"] for e in relevant if e["type"]=="windup"))
         m["swings"]=dict(Counter(e["foe"] for e in relevant if e["type"]=="swing"))
+        m["slips"]=sum(e["type"]=="slip" for e in relevant)
+        m["counters"]=sum(e["type"]=="counter" for e in relevant)
         m["throws"]=sum(e["type"]=="throw" for e in relevant)
         m["foes_defeated"]=dict(Counter(e["foe"] for e in relevant if e["type"]=="landed" and e["hp"]==0))
         m["broken"]=dict(Counter(e["prop"] for e in relevant if e["type"]=="broken"))
@@ -185,7 +201,7 @@ def main():
     parser.add_argument("--root",type=Path,default=QA.parent)
     parser.add_argument("--url")
     parser.add_argument("--out",type=Path,required=True)
-    parser.add_argument("--styles",nargs="+",choices=STYLES,default=list(STYLES))
+    parser.add_argument("--styles",nargs="+",choices=STYLES + DIAGNOSTIC_STYLES,default=list(STYLES))
     parser.add_argument("--seeds",nargs="+",type=int,default=[73])
     parser.add_argument("--max-ticks",type=int,default=5000)
     parser.add_argument("--capture",action="store_true")

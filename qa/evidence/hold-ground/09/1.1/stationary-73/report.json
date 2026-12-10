@@ -1,0 +1,42 @@
+{
+  "completed": true,
+  "gates": {},
+  "style": "stationary",
+  "seed": 73,
+  "frames": 192,
+  "losses": 0,
+  "encounters": {
+    "1.1": {
+      "steps": 25,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "punch": 12
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "windups": {},
+      "swings": {},
+      "throws": 0,
+      "foes_defeated": {
+        "rat": 2
+      },
+      "broken": {}
+    }
+  },
+  "carry": false,
+  "freed": 0,
+  "boss_phases": [],
+  "story_panels": 0,
+  "errors": [],
+  "failure": null,
+  "url": "http://127.0.0.1:32939/",
+  "title": "Fists of Fluff \u00b7 A Plushmore Crime Story",
+  "final_mode": "play",
+  "viewport": [
+    960,
+    540
+  ],
+  "input_sample_frames": 8
+}

@@ -36,7 +36,8 @@ window.installObserver = function installObserver() {
     if (before>0 && e.wind<=0 && e.swing>0) record(g, 'swing', {foe:e.type});
     return result;
   });
-  track('sound', (g, run, name) => { if (name==='clear') record(g, 'clear', {}); return run(); });
+  track('sound', (g, run, name) => { if (name==='clear' || name==='slip') record(g, name, {}); return run(); });
+  track('message', (g, run, text) => { if (text==='Seam counter') record(g, 'counter', {}); return run(); });
   track('attack', (g, run, action) => {
     record(g, 'action', {action, x: Math.round(g.p.x), y: Math.round(g.p.y)});
     return run();
@@ -68,7 +69,7 @@ window.installObserver = function installObserver() {
       player:{x,y,hp,face,thread,cd}, active:g.active, holding:!!g.holding,
       enemies:g.enemies.filter(e=>e.hp>0).map(e=>({
         x:e.x,y:e.y,type:e.type,hp:e.hp,max:e.max,phase:e.phase,wind:e.wind,
-        stunned:e.stun>0.18,air:e.flight>0,cd:e.cd,
+        stunned:e.stun>0.18,air:e.flight>0,cd:e.cd,exposed:e.exposed || 0,
       })), props:g.props.filter(o=>o.hp>0).map(o=>({x:o.x,y:o.y,type:o.type})),
       carry:g.carry, freed:g.freed, revolt:g.revolt, score:g.score, events:events.splice(0)};
   };
