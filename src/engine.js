@@ -26,6 +26,7 @@ class Belt {
     this.drops = [];
     this.fx = [];
     this.hoops = [];
+    this.paws = [];
     this.props = this.data.props.map(([type, x, y]) => ({
       type,
       x,
@@ -42,6 +43,7 @@ class Belt {
     this.holding = null;
     this.finished = false;
     this.buffered = null;
+    this.taught = new Set();
     this.carry = false;
     this.revolt = false;
     this.notice = "";
@@ -54,6 +56,7 @@ class Belt {
         }
     if (stage === 4 && wave === 2) this.revolt = true;
     this.spawnWave();
+    if (this.stage === 0 && this.wave === 0) this.message("Line up your feet with the racketeer’s.", 3.2);
     this.updateGoal();
   }
   spawn(type, x, y) {
@@ -81,13 +84,25 @@ class Belt {
   }
   spawnWave() {
     this.active = true;
-    this.data.groups[this.wave].forEach((t, i) =>
-      this.spawn(t, this.p.x + 360 + i * 105, 556 + i * 30),
-    );
+    this.techniques = new Set();
+    this.wounds = 0;
+    this.data.groups[this.wave].forEach((t, i) => {
+      const collector = this.stage === 1 && this.wave === 2 && t === "clown";
+      this.spawn(t, collector ? this.escort.x - 64 : this.p.x + 360 + i * 105, collector ? this.escort.y : 556 + i * 30);
+      if (collector) {
+        this.enemies.at(-1).collector = true;
+        this.message("PATCH  /  Bear, behind us!", 2.8);
+      }
+    });
     if (this.stage === 4 && this.wave === 2) {
       this.revolt = true;
       this.message("VELVET  /  The doors are open. Bring that press down!", 5);
     }
+  }
+  rescueLock() {
+    if (this.stage !== 3 || this.active || this.carry) return null;
+    return this.props.filter(o => o.type === "cage" && o.hp > 0 && o.x <= [780,1460,2200][this.wave])
+      .sort((a,b) => Math.abs(this.p.x-a.x)-Math.abs(this.p.x-b.x))[0] || null;
   }
   updateGoal() {
     if (this.carry) this.goal = "Carry your brother to the exit →";
@@ -97,6 +112,7 @@ class Belt {
         : this.active
           ? "Clear the extraction floor"
           : "Lead the survivors to the exit →";
+    else if (this.rescueLock()) this.goal = "Free the prisoner  ·  " + this.freed + "/2";
     else if (!this.active && this.wave < 2)
       this.goal = "Advance through the district →";
     else if (!this.active && this.stage === 3 && this.freed < 2)
@@ -135,7 +151,7 @@ class Belt {
   queueAction(action) {
     this.buffered = { action, until: this.time + 0.16 };
   }
-  attack(a) {
+  attack(a, deliberate = true) {
     const p = this.p;
     if (p.cd > 0 || this.finished || this.carry) return;
     if (a === "repair") {
@@ -145,16 +161,19 @@ class Belt {
         return;
       }
       p.thread--;
-      p.hp = Math.min(100, p.hp + 40);
-      p.cd = 0.62;
-      p.inv = 0.8;
-      this.pose("repair", 0.58);
-      this.sound("repair");
-      this.message("Emergency stitch  +40", 1.3);
+      p.stitch = { time: 0, healed: 0 };
+      p.cd = 0.64;
+      this.pose("repair", 0.6);
+      this.sound("thread");
+      this.message("Hold the seam…", 0.6);
       return;
     }
     if (a === "dodge") {
-      p.inv = 0.46;
+      const length = Math.hypot(p.inputX, p.inputY) || 1;
+      p.dashX = (p.inputX || (p.inputY ? 0 : p.face)) / length;
+      p.dashY = (p.inputY || 0) / length;
+      p.dashStart = { x: p.x, y: p.y };
+      p.inv = 0.25;
       p.dash = 0.25;
       p.cd = 0.55;
       this.pose("walk", 0.3);
@@ -165,16 +184,34 @@ class Belt {
       this.toss();
       return;
     }
+    if (p.loaner && (a === "punch" || a === "grab")) {
+      p.loaner = false;
+      this.paws.push({ x: p.x + 42*p.face, y: p.y, dir:p.face, time:0 });
+      p.cd = 0.36;
+      this.pose("throw", 0.32);
+      this.sound("swish");
+      return;
+    }
     let nearby = this.enemies
       .filter((e) => e.hp > 0 && Math.abs(e.y - p.y) < 52)
       .sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x));
-    if (nearby[0] && Math.abs(nearby[0].x - p.x) < 64)
+    if (!p.inputX && nearby[0] && Math.abs(nearby[0].x - p.x) < 64)
       p.face = Math.sign(nearby[0].x - p.x) || p.face;
     const forward = (e, range) =>
       Math.abs(e.y - p.y) < 55 &&
       (e.x - p.x) * p.face >= -18 &&
       (e.x - p.x) * p.face < range;
     if (a === "grab") {
+      const paw = this.drops.find(d => d.type === "paw" && Math.abs(d.x - p.x) < 92 && Math.abs(d.y - p.y) < 50);
+      if (paw) {
+        this.drops.splice(this.drops.indexOf(paw),1);
+        p.loaner = true;
+        p.cd = 0.19;
+        this.pose("grab",0.17);
+        this.message("Borrowed fist  ·  punch to lob");
+        this.sound("grab");
+        return;
+      }
       const tool = this.drops.find(
         (d) =>
           d.type === "club" &&
@@ -191,60 +228,116 @@ class Belt {
       this.pose("grab", 0.28);
       p.cd = 0.3;
       const e = nearby.find((e) => forward(e, 105));
-      if (e && (e.max < 90 || e.hp < e.max * 0.57 || e.stun > 0.16)) {
+      if (e && (!e.guard || e.exposed) && (e.max < 90 || e.hp < e.max * 0.57 || e.stun > 0.16 || e.exposed > 0)) {
         this.holding = e;
         e.wind = 0;
         this.grabTime = 1.6;
-        this.message("Grappled  ·  attack to throw", 1.2);
+        this.message("Aim at a chair or a toy. Attack to throw.", 1.6);
         this.sound("grab");
       } else if (e) this.message("Too heavy  ·  stagger or weaken first", 1.2);
       return;
     }
     const kick = a === "kick",
       club = p.club > 0 && !kick;
-    p.chain = !kick && p.chainTime > 0 ? (p.chain + 1) % 3 : 0;
+    // Held input remains a convenient jab. A fresh press confirms a combination.
+    p.chain = !kick && deliberate && p.lastLanded && p.chainTime > 0 ? (p.chain + 1) % 3 : 0;
+    p.lastLanded = false;
     p.chainTime = 0.65;
     const finisher = !kick && p.chain === 2,
-      damage = club ? 32 : kick ? 25 : finisher ? 29 : 17;
+      damage = club ? 32 : kick ? 25 : finisher ? 34 : p.chain === 1 ? 20 : 15;
     const reach = club ? 161 : kick ? 143 : 123;
     p.cd = kick ? 0.45 : finisher ? 0.37 : 0.25;
     this.pose(kick ? "kick" : "punch", p.cd * 0.86);
     if (club) p.club--;
-    p.x = FO.clamp(p.x + p.face * (kick ? 8 : 11), 28, this.limit());
+    p.strike = { kick, club, finisher, damage, reach, face: p.face, age: 0,
+      contact: kick ? 6 : finisher ? 5 : 3, total: p.cd, landed: false };
+  }
+  strikeContact(s) {
+    const p = this.p;
+    const { kick, club, finisher, damage, reach, face } = s;
+    const forward = (o) => Math.abs(o.y - p.y) < 52 &&
+      (o.x - p.x) * face >= -18 && (o.x - p.x) * face < reach;
+    const nearby = this.enemies.filter(e => e.hp > 0 && forward(e,reach+12))
+      .sort((a,b) => Math.abs(a.x-p.x)-Math.abs(b.x-p.x));
+    p.x = FO.clamp(p.x + face * (kick ? 8 : 11), 28, this.limit());
     let hit = false;
     for (const e of nearby)
       if (forward(e, reach)) {
-        this.damage(e, damage, p.face, kick || club || finisher ? 275 : 78);
+        const padded = ["bulldog","composite"].includes(e.type) && !e.unsewn;
+        if (padded && e.guard > 0 && !kick && !club && !finisher && !e.exposed) {
+          this.sound("pad");
+          this.message("Padded guard  ·  kick the seam", 0.85);
+          hit = true;
+          break;
+        }
+        const brokeGuard = e.guard > 0;
+        const counter = e.exposed > 0 || brokeGuard;
+        e.guard = 0;
+        this.damage(e, damage + (counter ? 12 : 0), face, kick || club || finisher ? 275 : 78);
+        if (counter || finisher || club)
+          this.techniques.add(counter ? "counter" : club ? "club" : "combination");
+        if (counter) {
+          e.exposed = 0;
+          this.message(brokeGuard ? "Guard unstitched" : "Seam counter", 0.75);
+        }
+        if (padded && e.hp > 0 && !kick && !finisher && !club && !counter) {
+          e.pressure = (e.pressure || 0) + 1;
+          if (e.pressure >= 2) {
+            e.pressure = 0;
+            e.guard = 0.70;
+            e.wind = e.maxWind = 0.62;
+            e.stun = 0;
+            e.face = -face;
+            this.sound("strain");
+          }
+        } else e.pressure = 0;
+        if (kick && !e.wind) e.bump = { age: 0, dir: face };
         hit = true;
+        if (!finisher && !club) break;
       }
     for (const o of this.props)
       if (o.hp > 0 && forward(o, reach)) {
         this.breakProp(o, damage);
         hit = true;
       }
+    s.landed = hit;
+    p.lastLanded = hit && !kick;
+    if (this.stage === 0 && this.wave === 0 && hit && !kick && !this.taught.has("chain")) {
+      this.taught.add("chain");
+      this.message("Tap punch again as Bear draws back.", 2.4);
+    }
     if (hit) {
-      this.hitstop = 0.045;
-      this.shake = kick ? 7 : 4;
-      this.sound(club ? "wood" : kick ? "kick" : "hit");
+      this.hitstop = (kick || finisher || club ? 4 : 2) / 60;
+      this.shake = kick || finisher ? 2 : 0;
+      this.sound(club ? "wood" : kick ? "kick" : finisher ? "hook" : "hit");
     } else this.sound("swish");
   }
   toss() {
     const p = this.p,
       e = this.holding;
     this.holding = null;
-    e.x = p.x + p.face * 65;
+    p.sling = { e, face: p.face, age: 0, lane: p.inputY || 0 };
+    e.stun = 0.3;
+    p.cd = 0.54;
+    p.inv = 0.3;
+    this.pose("throw", 0.46);
+    this.sound("grab");
+  }
+  releaseThrow(s) {
+    const p = this.p, e = s.e;
+    e.x = p.x + s.face * 40;
     e.y = p.y;
     e.flight = 0.58;
+    e.launchDir = s.face;
+    e.launchY = s.lane * 145;
     e.wall = false;
     e.struck = new Set();
-    this.damage(e, 30, p.face, 690);
-    e.slide = p.face * 690;
+    this.damage(e, 30, s.face, 690);
+    e.slide = s.face * 690;
     e.stun = 0.85;
-    p.cd = 0.5;
-    p.inv = 0.3;
-    this.pose("throw", 0.42);
+    p.sling = null;
     this.sound("kick");
-    this.message("Throw", 0.7);
+    this.message("Throw", 0.55);
   }
   damage(e, amount, dir, force) {
     if (e.hp <= 0) return;
@@ -253,33 +346,31 @@ class Belt {
     const braced =
       e.wind > 0 && (e.max >= 300 || (e.type === "bulldog" && force < 200));
     if (!braced) e.wind = 0;
+    e.flank = null;
+    if (e.collector) e.distracted = 2.6;
+    e.impactAge = 0;
+    e.impactSize = braced ? 0.34 : force > 200 ? 1 : 0.60;
+    e.impactDir = dir;
     e.stun = (force > 200 ? 0.43 : 0.24) * (e.max >= 90 ? 0.68 : 1);
     e.slide = dir * force * (e.max >= 90 ? 0.68 : 1);
-    e.cd = Math.max(e.cd, 0.4);
+    if (e.max < 300) e.cd = Math.max(e.cd, 0.4);
     if (braced) {
       e.stun = 0;
       e.slide *= 0.12;
     }
     this.hits = this.comboTime > 0 ? this.hits + 1 : 1;
     this.comboTime = 1.3;
-    this.score += amount * 3;
+    this.score += Math.min(amount, old) * 3;
     this.burst(e.x, e.y - e.height * 0.58, amount > 20 ? 11 : 5, "fluff", dir);
     if (old > e.max * 0.5 && e.hp <= e.max * 0.5) {
       this.burst(e.x, e.y - e.height * 0.65, 3, "button", dir);
       this.sound("button");
     }
-    if (old > e.max * 0.32 && e.hp <= e.max * 0.32) {
-      const key = e.type + "-strike";
-      this.fx.push({
-        x: e.x + dir * 27,
-        y: e.y - e.height * 0.48,
-        vx: dir * 120,
-        vy: -115,
-        life: 1.1,
-        kind: "limb",
-        key,
-        r: 9,
-      });
+    if (e.type === "bulldog" && !e.unsewn && e.hp <= e.max * 0.32) {
+      e.unsewn = true;
+      e.power = Math.max(1, e.power - 5);
+      this.drop(FO.clamp(e.x - dir * 38, 30, this.limit()), e.y + 3, "paw");
+      this.sound("pop");
     }
     if (!e.hp) {
       e.dead = 0.64;
@@ -294,10 +385,12 @@ class Belt {
       this.message("The press is still shielded");
       return;
     }
+    const previous = o.hp;
     o.hp -= dmg;
     o.flash = 0.18;
-    this.burst(o.x, o.y - 50, 7, "wood");
-    this.sound("wood");
+    this.burst(o.x, o.y - 50, o.type === "press" ? 3 : 7, o.type === "press" ? "button" : "wood");
+    this.sound(o.type === "press" ? "metal" : "wood");
+    if (o.type === "press" && previous > 60 && o.hp <= 60 && o.hp > 0) this.message("The drive belt is slipping", 1.1);
     if (o.hp <= 0) {
       this.score += 120;
       this.shake = 6;
@@ -311,7 +404,8 @@ class Belt {
         this.drop(o.x + 25, o.y);
       } else if (o.type === "press") {
         this.sound("collapse");
-        this.burst(o.x, o.y - 110, 55, "wood");
+        o.collapse = 0.8;
+        this.burst(o.x, o.y - 110, 12, "fluff");
         this.message("Extraction line destroyed");
       }
       this.updateGoal();
@@ -323,6 +417,9 @@ class Belt {
       target.hp = Math.max(0, target.hp - damage);
       target.inv = 0.82;
       target.cd = Math.max(target.cd, 0.21);
+      if (target.stitch) this.message("Thread broken", 0.8);
+      target.stitch = null;
+      target.strike = null;
       this.pose("hurt", 0.23);
       target.x = FO.clamp(target.x + dir * 27, 28, this.limit());
       if (this.holding) {
@@ -334,6 +431,7 @@ class Belt {
       target.hp = Math.max(0, target.hp - damage);
       target.inv = 1.5;
     }
+    if (this.active) this.wounds++;
     this.burst(target.x, target.y - 94, 10);
     this.shake = 6;
     this.sound("hurt");
@@ -347,22 +445,44 @@ class Belt {
     }
   }
   limit() {
-    return this.active ? [800, 1490, 2200][this.wave] : 2200;
+    return this.active || (this.stage === 3 && this.wave < 2 && this.rescueLock()) ? [800, 1490, 2200][this.wave] : 2200;
   }
   updateEnemy(e, dt) {
+    e.guard = Math.max(0, (e.guard || 0) - dt);
     e.step += dt;
+    if (e.impactAge !== undefined) e.impactAge += dt;
     e.cd -= dt;
     e.stun -= dt;
     e.swing = Math.max(0, (e.swing || 0) - dt);
+    if (this.p.sling?.e === e) {
+      const s = this.p.sling;
+      e.x = this.p.x + s.face * (74 - 9 * s.age);
+      e.y = this.p.y;
+      return;
+    }
     if (e === this.holding) {
       e.x = this.p.x + this.p.face * 74;
       e.y = this.p.y;
       return;
     }
+    if (e.bump) {
+      const bump = e.bump;
+      bump.age += dt;
+      const other = bump.age > 0.045 && this.enemies.find(t => t !== e && t.hp > 0 &&
+        (t.x-e.x)*bump.dir > -9 && (t.x-e.x)*bump.dir < 50 && Math.abs(t.y-e.y)<34);
+      if (other) {
+        this.techniques.add("bowling");
+        this.damage(other, 14, bump.dir, 175);
+        e.slide *= 0.55;
+        this.sound("plop");
+      }
+      if (other || bump.age > 0.27 || e.flight > 0) e.bump=null;
+    }
     if (Math.abs(e.slide) > 5) {
       e.x += e.slide * dt;
       e.slide *= Math.exp(-dt * (e.flight > 0 ? 1.9 : 7));
       if (e.flight > 0) {
+        e.y = FO.clamp(e.y + e.launchY * dt, 505, 661);
         for (const o of this.props)
           if (
             o.hp > 0 &&
@@ -371,8 +491,11 @@ class Belt {
             Math.abs(o.y - e.y) < 53
           ) {
             e.struck.add(o);
+            this.techniques.add("furniture");
             this.breakProp(o, 65);
-            this.damage(e, 12, Math.sign(e.slide), 180);
+            const momentum = e.slide;
+            this.damage(e, 12, Math.sign(momentum), 180);
+            e.slide = momentum * 0.78;
           }
         for (const other of this.enemies)
           if (
@@ -383,7 +506,9 @@ class Belt {
             Math.abs(other.y - e.y) < 46
           ) {
             e.struck.add(other);
+            this.techniques.add("bowling");
             this.damage(other, 28, Math.sign(e.slide), 300);
+            this.message("Two birds. One very soft stone.", 1.8);
           }
         if (!e.wall && (e.x < 35 || e.x > this.limit() - 15)) {
           e.wall = true;
@@ -393,19 +518,27 @@ class Belt {
         }
       }
     }
+    if (e.flight > 0 && e.flight <= dt) {
+      e.landing = 0.24;
+      this.sound("plop");
+    } else e.landing = Math.max(0, (e.landing || 0) - dt);
     e.flight = Math.max(0, e.flight - dt);
     e.x = FO.clamp(e.x, 25, this.limit());
     if (e.hp <= 0) {
       e.dead -= dt;
       return;
     }
-    if (e.stun > 0 || e.flight > 0) return;
+    e.exposed = Math.max(0, (e.exposed || 0) - dt);
+    e.recovery = Math.max(0, (e.recovery || 0) - dt);
+    if (e.stun > 0 || e.flight > 0 || e.recovery > 0) return;
     const p = this.p,
       guard = this.escort;
-    const huntsPatch =
+    e.distracted = Math.max(0, (e.distracted || 0) - dt);
+    const huntsPatch = (e.collector && !e.distracted) || (!e.collector &&
       this.stage === 1 &&
       ["clown", "worker"].includes(e.type) &&
-      Math.abs(e.x - p.x) > 105;
+      Math.abs(e.x - p.x) > 105);
+    e.huntsPatch = huntsPatch;
     const t = huntsPatch ? guard : p,
       dx = t.x - e.x,
       dy = t.y - e.y;
@@ -434,6 +567,13 @@ class Belt {
       e.wind -= dt;
       if (e.wind <= 0) {
         e.swing = 0.28;
+        if (t === p && p.dash > 0.065 && p.dashStart &&
+            Math.abs(p.dashStart.x - e.x) < 169 && Math.abs(p.dashStart.y - e.y) < 44) {
+          e.exposed = 0.78;
+          p.cd = Math.min(p.cd, Math.max(0, p.dash) + 0.035);
+          this.sound("slip");
+          this.message("Loose seam  ·  counter or grab", 0.85);
+        }
         if (e.type === "cotton" && e.phase > 0) {
           this.shake = 8;
           this.burst(e.x, e.y - 35, 19);
@@ -443,7 +583,7 @@ class Belt {
         const rush = ["bunny", "rabbit", "monkey"].includes(e.type);
         if (rush)
           e.x = FO.clamp(
-            e.x + e.face * (e.type === "bunny" ? 95 : 58),
+            e.x + e.face * Math.min(e.type === "bunny" ? 95 : 58, e.aimDistance),
             25,
             this.limit(),
           );
@@ -455,10 +595,11 @@ class Belt {
           this.hurt(t, e.power + (e.phase || 0) * 2, e.face);
         e.cd =
           e.type === "bunny"
-            ? 0.48
+            ? 0.85
             : e.type === "cotton"
-              ? 0.61
+              ? 0.95
               : 0.75 + Math.random() * 0.55;
+        e.recovery = e.max >= 300 ? 0.36 : 0.16;
         this.sound("swing");
       }
       return;
@@ -469,7 +610,7 @@ class Belt {
       : e.type === "cotton"
         ? 134
         : 88;
-    if (Math.abs(dx) < reach && Math.abs(dy) < 29 && e.cd <= 0) {
+    if (!e.flank && Math.abs(dx) < reach && Math.abs(dy) < 29 && e.cd <= 0) {
       e.wind =
         e.type === "clown"
           ? 0.85
@@ -478,7 +619,24 @@ class Belt {
             : e.type === "bunny"
               ? 0.44
               : 0.51;
+      e.aimDistance = Math.max(12, Math.abs(dx) - 48);
       e.maxWind = e.wind;
+      this.sound(e.max >= 90 ? "strain" : "windup");
+      return;
+    }
+    // A second fighter circles via the open lane while the first occupies the front.
+    const partner = this.enemies.find(other => other !== e && other.hp > 0 &&
+      !other.flank && Math.sign(other.x - t.x) === Math.sign(e.x - t.x) &&
+      Math.abs(other.x - t.x) + 8 < Math.abs(dx) && Math.abs(other.x - e.x) < 105);
+    if (!e.flank && partner && Math.abs(dx) < 230 && !huntsPatch && e.max < 300)
+      e.flank = { side: Math.sign(e.x - t.x) || 1, lane: t.y > 580 ? -1 : 1 };
+    if (e.flank) {
+      const fx = FO.clamp(t.x - e.flank.side * 100, 34, this.limit() - 10);
+      const fy = FO.clamp(t.y + e.flank.lane * 64, 508, 658);
+      e.y += FO.clamp(fy - e.y, -85 * dt, 85 * dt);
+      e.x += FO.clamp(fx - e.x, -e.speed * dt, e.speed * dt);
+      e.walk = true;
+      if (Math.abs(fx - e.x) < 10 || e.stun > 0) e.flank = null;
       return;
     }
     const moveX = Math.abs(dx) > reach * 0.68 ? Math.sign(dx) : 0;
@@ -508,21 +666,48 @@ class Belt {
     p.inv -= dt;
     p.poseTime -= dt;
     p.chainTime -= dt;
+    if (p.stitch) {
+      const stitch = p.stitch, prev = stitch.time;
+      stitch.time += dt;
+      for (const knot of [0.18, 0.43]) {
+        if (prev < knot && stitch.time >= knot) {
+          const gain = Math.min(20, 100 - p.hp);
+          p.hp += gain;
+          stitch.healed += gain;
+          this.sound("knot");
+        }
+      }
+      if (stitch.time >= 0.46) {
+        this.message("Seam closed  +" + stitch.healed, 1);
+        p.stitch = null;
+      }
+    }
     esc.inv = (esc.inv || 0) - dt;
     if (p.poseTime <= 0) p.pose = "idle";
     let dx = Number(keys.has("right")) - Number(keys.has("left")),
       dy = Number(keys.has("down")) - Number(keys.has("up"));
     p.walk = !!(dx || dy);
-    if (dx) p.face = dx;
+    p.inputX = dx;
+    p.inputY = dy;
+    if (dx && !(p.dash > 0) && !p.strike) p.face = dx;
     const speed =
       (this.carry ? 165 : this.holding ? 115 : 252) *
       (p.poseTime > 0 && p.pose !== "walk" ? 0.34 : 1);
+    // Start on the first input frame, settle through two short foot plants.
+    const targetVX = dx * speed * (dy ? 0.78 : 1);
+    const targetVY = dy * speed * 0.67;
+    p.vx = (p.vx || 0) + (targetVX - (p.vx || 0)) * (dx ? 0.62 : 0.55);
+    p.vy = (p.vy || 0) + (targetVY - (p.vy || 0)) * (dy ? 0.62 : 0.55);
+    p.stride = (p.stride || 0) + Math.hypot(p.vx, p.vy) * dt / 19;
     if (p.dash > 0) {
       p.dash -= dt;
-      p.x += p.face * 515 * dt;
+      const drive = 295 + 520 * Math.max(0, p.dash) / 0.25;
+      p.x += p.dashX * drive * dt;
+      p.y += p.dashY * drive * 0.67 * dt;
+      p.vx = p.vy = 0;
     }
-    p.x = FO.clamp(p.x + dx * dt * speed * (dy ? 0.78 : 1), 28, this.limit());
-    p.y = FO.clamp(p.y + dy * dt * speed * 0.67, 505, 661);
+    p.x = FO.clamp(p.x + dt * p.vx, 28, this.limit());
+    p.y = FO.clamp(p.y + dt * p.vy, 505, 661);
     if (this.holding) {
       this.grabTime -= dt;
       if (this.grabTime <= 0) this.toss();
@@ -531,11 +716,19 @@ class Belt {
     if (p.cd <= 0) {
       const action =
         this.buffered?.action || FO.actions.find((name) => keys.has(name));
-      if (action) this.attack(action);
+      if (action) this.attack(action, Boolean(this.buffered));
       this.buffered = null;
     }
+    if (p.sling && ++p.sling.age >= 6) this.releaseThrow(p.sling);
+    if (p.strike) {
+      const s = p.strike;
+      s.age++;
+      if (s.age === s.contact) this.strikeContact(s);
+      if (s.age / 60 >= s.total) p.strike = null;
+    }
     if (this.stage === 1 || this.stage === 2) {
-      esc.x += (p.x - 83 - esc.x) * Math.min(1, dt * 3);
+      const cornered = this.enemies.some(e => e.collector && e.hp > 0 && !e.distracted && Math.abs(e.x-esc.x) < 112);
+      esc.x += (p.x - 83 - esc.x) * (cornered ? 0 : 1) * Math.min(1, dt * 3);
       esc.y += (p.y - 12 - esc.y) * Math.min(1, dt * 3);
     }
     for (const e of this.enemies) {
@@ -547,6 +740,7 @@ class Belt {
     );
     for (const o of this.props) {
       o.flash = Math.max(0, (o.flash || 0) - dt);
+      o.collapse = Math.max(0, (o.collapse || 0) - dt);
       o.escape = Math.max(0, (o.escape || 0) - dt);
     }
     for (const ring of this.hoops) {
@@ -575,12 +769,24 @@ class Belt {
         });
       }
     }
+    this.paws = this.paws.filter(paw => {
+      paw.x += paw.dir * 650 * dt;
+      paw.time += dt;
+      const target = this.enemies.find(e => e.hp > 0 && Math.abs(e.y - paw.y) < 45 && Math.abs(e.x - paw.x) < 54);
+      if (target) {
+        this.techniques.add("borrowed fist");
+        this.damage(target, 34, paw.dir, 320);
+        this.sound("squeak");
+        this.message("Special delivery", 0.9);
+      }
+      return !target && paw.time < 0.64 && paw.x > 20 && paw.x < this.limit();
+    });
     this.hazards(dt);
     if (this.finished) return;
     this.drops = this.drops.filter((d) => {
       d.age += dt;
       if (
-        d.type === "club" ||
+        d.type === "club" || d.type === "paw" ||
         Math.abs(d.x - p.x) > 61 ||
         Math.abs(d.y - p.y) > 42 ||
         d.age < 0.22
@@ -607,10 +813,14 @@ class Belt {
     this.camera += (p.x - this.camera) * Math.min(1, dt * 4);
     if (this.active && !this.enemies.some((e) => e.hp > 0)) {
       this.active = false;
+      const bonus = (this.wounds === 0 ? 250 : 0) + this.techniques.size * 100;
+      this.score += bonus;
+      const result = this.wounds === 0 ? "Clean work" : "Street clear";
+      this.message(result + (bonus ? "  +" + bonus : "") , 1.65);
       this.updateGoal();
       this.sound("clear");
     }
-    if (!this.active && this.wave < 2 && p.x >= [780, 1460][this.wave]) {
+    if (!this.active && this.wave < 2 && !this.rescueLock() && p.x >= [780, 1460][this.wave]) {
       this.wave++;
       this.emit("checkpoint", {
         stage: this.stage,
@@ -637,7 +847,7 @@ class Belt {
     }
     if (!this.active && this.wave === 2 && p.x > 2085) {
       if (this.stage === 3 && this.freed < 2) {
-        this.message("A prisoner is still locked in a cage", 1);
+        this.message("Patch is waiting at the lock", 1);
         return;
       }
       if (
@@ -653,7 +863,8 @@ class Belt {
   }
   hazards(dt) {
     if (this.stage < 3) return;
-    const cycle = this.time % 4.5;
+    const vent = FO.vent, cycle = this.time % vent.period;
+    if (cycle >= vent.warn && cycle - dt < vent.warn && [1000,1710].some(x => Math.abs(this.p.x-x) < 280)) this.sound("valve");
     const washer = this.props.find((o) => o.type === "washer" && o.hp > 0);
     if (
       washer &&
@@ -666,14 +877,14 @@ class Belt {
     for (const x of [1000, 1710]) {
       if (this.stage === 3 && Math.abs(this.p.x - x) < 110 && this.p.y > 610)
         this.p.x -= 32 * dt;
-      if (cycle < 3.65 || cycle > 3.9) continue;
-      if (Math.abs(this.p.x - x) < 60 && Math.abs(this.p.y - 552) < 35)
+      if (cycle < vent.open || cycle > vent.close) continue;
+      if (Math.abs(this.p.x - x) < vent.halfWidth && Math.abs(this.p.y - 552) < vent.halfDepth)
         this.hurt(this.p, 13, -1);
       for (const e of this.enemies)
         if (
           e.hp > 0 &&
-          Math.abs(e.x - x) < 60 &&
-          Math.abs(e.y - 552) < 35 &&
+          Math.abs(e.x - x) < vent.halfWidth &&
+          Math.abs(e.y - 552) < vent.halfDepth &&
           (e.hazardAt || 0) < this.time
         ) {
           this.damage(e, 22, 1, 190);

@@ -167,6 +167,9 @@ footer button {
   letter-spacing: -0.1em;
 }
 #arena {
+  max-width: 229.166667vh;
+  max-width: 229.166667dvh;
+  margin-inline: auto;
   background: #121514;
 }
 #canvas {
@@ -650,5 +653,13 @@ dd {
   .actions {
     max-width: 175px;
     grid-template-columns: repeat(3, minmax(45px, 1fr));
+  }
+}
+@media (min-aspect-ratio: 3/4) and (max-aspect-ratio: 575/720) {
+  #canvas {
+    position: absolute;
+    top: 50%;
+    height: calc(100vw * 720 / 575);
+    transform: translateY(-50%);
   }
 }
