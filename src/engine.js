@@ -801,7 +801,8 @@ class Belt {
   }
   hazards(dt) {
     if (this.stage < 3) return;
-    const cycle = this.time % 4.5;
+    const vent = FO.vent, cycle = this.time % vent.period;
+    if (cycle >= vent.warn && cycle - dt < vent.warn && [1000,1710].some(x => Math.abs(this.p.x-x) < 280)) this.sound("valve");
     const washer = this.props.find((o) => o.type === "washer" && o.hp > 0);
     if (
       washer &&
@@ -814,14 +815,14 @@ class Belt {
     for (const x of [1000, 1710]) {
       if (this.stage === 3 && Math.abs(this.p.x - x) < 110 && this.p.y > 610)
         this.p.x -= 32 * dt;
-      if (cycle < 3.65 || cycle > 3.9) continue;
-      if (Math.abs(this.p.x - x) < 60 && Math.abs(this.p.y - 552) < 35)
+      if (cycle < vent.open || cycle > vent.close) continue;
+      if (Math.abs(this.p.x - x) < vent.halfWidth && Math.abs(this.p.y - 552) < vent.halfDepth)
         this.hurt(this.p, 13, -1);
       for (const e of this.enemies)
         if (
           e.hp > 0 &&
-          Math.abs(e.x - x) < 60 &&
-          Math.abs(e.y - 552) < 35 &&
+          Math.abs(e.x - x) < vent.halfWidth &&
+          Math.abs(e.y - 552) < vent.halfDepth &&
           (e.hazardAt || 0) < this.time
         ) {
           this.damage(e, 22, 1, 190);

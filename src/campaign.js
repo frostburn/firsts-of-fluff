@@ -1,5 +1,6 @@
 "use strict";
 const FO = {};
+FO.vent = { period: 4.5, warn: 2.85, open: 3.65, close: 3.9, halfWidth: 60, halfDepth: 35 };
 FO.actions = ["repair", "dodge", "grab", "kick", "punch"];
 FO.imagePath = (name) => "assets/" + name + ".webp";
 FO.units = {

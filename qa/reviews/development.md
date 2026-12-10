@@ -66,3 +66,7 @@ The final hit removed the machine instantly. The foreground cutaway also made it
 ### 17 · Make Patch's escort matter
 
 The rear clown now enters with Patch's warning and pursues him until Bear intervenes. The same forward-only sequence cost Patch 18 HP; all independent baseline policies had gone through without protecting him. Kept a grace period after an interception. Other nursery fights still give the player space. Next: the vent hurts feet outside its painted box.
+
+### 18 · A vent with an honest footprint
+
+The old 44-unit painted rectangle hurt Bear across 70 units of depth and stayed red after its active window. Replayed a valid second-wave edge case at Y=581: the new inset grate encloses the same 13-damage hit, fills during the warning, and goes cold when the valve shuts. Discarded the first fixture because the first encounter wall clamped it outside the hazard.

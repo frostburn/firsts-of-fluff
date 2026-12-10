@@ -485,27 +485,32 @@ class PuppetStage {
     }
   }
   zone(g, x, y) {
-    const c = this.c,
-      t = g.time % 4.5;
-    c.fillStyle = t > 3 ? "rgba(234,106,65,.4)" : "rgba(218,175,88,.13)";
-    c.fillRect(x - 61, y - 22, 122, 44);
-    c.strokeStyle = t > 3 ? "#ed936f" : "#a18558";
-    c.setLineDash([6, 8]);
-    c.strokeRect(x - 61, y - 22, 122, 44);
-    c.setLineDash([]);
-    if (t > 3.64 && t < 4.02) {
-      c.fillStyle = "rgba(235,220,192,.65)";
-      for (let i = 0; i < 14; i++) {
-        c.beginPath();
-        c.arc(
-          x + Math.sin(i * 75) * 42,
-          y - 10 - i * 11,
-          12 + i * 0.9,
-          0,
-          Math.PI * 2,
-        );
-        c.fill();
+    const c = this.c, vent = FO.vent, t = g.time % vent.period;
+    const warning = t >= vent.warn && t <= vent.close;
+    const progress = FO.clamp((t - vent.warn) / (vent.open - vent.warn), 0, 1);
+    const w=vent.halfWidth, h=vent.halfDepth;
+    c.save(); c.translate(x,y);
+    c.fillStyle = "#242623"; c.fillRect(-w,-h,2*w,2*h);
+    c.strokeStyle = warning ? "#e6b278" : "#776b59"; c.lineWidth=2;
+    c.strokeRect(-w,-h,2*w,2*h);
+    for(let i=-5;i<=5;i++) {
+      c.strokeStyle = "#4c4940"; c.beginPath(); c.moveTo(i*10-3,-h+6); c.lineTo(i*10+3,h-6); c.stroke();
+    }
+    if (warning) {
+      c.fillStyle="rgba(215,148,74,.24)"; c.fillRect(-w,h-2*h*progress,2*w,2*h*progress);
+      c.fillStyle="#f1c48b"; c.fillRect(-w,h-3,2*w*progress,3);
+    }
+    if (t >= vent.open && t < vent.close+0.12) {
+      const age = (t-vent.open)/(vent.close+0.12-vent.open);
+      c.globalAlpha=Math.sin(age*Math.PI)*0.68;
+      const steam=c.createLinearGradient(0,0,0,-140);
+      steam.addColorStop(0,"#dfd1b3"); steam.addColorStop(1,"rgba(230,223,204,0)");
+      c.fillStyle=steam;
+      for(let i=-1;i<=1;i++) {
+        c.beginPath(); c.moveTo(i*32-4,0); c.quadraticCurveTo(i*32-16,-58,i*32-22,-143);
+        c.lineTo(i*32+24,-143); c.quadraticCurveTo(i*32+4,-50,i*32+4,0); c.fill();
       }
     }
+    c.restore();
   }
 }

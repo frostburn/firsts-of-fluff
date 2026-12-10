@@ -750,5 +750,44 @@
       510
     ],
     "wave": 1
+  },
+  "route": {
+    "stage": 3,
+    "wave": 2,
+    "setup": "g.enemies=[];g.p.x=2010;g.p.y=582;g.camera=2010;g.freed=1;g.props.find(o=>o.type==='cage'&&o.x===530).hp=0;g.props.find(o=>o.type==='cage'&&o.x===1320).hp=16",
+    "steps": [
+      [
+        "d",
+        12
+      ],
+      [
+        "d",
+        12
+      ],
+      [
+        "",
+        8
+      ],
+      [
+        "a",
+        15
+      ],
+      [
+        "a",
+        15
+      ],
+      [
+        "a",
+        15
+      ],
+      [
+        "a",
+        15
+      ],
+      [
+        "a",
+        15
+      ]
+    ]
   }
 }

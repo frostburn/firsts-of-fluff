@@ -71,6 +71,8 @@ class Soundtrack {
     } else if (id === "grab") {
       this.hiss(0.095,0.4,2700);
       this.tone(360,0.065,0.17,"triangle",176,0.055);
+    } else if (id === "valve") {
+      this.hiss(0.33,0.27,2300); this.tone(620,0.2,0.065,"sine",780);
     } else if (id === "metal") {
       this.tone(195,0.22,0.31,"triangle",146); this.tone(735,0.12,0.12,"sine",590);
     } else if (id === "pop" || id === "plop") {
