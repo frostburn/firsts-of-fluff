@@ -1,0 +1,435 @@
+{
+  "completed": true,
+  "gates": {
+    "ending": true,
+    "all_encounters": true,
+    "all_cleared": true,
+    "both_locks": true,
+    "carried_brother": true,
+    "boss_phases": true,
+    "broken_press": true
+  },
+  "style": "counter",
+  "seed": 73,
+  "frames": 7592,
+  "losses": 0,
+  "encounters": {
+    "1.1": {
+      "steps": 25,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "punch": 5
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "windups": {},
+      "swings": {},
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "rat": 2
+      },
+      "broken": {
+        "chair": 1
+      }
+    },
+    "1.2": {
+      "steps": 217,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "punch": 9,
+        "dodge": 2
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "windups": {
+        "bulldog": 2
+      },
+      "swings": {
+        "bulldog": 2
+      },
+      "slips": 2,
+      "counters": 2,
+      "throws": 0,
+      "foes_defeated": {
+        "monkey": 1,
+        "bulldog": 1
+      },
+      "broken": {}
+    },
+    "1.3": {
+      "steps": 52,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "punch": 10,
+        "dodge": 2
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "windups": {
+        "bulldog": 2
+      },
+      "swings": {
+        "bulldog": 2
+      },
+      "slips": 2,
+      "counters": 2,
+      "throws": 0,
+      "foes_defeated": {
+        "rabbit": 1,
+        "rat": 1,
+        "bulldog": 1
+      },
+      "broken": {
+        "chair": 1
+      }
+    },
+    "2.1": {
+      "steps": 25,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "punch": 5
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "windups": {},
+      "swings": {},
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "rat": 1,
+        "clown": 1
+      },
+      "broken": {
+        "crate": 1
+      }
+    },
+    "2.2": {
+      "steps": 29,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "punch": 6
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "windups": {},
+      "swings": {},
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "monkey": 1,
+        "rabbit": 1
+      },
+      "broken": {
+        "chair": 1
+      }
+    },
+    "2.3": {
+      "steps": 51,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "punch": 11
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "windups": {},
+      "swings": {},
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "clown": 1,
+        "rabbit": 1,
+        "worker": 1
+      },
+      "broken": {
+        "crate": 1
+      }
+    },
+    "3.1": {
+      "steps": 26,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "punch": 5
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "windups": {},
+      "swings": {},
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "rabbit": 1,
+        "monkey": 1
+      },
+      "broken": {
+        "crate": 1
+      }
+    },
+    "3.2": {
+      "steps": 36,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "punch": 6,
+        "dodge": 1
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "windups": {
+        "bulldog": 1
+      },
+      "swings": {
+        "bulldog": 1
+      },
+      "slips": 1,
+      "counters": 1,
+      "throws": 0,
+      "foes_defeated": {
+        "rat": 1,
+        "bulldog": 1
+      },
+      "broken": {}
+    },
+    "3.3": {
+      "steps": 95,
+      "least_hp": 81,
+      "end_hp": 94,
+      "cleared": true,
+      "actions": {
+        "punch": 18,
+        "dodge": 8
+      },
+      "damage_received": 19,
+      "patch_damage": 0,
+      "windups": {
+        "bunny": 8,
+        "rabbit": 1
+      },
+      "swings": {
+        "bunny": 8,
+        "rabbit": 1
+      },
+      "slips": 8,
+      "counters": 7,
+      "throws": 0,
+      "foes_defeated": {
+        "rabbit": 1,
+        "bunny": 1
+      },
+      "broken": {
+        "chair": 1
+      }
+    },
+    "4.1": {
+      "steps": 32,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "punch": 8
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "windups": {},
+      "swings": {},
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "worker": 2
+      },
+      "broken": {
+        "cage": 1
+      }
+    },
+    "4.2": {
+      "steps": 73,
+      "least_hp": 87,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "punch": 15,
+        "dodge": 3
+      },
+      "damage_received": 13,
+      "patch_damage": 0,
+      "windups": {
+        "composite": 3
+      },
+      "swings": {
+        "composite": 3
+      },
+      "slips": 3,
+      "counters": 3,
+      "throws": 0,
+      "foes_defeated": {
+        "composite": 1,
+        "clown": 1
+      },
+      "broken": {
+        "washer": 1,
+        "cage": 1
+      }
+    },
+    "4.3": {
+      "steps": 63,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "punch": 11,
+        "dodge": 2
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "windups": {
+        "composite": 2
+      },
+      "swings": {
+        "composite": 2
+      },
+      "slips": 2,
+      "counters": 2,
+      "throws": 0,
+      "foes_defeated": {
+        "worker": 1,
+        "composite": 1
+      },
+      "broken": {
+        "crate": 1
+      }
+    },
+    "5.1": {
+      "steps": 45,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "punch": 11,
+        "dodge": 1
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "windups": {
+        "composite": 1
+      },
+      "swings": {
+        "composite": 1
+      },
+      "slips": 1,
+      "counters": 1,
+      "throws": 0,
+      "foes_defeated": {
+        "worker": 1,
+        "composite": 1
+      },
+      "broken": {
+        "crate": 1
+      }
+    },
+    "5.2": {
+      "steps": 114,
+      "least_hp": 91,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "dodge": 8,
+        "punch": 24
+      },
+      "damage_received": 31,
+      "patch_damage": 0,
+      "windups": {
+        "cotton": 8
+      },
+      "swings": {
+        "cotton": 8
+      },
+      "slips": 8,
+      "counters": 8,
+      "throws": 0,
+      "foes_defeated": {
+        "cotton": 1
+      },
+      "broken": {}
+    },
+    "5.3": {
+      "steps": 45,
+      "least_hp": 87,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "punch": 14
+      },
+      "damage_received": 13,
+      "patch_damage": 0,
+      "windups": {},
+      "swings": {},
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "worker": 1,
+        "rabbit": 1
+      },
+      "broken": {
+        "crate": 1,
+        "press": 1
+      }
+    }
+  },
+  "carry": true,
+  "freed": 2,
+  "boss_phases": [
+    [
+      "bunny",
+      0
+    ],
+    [
+      "bunny",
+      1
+    ],
+    [
+      "cotton",
+      0
+    ],
+    [
+      "cotton",
+      1
+    ],
+    [
+      "cotton",
+      2
+    ]
+  ],
+  "story_panels": 21,
+  "errors": [],
+  "failure": null,
+  "url": "http://127.0.0.1:34077/",
+  "title": "Fists of Fluff \u00b7 A Plushmore Crime Story",
+  "final_mode": "ending",
+  "viewport": [
+    960,
+    540
+  ],
+  "input_sample_frames": 8
+}
