@@ -38,3 +38,7 @@ Removing the boss cooldown reset initially produced rushes that sailed behind a 
 ### 10 · Slip and catch the loose seam
 
 A late dodge used to avoid the swing but swallowed the reply at frames 46–51. The same keys now produce an exposed seam and a 27-damage counter at frame 51, from behind the rat. Early escapes retain normal recovery. Kept the timed reward without adding an input. Next: repairs are instantaneous and overstate their result.
+
+### 11 · Stitch in a safe opening
+
+At 77 health the old repair instantly displayed +40 despite yielding 23. Two interruptible knots now raise health to 97 and 100 at the test samples, with a matching +23 receipt. The visible thread loops and tightens during the spend. Next: cage art can hide Bear's hands during an attack.

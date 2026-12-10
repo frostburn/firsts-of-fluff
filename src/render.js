@@ -370,6 +370,14 @@ class PuppetStage {
       bob + tuck * 5,
       p.inv > 0 && p.pose === "hurt" ? 0.75 : 1,
     );
+    if (p.stitch) {
+      const c = this.c, knot = Math.min(1, p.stitch.time / 0.46);
+      c.save(); c.translate(p.x, p.y - h * 0.5); c.scale(p.face, 1);
+      const hand = 15 + Math.abs(Math.sin(knot * Math.PI * 2)) * 29;
+      c.strokeStyle = "#ebc88f"; c.lineWidth = 2.4; c.beginPath();
+      c.moveTo(-2,4); c.quadraticCurveTo(13, 30 * (1-knot), hand, -8);
+      c.stroke(); c.restore();
+    }
     if (g.carry)
       this.figure(
         "brother",

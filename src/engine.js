@@ -145,12 +145,11 @@ class Belt {
         return;
       }
       p.thread--;
-      p.hp = Math.min(100, p.hp + 40);
-      p.cd = 0.62;
-      p.inv = 0.8;
-      this.pose("repair", 0.58);
-      this.sound("repair");
-      this.message("Emergency stitch  +40", 1.3);
+      p.stitch = { time: 0, healed: 0 };
+      p.cd = 0.64;
+      this.pose("repair", 0.6);
+      this.sound("thread");
+      this.message("Hold the seam…", 0.6);
       return;
     }
     if (a === "dodge") {
@@ -350,6 +349,8 @@ class Belt {
       target.hp = Math.max(0, target.hp - damage);
       target.inv = 0.82;
       target.cd = Math.max(target.cd, 0.21);
+      if (target.stitch) this.message("Thread broken", 0.8);
+      target.stitch = null;
       target.strike = null;
       this.pose("hurt", 0.23);
       target.x = FO.clamp(target.x + dir * 27, 28, this.limit());
@@ -570,6 +571,22 @@ class Belt {
     p.inv -= dt;
     p.poseTime -= dt;
     p.chainTime -= dt;
+    if (p.stitch) {
+      const stitch = p.stitch, prev = stitch.time;
+      stitch.time += dt;
+      for (const knot of [0.18, 0.43]) {
+        if (prev < knot && stitch.time >= knot) {
+          const gain = Math.min(20, 100 - p.hp);
+          p.hp += gain;
+          stitch.healed += gain;
+          this.sound("knot");
+        }
+      }
+      if (stitch.time >= 0.46) {
+        this.message("Seam closed  +" + stitch.healed, 1);
+        p.stitch = null;
+      }
+    }
     esc.inv = (esc.inv || 0) - dt;
     if (p.poseTime <= 0) p.pose = "idle";
     let dx = Number(keys.has("right")) - Number(keys.has("left")),
