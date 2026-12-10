@@ -94,3 +94,7 @@ A held jab beat a fresh bulldog without letting it start a swing. Padded enemies
 ### 24 · Separate a jab from crowd control
 
 In a two-rat line, each jab damaged both bodies on the same frame and a kick repeated the same hit. The nearest body now intercepts ordinary jabs. A kick drives that body into the bystander for a smaller delayed second impact; a hook or club still sweeps the group. The paired line strips and HP timelines show separate consequences for the same three commands. Explicit directional input also wins over automatic facing.
+
+### 25 · Reward an encounter worth replaying
+
+The clear fixture still taught punching while the opponent lay defeated. Clears now replace stale tutorials with the outcome. A clean room earns 250, and each distinct successful advanced technique earns 100 once per room. Overkill no longer inflates the score. The ending retains the best completed campaign locally. A short repeatable encounter is the unit of mastery; repeated use of one trick does not farm the bonus.

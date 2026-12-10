@@ -192,12 +192,16 @@ function events(name, data) {
 }
 function ending(score) {
   storeCheckpoint(null);
+  const oldBest = Number(storage.read("best.v2")) || 0;
+  const best = Math.max(oldBest, score);
+  storage.write("best.v2", best);
   state.mode = "ending";
   showModal(
     "Chapter one complete",
     "The streets remain",
     '<p>Bear brought his brother home. Patch followed him into the rain.</p><p class="tiny">Final score &nbsp; ' +
       Math.round(score).toLocaleString() +
+      " &nbsp;·&nbsp; " + (score > oldBest && oldBest > 0 ? "New personal best" : "Personal best &nbsp;" + Math.round(best).toLocaleString()) +
       "</p>",
     [
       [

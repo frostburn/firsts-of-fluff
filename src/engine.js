@@ -84,6 +84,8 @@ class Belt {
   }
   spawnWave() {
     this.active = true;
+    this.techniques = new Set();
+    this.wounds = 0;
     this.data.groups[this.wave].forEach((t, i) => {
       const collector = this.stage === 1 && this.wave === 2 && t === "clown";
       this.spawn(t, collector ? this.escort.x - 64 : this.p.x + 360 + i * 105, collector ? this.escort.y : 556 + i * 30);
@@ -272,6 +274,8 @@ class Belt {
         const counter = e.exposed > 0 || brokeGuard;
         e.guard = 0;
         this.damage(e, damage + (counter ? 12 : 0), face, kick || club || finisher ? 275 : 78);
+        if (counter || finisher || club)
+          this.techniques.add(counter ? "counter" : club ? "club" : "combination");
         if (counter) {
           e.exposed = 0;
           this.message(brokeGuard ? "Guard unstitched" : "Seam counter", 0.75);
@@ -356,7 +360,7 @@ class Belt {
     }
     this.hits = this.comboTime > 0 ? this.hits + 1 : 1;
     this.comboTime = 1.3;
-    this.score += amount * 3;
+    this.score += Math.min(amount, old) * 3;
     this.burst(e.x, e.y - e.height * 0.58, amount > 20 ? 11 : 5, "fluff", dir);
     if (old > e.max * 0.5 && e.hp <= e.max * 0.5) {
       this.burst(e.x, e.y - e.height * 0.65, 3, "button", dir);
@@ -427,6 +431,7 @@ class Belt {
       target.hp = Math.max(0, target.hp - damage);
       target.inv = 1.5;
     }
+    if (this.active) this.wounds++;
     this.burst(target.x, target.y - 94, 10);
     this.shake = 6;
     this.sound("hurt");
@@ -466,6 +471,7 @@ class Belt {
       const other = bump.age > 0.045 && this.enemies.find(t => t !== e && t.hp > 0 &&
         (t.x-e.x)*bump.dir > -9 && (t.x-e.x)*bump.dir < 50 && Math.abs(t.y-e.y)<34);
       if (other) {
+        this.techniques.add("bowling");
         this.damage(other, 14, bump.dir, 175);
         e.slide *= 0.55;
         this.sound("plop");
@@ -485,6 +491,7 @@ class Belt {
             Math.abs(o.y - e.y) < 53
           ) {
             e.struck.add(o);
+            this.techniques.add("furniture");
             this.breakProp(o, 65);
             const momentum = e.slide;
             this.damage(e, 12, Math.sign(momentum), 180);
@@ -499,6 +506,7 @@ class Belt {
             Math.abs(other.y - e.y) < 46
           ) {
             e.struck.add(other);
+            this.techniques.add("bowling");
             this.damage(other, 28, Math.sign(e.slide), 300);
             this.message("Two birds. One very soft stone.", 1.8);
           }
@@ -766,6 +774,7 @@ class Belt {
       paw.time += dt;
       const target = this.enemies.find(e => e.hp > 0 && Math.abs(e.y - paw.y) < 45 && Math.abs(e.x - paw.x) < 54);
       if (target) {
+        this.techniques.add("borrowed fist");
         this.damage(target, 34, paw.dir, 320);
         this.sound("squeak");
         this.message("Special delivery", 0.9);
@@ -804,6 +813,10 @@ class Belt {
     this.camera += (p.x - this.camera) * Math.min(1, dt * 4);
     if (this.active && !this.enemies.some((e) => e.hp > 0)) {
       this.active = false;
+      const bonus = (this.wounds === 0 ? 250 : 0) + this.techniques.size * 100;
+      this.score += bonus;
+      const result = this.wounds === 0 ? "Clean work" : "Street clear";
+      this.message(result + (bonus ? "  +" + bonus : "") , 1.65);
       this.updateGoal();
       this.sound("clear");
     }
