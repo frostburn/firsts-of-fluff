@@ -46,3 +46,7 @@ At 77 health the old repair instantly displayed +40 despite yielding 23. Two int
 ### 12 · Seeing the fight through a cage
 
 At the first factory lock the foreground prisoner hid nearly all of Bear. Tested the crowded lock at identical coordinates: a selective cutaway now reveals Bear's feet and kick without moving the lock or its collision. Hide its overhead label while the foreground object masks an active fight. Next: make losing a limb change the fight.
+
+### 13 · A fist with a second owner
+
+The discarded rectangle in the earlier strip looked like debris; equipping took the nearby chair leg. The bulldog now loses the same paw seen on its intact cel, loses five attack power, and leaves a retrievable projectile. The same L now collects it; J lobbed it back for the kill in the follow-up. Limited the fitted seam to the bulldog so every loss has matching art. Next: separate the gather, release and secondary collision in a throw.

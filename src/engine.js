@@ -26,6 +26,7 @@ class Belt {
     this.drops = [];
     this.fx = [];
     this.hoops = [];
+    this.paws = [];
     this.props = this.data.props.map(([type, x, y]) => ({
       type,
       x,
@@ -168,6 +169,14 @@ class Belt {
       this.toss();
       return;
     }
+    if (p.loaner && (a === "punch" || a === "grab")) {
+      p.loaner = false;
+      this.paws.push({ x: p.x + 42*p.face, y: p.y, dir:p.face, time:0 });
+      p.cd = 0.36;
+      this.pose("throw", 0.32);
+      this.sound("swish");
+      return;
+    }
     let nearby = this.enemies
       .filter((e) => e.hp > 0 && Math.abs(e.y - p.y) < 52)
       .sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x));
@@ -178,6 +187,16 @@ class Belt {
       (e.x - p.x) * p.face >= -18 &&
       (e.x - p.x) * p.face < range;
     if (a === "grab") {
+      const paw = this.drops.find(d => d.type === "paw" && Math.abs(d.x - p.x) < 92 && Math.abs(d.y - p.y) < 50);
+      if (paw) {
+        this.drops.splice(this.drops.indexOf(paw),1);
+        p.loaner = true;
+        p.cd = 0.19;
+        this.pose("grab",0.17);
+        this.message("Borrowed fist  ·  punch to lob");
+        this.sound("grab");
+        return;
+      }
       const tool = this.drops.find(
         (d) =>
           d.type === "club" &&
@@ -294,18 +313,11 @@ class Belt {
       this.burst(e.x, e.y - e.height * 0.65, 3, "button", dir);
       this.sound("button");
     }
-    if (old > e.max * 0.32 && e.hp <= e.max * 0.32) {
-      const key = e.type + "-strike";
-      this.fx.push({
-        x: e.x + dir * 27,
-        y: e.y - e.height * 0.48,
-        vx: dir * 120,
-        vy: -115,
-        life: 1.1,
-        kind: "limb",
-        key,
-        r: 9,
-      });
+    if (e.type === "bulldog" && !e.unsewn && e.hp <= e.max * 0.32) {
+      e.unsewn = true;
+      e.power = Math.max(1, e.power - 5);
+      this.drop(FO.clamp(e.x - dir * 38, 30, this.limit()), e.y + 3, "paw");
+      this.sound("pop");
     }
     if (!e.hp) {
       e.dead = 0.64;
@@ -671,12 +683,23 @@ class Belt {
         });
       }
     }
+    this.paws = this.paws.filter(paw => {
+      paw.x += paw.dir * 650 * dt;
+      paw.time += dt;
+      const target = this.enemies.find(e => e.hp > 0 && Math.abs(e.y - paw.y) < 45 && Math.abs(e.x - paw.x) < 54);
+      if (target) {
+        this.damage(target, 34, paw.dir, 320);
+        this.sound("squeak");
+        this.message("Special delivery", 0.9);
+      }
+      return !target && paw.time < 0.64 && paw.x > 20 && paw.x < this.limit();
+    });
     this.hazards(dt);
     if (this.finished) return;
     this.drops = this.drops.filter((d) => {
       d.age += dt;
       if (
-        d.type === "club" ||
+        d.type === "club" || d.type === "paw" ||
         Math.abs(d.x - p.x) > 61 ||
         Math.abs(d.y - p.y) > 42 ||
         d.age < 0.22

@@ -138,6 +138,8 @@ class PuppetStage {
       ]);
     }
     for (const d of g.drops) layer.push([d.y, () => this.pickup(d, g.time)]);
+    for (const paw of g.paws)
+      layer.push([paw.y, () => this.paw(paw.x,paw.y-69-30*Math.sin(paw.time*5),paw.dir*paw.time*10)]);
     for (const e of g.enemies) layer.push([e.y, () => this.enemy(e, g)]);
     if (g.stage === 1 || g.stage === 2)
       layer.push([
@@ -238,7 +240,7 @@ class PuppetStage {
   }
   figure(key, x, y, h, face, lean = 0, stretch = 1, lift = 0, alpha = 1, pivot = 0) {
     const c = this.c,
-      im = this.art[key];
+      im = key === "unsewn" ? this.unsewn() : this.art[key];
     this.shadow(x, y, h);
     c.save();
     c.globalAlpha = alpha;
@@ -250,6 +252,28 @@ class PuppetStage {
     const w = (h * im.width) / im.height;
     c.drawImage(im, -w / 2, -h, w, h);
     c.restore();
+  }
+  pawShape(c) {
+    // Seam coordinates in the original 309 × 358 bulldog cel.
+    c.beginPath(); c.moveTo(249,163); c.lineTo(259,146); c.lineTo(298,143);
+    c.lineTo(312,169); c.lineTo(311,212); c.lineTo(290,224);
+    c.quadraticCurveTo(261,228,249,203); c.quadraticCurveTo(239,184,249,163); c.closePath();
+  }
+  unsewn() {
+    if (this.dogCel) return this.dogCel;
+    const c = document.createElement("canvas");
+    const im = this.art.bulldog; c.width=im.width; c.height=im.height;
+    const ctx = c.getContext("2d"); ctx.drawImage(im,0,0);
+    ctx.globalCompositeOperation="destination-out"; this.pawShape(ctx); ctx.fill();
+    ctx.globalCompositeOperation="source-over"; ctx.fillStyle="#d9cdb4";
+    ctx.beginPath(); ctx.ellipse(251,187,8,17,-0.13,0,Math.PI*2); ctx.fill();
+    this.dogCel=c;
+    return c;
+  }
+  paw(x,y,angle=0) {
+    const c=this.c;
+    c.save(); c.translate(x,y); c.rotate(angle); c.scale(0.55,0.55); c.translate(-276,-185);
+    this.pawShape(c); c.clip(); c.drawImage(this.art.bulldog,0,0); c.restore();
   }
   enemy(e, g) {
     let h =
@@ -297,7 +321,7 @@ class PuppetStage {
     const landing = Math.max(0, (e.landing || 0) / 0.24);
     if (air) angle = e.launchDir * e.face * (0.25 + 2.65 * Math.sin(air * Math.PI));
     this.figure(
-      e.type + (strike ? "-strike" : ""),
+      e.unsewn ? "unsewn" : e.type + (strike ? "-strike" : ""),
       e.x,
       e.y,
       h,
@@ -390,6 +414,7 @@ class PuppetStage {
         -p.face,
         0.4,
       );
+    if (p.loaner) this.paw(p.x + p.face*44,p.y-h*0.52,p.face*0.25);
     if (p.club > 0) {
       const c = this.c;
       c.save();
@@ -405,7 +430,11 @@ class PuppetStage {
       x = d.x,
       y = d.y - 8 + Math.sin(t * 4 + d.x) * 2.5;
     this.shadow(x, d.y, 44);
-    if (d.type === "fluff") {
+    if (d.type === "paw") {
+      const fall = Math.max(0, 1-d.age/0.55);
+      this.paw(x, y-12-fall*90, (1-fall)*3.3);
+      if (fall === 0) this.label("L · BORROW", x, y-39, "#f2cd84");
+    } else if (d.type === "fluff") {
       for (let i = 0; i < 7; i++) {
         c.fillStyle = i % 2 ? "#d8cbb5" : "#eae2d4";
         c.beginPath();

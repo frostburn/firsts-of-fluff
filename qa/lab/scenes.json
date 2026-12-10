@@ -539,5 +539,44 @@
       560,
       475
     ]
+  },
+  "lob": {
+    "stage": 0,
+    "wave": 1,
+    "setup": "g.enemies=g.enemies.filter(e=>e.type==='bulldog');Object.assign(g.enemies[0],{x:456,y:579,hp:47,stun:2});g.p.x=360",
+    "steps": [
+      [
+        "k",
+        6
+      ],
+      [
+        "",
+        30
+      ],
+      [
+        "d",
+        19
+      ],
+      [
+        "l",
+        1
+      ],
+      [
+        "",
+        14
+      ],
+      [
+        "j",
+        4
+      ],
+      [
+        "",
+        8
+      ],
+      [
+        "",
+        15
+      ]
+    ]
   }
 }
