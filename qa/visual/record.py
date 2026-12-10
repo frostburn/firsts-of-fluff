@@ -6,6 +6,7 @@ outside that feed. Raw WebM, audio envelope, and input log accompany the film.
 """
 import argparse
 import base64
+import bisect
 import hashlib
 import json
 import math
@@ -16,21 +17,23 @@ from functools import partial
 from pathlib import Path
 from threading import Thread
 from http.server import ThreadingHTTPServer
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 from capture import QuietHandler, OBSERVE
 
-RECORD = """() => {
-  const film = document.querySelector('#canvas').captureStream(30);
+RECORD = """full => {
   const dest = audio.ctx.createMediaStreamDestination();
   audio.master.connect(dest);
-  film.addTrack(dest.stream.getAudioTracks()[0]);
-  const rec = new MediaRecorder(film, {mimeType:'video/webm;codecs=vp8,opus',videoBitsPerSecond:2300000});
+  const film = full ? dest.stream : document.querySelector('#canvas').captureStream(30);
+  if (!full) film.addTrack(dest.stream.getAudioTracks()[0]);
+  const mimeType = full ? 'audio/webm;codecs=opus' : 'video/webm;codecs=vp8,opus';
+  const rec = new MediaRecorder(film, full ? {mimeType} : {mimeType,videoBitsPerSecond:2300000});
   let chunks = [];
   rec.ondataavailable=event=>chunks.push(event.data);
   const done=new Promise(resolve=>{
-    rec.onstop=()=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.readAsDataURL(new Blob(chunks,{type:'video/webm'}))};
+    rec.onstop=()=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.readAsDataURL(new Blob(chunks,{type:mimeType}))};
   });
   window.stopFilm=async()=>{rec.stop();const result=await done;audio.master.disconnect(dest);for(const t of film.getTracks())t.stop();return result};
+  window.filmEpoch=Date.now()/1000;
   rec.start();
 }"""
 
@@ -54,7 +57,23 @@ def record(args):
         while page.evaluate("state.mode")=="story":
             page.keyboard.press("Enter")
         assert page.evaluate("audio.ctx.state")== "running"
-        page.evaluate(RECORD)
+        viewport_frames=[]
+        cdp=page.context.new_cdp_session(page)
+        stopped=False
+        if args.full_screen:
+            def capture(frame):
+                if stopped:
+                    return
+                viewport_frames.append((frame["metadata"]["timestamp"],base64.b64decode(frame["data"])))
+                try:
+                    cdp.send("Page.screencastFrameAck",{"sessionId":frame["sessionId"]})
+                except PlaywrightError:
+                    if not stopped:
+                        raise
+            cdp.on("Page.screencastFrame",capture)
+            cdp.send("Page.startScreencast",{"format":"jpeg","quality":75,"maxWidth":960,"maxHeight":540,"everyNthFrame":1})
+        page.evaluate(RECORD,args.full_screen)
+        epoch=page.evaluate("window.filmEpoch")
         start=time.monotonic()
         down=set()
         attacks=0
@@ -101,12 +120,18 @@ def record(args):
                         "move":sorted(wanted),"action":choice,"hp":s["hp"],"enemies":len(enemies)})
             time.sleep(.052)
         raw=base64.b64decode(page.evaluate("()=>stopFilm()"))
-        (out/"arena.webm").write_bytes(raw)
+        if args.full_screen:
+            stopped=True
+            cdp.remove_listener("Page.screencastFrame",capture)
+            cdp.send("Page.stopScreencast")
+            page.wait_for_timeout(100)
+        media_file=out/("mix.webm" if args.full_screen else "arena.webm")
+        media_file.write_bytes(raw)
         browser.close()
     server.shutdown()
     # User-facing evidence retains the original mix. The independent analysis is
     # mono and normalized to full scale. A quiet sample is not interpreted as a miss.
-    packed=subprocess.check_output(["ffmpeg","-v","error","-i",str(out/"arena.webm"),"-vn","-ac","1","-ar","16000","-f","s16le","-"])
+    packed=subprocess.check_output(["ffmpeg","-v","error","-i",str(media_file),"-vn","-ac","1","-ar","16000","-f","s16le","-"])
     import array
     samples=array.array('h')
     samples.frombytes(packed)
@@ -118,6 +143,25 @@ def record(args):
                     "rmsDbFS":round(20*math.log10(max(1,rms)/32768),2),
                     "fullScaleSamples":sum(abs(s)>=32767 for s in samples)}}
     (out/"arena-inputs.json").write_text(json.dumps(audit,indent=2))
+    if args.full_screen:
+        # Page.startScreencast captures the HUD and prompts too. Preserve real
+        # presentation timestamps by repeating the latest image at each 30Hz tick.
+        assert len(viewport_frames)>10, "Too few full-viewport frames"
+        viewport_frames.sort(key=lambda frame:frame[0])
+        times=[t for t,_ in viewport_frames]
+        assert abs(epoch-times[0])<5, "Chrome and recorder timestamps disagree"
+        target=out/"full-screen.mp4"
+        proc=subprocess.Popen(["ffmpeg","-v","error","-y","-f","image2pipe","-framerate","30","-i","pipe:0",
+                               "-i",str(media_file),"-map","0:v:0","-map","1:a:0","-c:v","libx264",
+                               "-threads","2","-preset","veryfast","-crf","20","-pix_fmt","yuv420p",
+                               "-c:a","aac","-b:a","112k","-shortest","-movflags","+faststart",str(target)],
+                              stdin=subprocess.PIPE)
+        for i in range(max(1,math.ceil((times[-1]-epoch)*30))):
+            j=max(0,bisect.bisect_right(times,epoch+i/30)-1)
+            proc.stdin.write(viewport_frames[j][1])
+        proc.stdin.close()
+        if proc.wait(): raise RuntimeError("Could not encode browser footage with game audio")
+        print("Full-screen captured frames:",len(times),"span:",round(times[-1]-times[0],2),flush=True)
     print(audit['audio'], flush=True)
     assert peak>64 and len(log)>5, "Recording lacks audio or inputs"
 
@@ -127,4 +171,5 @@ if __name__=="__main__":
     p.add_argument("--game",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--seconds",type=int,default=16)
+    p.add_argument("--full-screen",action="store_true",help="also capture the full HUD and encode synchronized MP4")
     record(p.parse_args())

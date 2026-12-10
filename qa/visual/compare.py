@@ -31,22 +31,20 @@ def compare(before,after,out):
                            "-framerate","30","-i","pipe:0","-c:v","libx264","-preset","veryfast","-crf","20",
                            "-pix_fmt","yuv420p","-movflags","+faststart",str(out/"motion-comparison.mp4")],
                            stdin=subprocess.PIPE)
-    sheet=Image.new("RGB",(960,6*148),(25,26,23))
+    sheet=Image.new("RGB",(800,6*301),(25,26,23))
     sheetdraw=ImageDraw.Draw(sheet)
     title=font(19,True);body=font(13);small=font(11,True)
     for row,(name,label) in enumerate(SAMPLES):
         with Image.open(before/f"{name}.webp") as b,Image.open(after/f"{name}.webp") as a:
             frames=max(b.n_frames,a.n_frames)
             sample=round((frames-1)*.32)
-            for x,im in [(0,b),(480,a)]:
+            for x,im in [(0,b),(400,a)]:
                 im.seek(min(sample,im.n_frames-1))
                 shot=im.convert("RGB")
-                # Crop only the principal action for the compact index; the film retains both full shots.
-                hh=int(shot.width*.25);top=min(max(0,(shot.height-hh)//2+18),shot.height-hh)
-                shot=shot.crop((0,top,shot.width,top+hh)).resize((478,120), Image.Resampling.LANCZOS)
-                sheet.paste(shot,(x,row*148+27))
+                shot=shot.resize((398,273),Image.Resampling.LANCZOS)
+                sheet.paste(shot,(x,row*301+27))
                 tag="BASELINE" if x==0 else "RELEASE"
-                sheetdraw.text((x+8,row*148+7),f"{tag}    {label}    +{sample*2}f",font=small,fill="#eee9d9")
+                sheetdraw.text((x+8,row*301+7),f"{tag}    {label}    +{sample*2}f",font=small,fill="#eee9d9")
             for factor in (1,4):
                 for i in range(frames):
                     fr=Image.new("RGB",(960,402),(25,26,23))

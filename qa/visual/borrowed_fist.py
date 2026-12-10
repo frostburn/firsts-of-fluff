@@ -82,8 +82,11 @@ def main(game,out):
                     spaced=True
                 facing="d" if dx>0 else "a"
                 if not spaced:
-                    wanted={"a" if dx>0 else "d"}
-                    key=None
+                    # This checkpoint has open street to the left. Choosing a
+                    # new escape side whenever the nearest enemy changes can
+                    # alternate direction indefinitely when Bear is flanked.
+                    wanted={"a"}
+                    key="Space" if obs["cd"]<=0 and abs(dx)<58 else None
                 elif obs["face"]*dx<0:
                     wanted={facing}
                     key=None

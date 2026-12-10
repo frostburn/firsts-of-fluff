@@ -26,3 +26,5 @@ python3 qa/visual/compare.py --before /tmp/baseline-films --after /tmp/scene-fil
 - **Paired comparison.** `motion-comparison.mp4` aligns the two shots at the first key press. It plays each action at real speed and at quarter speed. Enemy AI, approach distance and responses can diverge after implementation changes. The film is silent; each real-time arena recording retains its mix.
 
 `REVIEW.md` records independent judgments and their limitations.
+
+For recorded evidence with the actual HUD and mix, pass `--full-screen` to `record.py` on both builds. `compare_live.py --before BASELINE/full-screen.mp4 --after RELEASE/full-screen.mp4 --out normal-speed-comparison.mp4` keeps native playback speed, uses the release recording for the soundtrack and labels each build. The independent release verdict and complete rubric are in `FINAL.md`.
