@@ -1,7 +1,8 @@
 """Summarize campaign_review.py folders for a paired comparison."""
+
 import argparse
-from collections import Counter
 import json
+from collections import Counter
 from pathlib import Path
 
 
@@ -23,7 +24,8 @@ def gather(root):
             "throws": sum(r["throws"] for r in rooms),
             "boss_swings": sum(
                 r.get("swings", {}).get(boss, 0)
-                for r in rooms for boss in ("bunny", "cotton")
+                for r in rooms
+                for boss in ("bunny", "cotton")
             ),
             "repairs": actions["repair"],
             "losses": record["losses"],
@@ -43,14 +45,30 @@ def main():
     matched = sorted(previous.keys() & current.keys())
     if not matched:
         parser.error("No matching policy/seed pair.")
-    print("| Policy | Seed | Completion | Seconds | Bear damage | Patch damage | Boss swings | Throws | Repairs | Losses |")
+    print(
+        "| Policy | Seed | Completion | Seconds | Bear damage | Patch damage | Boss swings | Throws | Repairs | Losses |"
+    )
     print("| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for policy, seed in matched:
         before, after = previous[policy, seed], current[policy, seed]
-        def pair(key):
-            return f"{before[key]} → {after[key]}"
-        print(f"| {policy} | {seed} | " + " | ".join(pair(key) for key in
-            ("passes", "seconds", "damage", "escort_damage", "boss_swings", "throws", "repairs", "losses")) + " |")
+
+        print(
+            f"| {policy} | {seed} | "
+            + " | ".join(
+                f"{before[key]} → {after[key]}"
+                for key in (
+                    "passes",
+                    "seconds",
+                    "damage",
+                    "escort_damage",
+                    "boss_swings",
+                    "throws",
+                    "repairs",
+                    "losses",
+                )
+            )
+            + " |"
+        )
     unpaired = sorted(previous.keys() ^ current.keys())
     if unpaired:
         print("\nUnpaired runs excluded from the table:", unpaired)

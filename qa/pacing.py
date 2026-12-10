@@ -1,12 +1,13 @@
 """Measure wall-clock rAF cadence for a short real-keyboard fight in Chromium."""
+
 import argparse
 import json
 import os
-from pathlib import Path
 import statistics
+from pathlib import Path
 
-from playwright.sync_api import sync_playwright
 from campaign_review import serve
+from playwright.sync_api import sync_playwright
 
 
 def measure(root, seconds):
