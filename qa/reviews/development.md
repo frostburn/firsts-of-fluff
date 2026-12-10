@@ -58,3 +58,7 @@ The first test throw immediately charged both chair and release damage on frame 
 ### 15 · Tell hits apart by ear
 
 The earlier hit, hurt and grab used the same sound recipe. Kept the impact bass for outgoing force, gave injury a descending two-part pitch, and made grabs short cloth catches. The recorded 13-cue reel now has distinct envelopes for these, a button, a popped paw and its landing. The same browser grab/throw trace retained its outcomes. Automated level checks do not judge listening comfort.
+
+### 16 · Let the player bring down the press
+
+The final hit removed the machine instantly. The foreground cutaway also made it nearly vanish at striking distance in the previous checkpoint. Kept the press solid behind actors, split its existing art at the housing, and let the casting tilt and fall onto its base as the survivors watch from fixed positions. Identical damage, win gate and escape route; frame 108 retains the wreck.

@@ -340,10 +340,12 @@ class Belt {
       this.message("The press is still shielded");
       return;
     }
+    const previous = o.hp;
     o.hp -= dmg;
     o.flash = 0.18;
-    this.burst(o.x, o.y - 50, 7, "wood");
-    this.sound("wood");
+    this.burst(o.x, o.y - 50, o.type === "press" ? 3 : 7, o.type === "press" ? "button" : "wood");
+    this.sound(o.type === "press" ? "metal" : "wood");
+    if (o.type === "press" && previous > 60 && o.hp <= 60 && o.hp > 0) this.message("The drive belt is slipping", 1.1);
     if (o.hp <= 0) {
       this.score += 120;
       this.shake = 6;
@@ -357,7 +359,8 @@ class Belt {
         this.drop(o.x + 25, o.y);
       } else if (o.type === "press") {
         this.sound("collapse");
-        this.burst(o.x, o.y - 110, 55, "wood");
+        o.collapse = 0.8;
+        this.burst(o.x, o.y - 110, 12, "fluff");
         this.message("Extraction line destroyed");
       }
       this.updateGoal();
@@ -671,6 +674,7 @@ class Belt {
     );
     for (const o of this.props) {
       o.flash = Math.max(0, (o.flash || 0) - dt);
+      o.collapse = Math.max(0, (o.collapse || 0) - dt);
       o.escape = Math.max(0, (o.escape || 0) - dt);
     }
     for (const ring of this.hoops) {

@@ -64,7 +64,7 @@ class PuppetStage {
       for (let i = 0; i < 5; i++)
         this.figure(
           ["velvet-strike", "rat", "clown", "patch", "rabbit"][i],
-          g.p.x - 250 + i * 95,
+          1490 + i * 125 + Math.min(115, g.time * 2.5),
           492 + Math.sin(g.time * 4 + i) * 3,
           95 + (i % 2) * 18,
           i % 2 ? 1 : -1,
@@ -89,6 +89,10 @@ class PuppetStage {
       layer.push([502, () => this.figure("brother", 1830, 508, 97, 1)]);
     }
     for (const o of g.props) {
+      if (o.type === "press") {
+        layer.push([o.y - 5, () => this.press(o, g)]);
+        continue;
+      }
       if (o.hp <= 0) {
         if (o.escape > 0)
           layer.push([
@@ -252,6 +256,25 @@ class PuppetStage {
     const w = (h * im.width) / im.height;
     c.drawImage(im, -w / 2, -h, w, h);
     c.restore();
+  }
+  press(o, g) {
+    const im=this.art.press, c=this.c, h=219, w=h*im.width/im.height;
+    const broken=o.hp<=0;
+    const fold=broken ? 1 - (o.collapse || 0)/0.8 : Math.max(0,1-o.hp/120)*0.14;
+    const settle=fold*fold*(3-2*fold);
+    this.shadow(o.x,o.y,h);
+    c.save(); c.translate(o.x,o.y);
+    // Keep the iron base planted while the upper casting comes off its mounts.
+    c.drawImage(im,0,im.height*.71,im.width,im.height*.29,-w/2,-h*.29,w,h*.29);
+    c.translate(-settle*26,-h*.29 + settle*25);
+    c.rotate(-settle*0.68 + (o.flash || 0)*Math.sin(g.time*73)*0.14);
+    c.drawImage(im,0,0,im.width,im.height*.71,-w/2,-h*.71,w,h*.71);
+    c.restore();
+    if (g.revolt && !broken) {
+      this.label("EXTRACTION PRESS",o.x,o.y-h-15,"#f1cb85");
+      c.fillStyle="#2a2520"; c.fillRect(o.x-31,o.y-h-8,62,4);
+      c.fillStyle="#d6ac72"; c.fillRect(o.x-31,o.y-h-8,62*o.hp/120,4);
+    }
   }
   pawShape(c) {
     // Seam coordinates in the original 309 × 358 bulldog cel.
