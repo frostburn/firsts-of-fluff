@@ -1,0 +1,11 @@
+--- a/src/engine.js
++++ b/src/engine.js
+@@ -255,7 +255,7 @@
+     if (!braced) e.wind = 0;
+     e.stun = (force > 200 ? 0.43 : 0.24) * (e.max >= 90 ? 0.68 : 1);
+     e.slide = dir * force * (e.max >= 90 ? 0.68 : 1);
+-    e.cd = Math.max(e.cd, 0.4);
++    if (e.max < 300) e.cd = Math.max(e.cd, 0.4);
+     if (braced) {
+       e.stun = 0;
+       e.slide *= 0.12;

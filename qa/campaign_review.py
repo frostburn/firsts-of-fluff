@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 QA = Path(__file__).parent
 STYLES = ("jabber", "boxer", "wrestler", "outfighter")
-DIAGNOSTIC_STYLES = ("stationary", "counter")
+DIAGNOSTIC_STYLES = ("stationary", "counter", "frontliner", "guardian")
 
 class QuietServer(SimpleHTTPRequestHandler):
     def log_message(self, *args):
@@ -43,6 +43,13 @@ def decide(s, style):
         return {"r"}
     objectives = [o for o in s["props"] if o["type"]=="cage" or (o["type"]=="press" and s["revolt"])]
     targets = foes or objectives
+    if style == "guardian":
+        if s["stage"] == 2:
+            targets = [enemy for enemy in foes if enemy["type"] == "clown"] or targets
+        style = "jabber"
+    if style == "frontliner":
+        targets = [enemy for enemy in foes if enemy["x"] > p["x"] + 30] or targets
+        style = "jabber"
     if not targets:
         return {"d"}
     target = min(targets,key=lambda o:abs(o["x"]-p["x"])+0.9*abs(o["y"]-p["y"]))
@@ -99,8 +106,19 @@ def run(browser, url, out, style, seed, max_ticks, capture, start, end):
     page.evaluate("installObserver()")
     page.locator("#start").click(force=True)
     held=set()
-    events=[]; inputs=[]; story=[]; encounters={}; completed=False
-    losses=0; carry=False; freed=0; phases=set(); last=None; snapped=set(); frame=0; failure=None
+    events=[]
+    inputs=[]
+    story=[]
+    encounters={}
+    completed=False
+    losses=0
+    carry=False
+    freed=0
+    phases=set()
+    last=None
+    snapped=set()
+    frame=0
+    failure=None
     for tick in range(max_ticks):
         s=page.evaluate("observeCampaign()")
         events.extend(s["events"])
@@ -118,17 +136,21 @@ def run(browser, url, out, style, seed, max_ticks, capture, start, end):
             m["least_hp"]=min(m["least_hp"],s["player"]["hp"])
             m["end_hp"]=s["player"]["hp"]
             m["cleared"] |= not s["active"]
-            carry |= bool(s["carry"]); freed=max(freed,s["freed"])
+            carry |= bool(s["carry"])
+            freed=max(freed,s["freed"])
             for e in s["enemies"]:
-                if e["type"] in ("cotton","bunny"): phases.add((e["type"],e["phase"]))
+                if e["type"] in ("cotton","bunny"):
+                    phases.add((e["type"],e["phase"]))
             if capture and k not in snapped and any(ev["type"]=="landed" for ev in s["events"]):
                 page.screenshot(path=str(out/f"encounter-{k}.jpg"),type="jpeg",quality=78)
                 snapped.add(k)
             wanted=decide(s,style)
         else:
             wanted=set()
-        for key in sorted(held-wanted): page.keyboard.up(key)
-        for key in sorted(wanted-held): page.keyboard.down(key)
+        for key in sorted(held-wanted):
+            page.keyboard.up(key)
+        for key in sorted(wanted-held):
+            page.keyboard.down(key)
         if held!=wanted:
             inputs.append([frame,sorted(wanted)])
         held=wanted
@@ -146,14 +168,17 @@ def run(browser, url, out, style, seed, max_ticks, capture, start, end):
         elif mode=="loss":
             losses+=1
             if losses>4:
-                failure="Exceeded retry budget";break
+                failure="Exceeded retry budget"
+                break
             page.get_by_role("button",name="Retry encounter").click(force=True)
         elif mode=="ending":
             completed=True
-            if capture: page.screenshot(path=str(out/"ending.jpg"),type="jpeg",quality=78)
+            if capture:
+                page.screenshot(path=str(out/"ending.jpg"),type="jpeg",quality=78)
             break
         else:
-            failure=f"Unexpected mode {mode}";break
+            failure=f"Unexpected mode {mode}"
+            break
         page.evaluate("advanceFrames(8)")
         frame+=8
     for k,m in encounters.items():
@@ -190,7 +215,8 @@ def run(browser, url, out, style, seed, max_ticks, capture, start, end):
         (out/"last-state.json").write_text(json.dumps(s,indent=2))
     (out/"report.json").write_text(json.dumps(summary,indent=2))
     with (out/"events.jsonl").open("w") as f:
-        for ev in events: print(json.dumps(ev),file=f)
+        for ev in events:
+            print(json.dumps(ev),file=f)
     (out/"inputs.json").write_text(json.dumps(inputs))
     ctx.close()
     print(f"{style} completed={completed}, encounters={len(encounters)}, losses={losses}, frames={frame}, errors={errors}",flush=True)

@@ -1,0 +1,20 @@
+--- a/src/engine.js
++++ b/src/engine.js
+@@ -84,7 +84,7 @@
+     this.active = true;
+     this.data.groups[this.wave].forEach((t, i) => {
+       const collector = this.stage === 1 && this.wave === 2 && t === "clown";
+-      this.spawn(t, this.p.x + (collector ? -286 : 360 + i * 105), collector ? 555 : 556 + i * 30);
++      this.spawn(t, this.p.x + (collector ? this.escort.x - this.p.x - 64 : 360 + i * 105), collector ? this.escort.y : 556 + i * 30);
+       if (collector) {
+         this.enemies.at(-1).collector = true;
+         this.message("PATCH  /  Bear, behind us!", 2.8);
+@@ -671,7 +671,7 @@
+     }
+     if (this.stage === 1 || this.stage === 2) {
+       const cornered = this.enemies.some(e => e.collector && e.hp > 0 && !e.distracted && Math.abs(e.x-esc.x) < 112);
+-      esc.x += (p.x - 83 - esc.x) * (cornered ? 0.18 : 1) * Math.min(1, dt * 3);
++      esc.x += (p.x - 83 - esc.x) * (cornered ? 0 : 1) * Math.min(1, dt * 3);
+       esc.y += (p.y - 12 - esc.y) * Math.min(1, dt * 3);
+     }
+     for (const e of this.enemies) {

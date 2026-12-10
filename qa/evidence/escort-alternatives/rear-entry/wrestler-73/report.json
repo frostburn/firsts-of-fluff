@@ -1,0 +1,106 @@
+{
+  "completed": true,
+  "gates": {},
+  "style": "wrestler",
+  "seed": 73,
+  "frames": 992,
+  "losses": 0,
+  "encounters": {
+    "2.1": {
+      "steps": 38,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "punch": 5,
+        "grab": 2
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "windups": {
+        "rat": 1
+      },
+      "swings": {},
+      "slips": 0,
+      "counters": 0,
+      "throws": 2,
+      "foes_defeated": {
+        "clown": 1,
+        "rat": 1
+      },
+      "broken": {
+        "crate": 1
+      }
+    },
+    "2.2": {
+      "steps": 45,
+      "least_hp": 90,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "grab": 5,
+        "punch": 4
+      },
+      "damage_received": 10,
+      "patch_damage": 0,
+      "windups": {
+        "rabbit": 2
+      },
+      "swings": {
+        "rabbit": 1
+      },
+      "slips": 0,
+      "counters": 0,
+      "throws": 4,
+      "foes_defeated": {
+        "monkey": 1,
+        "rabbit": 1
+      },
+      "broken": {
+        "chair": 1
+      }
+    },
+    "2.3": {
+      "steps": 42,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "punch": 7,
+        "grab": 3
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "windups": {
+        "rabbit": 1,
+        "worker": 1
+      },
+      "swings": {},
+      "slips": 0,
+      "counters": 0,
+      "throws": 3,
+      "foes_defeated": {
+        "clown": 1,
+        "rabbit": 1,
+        "worker": 1
+      },
+      "broken": {
+        "crate": 1
+      }
+    }
+  },
+  "carry": false,
+  "freed": 0,
+  "boss_phases": [],
+  "story_panels": 0,
+  "errors": [],
+  "failure": null,
+  "url": "http://127.0.0.1:37109/",
+  "title": "Fists of Fluff \u00b7 A Plushmore Crime Story",
+  "final_mode": "play",
+  "viewport": [
+    960,
+    540
+  ],
+  "input_sample_frames": 8
+}

@@ -1,0 +1,20 @@
+--- a/src/engine.js
++++ b/src/engine.js
+@@ -256,6 +256,17 @@
+     e.stun = (force > 200 ? 0.43 : 0.24) * (e.max >= 90 ? 0.68 : 1);
+     e.slide = dir * force * (e.max >= 90 ? 0.68 : 1);
+     e.cd = Math.max(e.cd, 0.4);
++    if (e.max >= 300 && e.hp > 0) {
++      e.pressure = this.time - (e.lastHit ?? -10) < 0.9 ? (e.pressure || 0) + 1 : 1;
++      e.lastHit = this.time;
++      if (e.pressure >= 3 && e.wind <= 0 && !this.holding && !e.flight) {
++        e.pressure = 0;
++        e.stun = 0;
++        e.slide *= 0.1;
++        e.face = Math.sign(this.p.x - e.x) || e.face;
++        e.wind = e.maxWind = e.type === "bunny" ? 0.52 : 0.65;
++      }
++    }
+     if (braced) {
+       e.stun = 0;
+       e.slide *= 0.12;
