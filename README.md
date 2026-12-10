@@ -37,6 +37,10 @@ The source distribution includes the game, final art assets, automated tests and
 
 Run `python3 scripts/package.py` from any directory to recreate the browser and source archives in **dist/**.
 
+## Playtesting
+
+The [campaign harness](qa/README.md) runs repeatable keyboard playthroughs. [Focused combat scenes](qa/lab/README.md) and [motion and audio captures](qa/visual/README.md) support frame-by-frame review. The [release assessment](https://github.com/frostburn/firsts-of-fluff/blob/68736fe3a3f8a0f9c57be2d583e1d778d134733e/release/EVALUATION.md) links to the recordings, campaign results and playable checkpoints.
+
 ## Verification
 
 Run the combat regressions with `node --test tests/combat.test.cjs`. For browser checks, serve the repository with `python3 -m http.server 3000`. Use Python Playwright and a Chromium installation, then run each command from the repository root.

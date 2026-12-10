@@ -41,7 +41,9 @@ def write_zip(edition, contents):
 runtime = {"index.html": portable_html(), "LICENSE": (root / "LICENSE").read_bytes(),
            "FONT-LICENSE": (root / "assets/FONT-LICENSE").read_bytes()}
 files = [root / name for name in ("index.html", "style.css", "LICENSE", "README.md", ".gitignore")]
-for directory in ("assets", "src", "tests", "scripts"):
-    files.extend(p for p in (root / directory).iterdir() if p.is_file())
+for directory in ("assets", "src", "tests", "scripts", "qa"):
+    for path in (root / directory).rglob("*"):
+        if path.is_file() and not {"__pycache__", "evidence"}.intersection(path.parts):
+            files.append(path)
 write_zip("browser", runtime)
 write_zip("source", {p.relative_to(root).as_posix():p.read_bytes() for p in files})
