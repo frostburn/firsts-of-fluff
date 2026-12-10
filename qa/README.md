@@ -24,3 +24,11 @@ Use the optional diagnostic styles to investigate a specific choice. `stationary
 `python qa/compare_campaigns.py BEFORE AFTER` prints paired policy/seed outcomes. `python qa/pacing.py --root . --out /tmp/raf.json` measures wall-clock rAF cadence during a five-second fight with a 1280 × 720 headless Chromium viewport. The timing probe uses the browser's real clock. Its results describe this host and this short route; they cannot measure controller-to-display latency.
 
 Two alternative boss patches in `qa/experiments` apply to baseline commit c5c2d8b. The escort patch applies to checkpoint af9838e. In a separate checkout at that revision, use `git apply PATH-TO-PATCH` and select that checkout with `--root`. The QA runner can live in another checkout.
+
+Use `--require-best` with a fresh full campaign on the release candidate to check that the ending persisted its real final score. Locally served builds record a SHA-256 fingerprint of the ordered paths and contents of index.html, style.css, src and assets. For deliberate failures use the following command.
+
+```sh
+python qa/failure_review.py --root . --out /tmp/encounter-failures.json
+```
+
+The failure probe leaves Bear idle in the opening fight, then neglects Patch from the final nursery checkpoint. It reads the resulting loss messages, clicks Retry, checks the restored health and wave, reloads, and exercises Continue.

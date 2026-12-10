@@ -1,0 +1,24 @@
+[
+  {
+    "start": "1.1",
+    "style": "idle",
+    "seed": 73,
+    "elapsed_frames": 1332,
+    "loss_message": "BEAR\u2019S SEAMS GAVE WAY.",
+    "retry_hp": 100,
+    "retry_at_wave": 1,
+    "reload_continue": true,
+    "console_errors": []
+  },
+  {
+    "start": "2.3",
+    "style": "j",
+    "seed": 73,
+    "elapsed_frames": 1404,
+    "loss_message": "PATCH WAS TAKEN.",
+    "retry_hp": 100,
+    "retry_at_wave": 3,
+    "reload_continue": true,
+    "console_errors": []
+  }
+]

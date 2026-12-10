@@ -149,7 +149,9 @@ def summarize_encounters(encounters, events):
             for e in relevant
             if e["type"] == "received" and e["who"] == "patch"
         )
-        clear_event = next((e for e in reversed(relevant) if e["type"] == "clear"), None)
+        clear_event = next(
+            (e for e in reversed(relevant) if e["type"] == "clear"), None
+        )
         if clear_event:
             m["cleared"] = True
             m["score_at_clear"] = clear_event["score"]
@@ -226,7 +228,19 @@ def build_fingerprint(root):
     return digest.hexdigest()
 
 
-def run(browser, url, out, style, seed, max_ticks, capture, start, end, fingerprint):
+def run(
+    browser,
+    url,
+    out,
+    style,
+    seed,
+    max_ticks,
+    capture,
+    start,
+    end,
+    fingerprint,
+    require_best,
+):
     out.mkdir(parents=True, exist_ok=True)
     ctx, page, errors = start_campaign(browser, url, seed, start)
     held = set()
@@ -328,6 +342,13 @@ def run(browser, url, out, style, seed, max_ticks, capture, start, end, fingerpr
             "boss_phases": {("bunny", 1), ("cotton", 1), ("cotton", 2)} <= phases,
             "broken_press": any(m["broken"].get("press") for m in encounters.values()),
         }
+    stored_best = page.evaluate("storage.read('best.v2')")
+    if require_best:
+        gates["saved_personal_best"] = (
+            mode == "ending"
+            and stored_best == s.get("score")
+            and stored_best is not None
+        )
     completed = completed and all(gates.values())
     summary = {
         "completed": completed,
@@ -347,7 +368,7 @@ def run(browser, url, out, style, seed, max_ticks, capture, start, end, fingerpr
         "title": page.title(),
         "final_mode": mode,
         "final_score": s.get("score"),
-        "stored_personal_best": page.evaluate("storage.read('best.v2')"),
+        "stored_personal_best": stored_best,
         "viewport": [960, 540],
         "input_sample_frames": 8,
         "game_files_sha256": fingerprint,
@@ -379,6 +400,11 @@ def main():
     parser.add_argument("--seeds", nargs="+", type=int, default=[73])
     parser.add_argument("--max-ticks", type=int, default=5000)
     parser.add_argument("--capture", action="store_true")
+    parser.add_argument(
+        "--require-best",
+        action="store_true",
+        help="Verify the end score is the personal best in a fresh campaign profile",
+    )
     parser.add_argument("--start", help="Optional stage.wave checkpoint, 1-based")
     parser.add_argument("--end", help="Stop after clearing stage.wave, 1-based")
     args = parser.parse_args()
@@ -404,6 +430,7 @@ def main():
                     args.start,
                     args.end,
                     fingerprint,
+                    args.require_best,
                 )
         browser.close()
     raise SystemExit(0 if passed else 1)

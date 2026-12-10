@@ -1,0 +1,513 @@
+{
+  "completed": true,
+  "gates": {
+    "ending": true,
+    "all_encounters": true,
+    "all_cleared": true,
+    "both_locks": true,
+    "carried_brother": true,
+    "boss_phases": true,
+    "broken_press": true,
+    "saved_personal_best": true
+  },
+  "style": "outfighter",
+  "seed": 73,
+  "frames": 6552,
+  "losses": 0,
+  "encounters": {
+    "1.1": {
+      "steps": 25,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "kick": 3
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "score_at_clear": 1010,
+      "techniques_at_clear": [
+        "bowling"
+      ],
+      "wounds_at_clear": 0,
+      "windups": {},
+      "swings": {},
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "rat": 2
+      },
+      "broken": {
+        "chair": 1
+      }
+    },
+    "1.2": {
+      "steps": 39,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "kick": 6
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "score_at_clear": 2130,
+      "techniques_at_clear": [],
+      "wounds_at_clear": 0,
+      "windups": {
+        "bulldog": 1
+      },
+      "swings": {},
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "monkey": 1,
+        "bulldog": 1
+      },
+      "broken": {}
+    },
+    "1.3": {
+      "steps": 45,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "kick": 8
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "score_at_clear": 3812,
+      "techniques_at_clear": [
+        "bowling"
+      ],
+      "wounds_at_clear": 0,
+      "windups": {
+        "rabbit": 1,
+        "bulldog": 1
+      },
+      "swings": {},
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "rabbit": 1,
+        "rat": 1,
+        "bulldog": 1
+      },
+      "broken": {
+        "chair": 1
+      }
+    },
+    "2.1": {
+      "steps": 30,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "kick": 4
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "score_at_clear": 4960,
+      "techniques_at_clear": [
+        "bowling"
+      ],
+      "wounds_at_clear": 0,
+      "windups": {},
+      "swings": {},
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "clown": 1,
+        "rat": 1
+      },
+      "broken": {
+        "crate": 1
+      }
+    },
+    "2.2": {
+      "steps": 32,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "kick": 4
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "score_at_clear": 6090,
+      "techniques_at_clear": [
+        "bowling"
+      ],
+      "wounds_at_clear": 0,
+      "windups": {
+        "monkey": 1,
+        "rabbit": 2
+      },
+      "swings": {},
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "monkey": 1,
+        "rabbit": 1
+      },
+      "broken": {
+        "chair": 1
+      }
+    },
+    "2.3": {
+      "steps": 69,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "kick": 10
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "score_at_clear": 7690,
+      "techniques_at_clear": [],
+      "wounds_at_clear": 0,
+      "windups": {
+        "rabbit": 2,
+        "worker": 2
+      },
+      "swings": {},
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "clown": 1,
+        "rabbit": 1,
+        "worker": 1
+      },
+      "broken": {
+        "crate": 1
+      }
+    },
+    "3.1": {
+      "steps": 31,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "kick": 4
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "score_at_clear": 8820,
+      "techniques_at_clear": [
+        "bowling"
+      ],
+      "wounds_at_clear": 0,
+      "windups": {
+        "rabbit": 2
+      },
+      "swings": {},
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "rabbit": 1,
+        "monkey": 1
+      },
+      "broken": {
+        "crate": 1
+      }
+    },
+    "3.2": {
+      "steps": 43,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "kick": 6
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "score_at_clear": 10016,
+      "techniques_at_clear": [
+        "bowling"
+      ],
+      "wounds_at_clear": 0,
+      "windups": {
+        "bulldog": 2,
+        "rat": 1
+      },
+      "swings": {
+        "bulldog": 1
+      },
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "rat": 1,
+        "bulldog": 1
+      },
+      "broken": {}
+    },
+    "3.3": {
+      "steps": 103,
+      "least_hp": 45,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "kick": 16,
+        "dodge": 1,
+        "repair": 2
+      },
+      "damage_received": 84,
+      "patch_damage": 0,
+      "score_at_clear": 12552,
+      "techniques_at_clear": [
+        "counter"
+      ],
+      "wounds_at_clear": 5,
+      "windups": {
+        "bunny": 5,
+        "rabbit": 4
+      },
+      "swings": {
+        "bunny": 5,
+        "rabbit": 1
+      },
+      "slips": 1,
+      "counters": 1,
+      "throws": 0,
+      "foes_defeated": {
+        "bunny": 1,
+        "rabbit": 1
+      },
+      "broken": {
+        "chair": 1
+      }
+    },
+    "4.1": {
+      "steps": 40,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "kick": 6
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "score_at_clear": 13934,
+      "techniques_at_clear": [
+        "bowling"
+      ],
+      "wounds_at_clear": 0,
+      "windups": {
+        "worker": 1
+      },
+      "swings": {},
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "worker": 2
+      },
+      "broken": {
+        "cage": 1
+      }
+    },
+    "4.2": {
+      "steps": 61,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "kick": 10,
+        "dodge": 1
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "score_at_clear": 15508,
+      "techniques_at_clear": [
+        "bowling"
+      ],
+      "wounds_at_clear": 0,
+      "windups": {
+        "clown": 2,
+        "composite": 1
+      },
+      "swings": {
+        "composite": 1
+      },
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "clown": 1,
+        "composite": 1
+      },
+      "broken": {
+        "washer": 1,
+        "cage": 1
+      }
+    },
+    "4.3": {
+      "steps": 66,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "kick": 9,
+        "dodge": 1
+      },
+      "damage_received": 13,
+      "patch_damage": 0,
+      "score_at_clear": 16900,
+      "techniques_at_clear": [],
+      "wounds_at_clear": 1,
+      "windups": {
+        "composite": 3
+      },
+      "swings": {
+        "composite": 1
+      },
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "worker": 1,
+        "composite": 1
+      },
+      "broken": {
+        "crate": 1
+      }
+    },
+    "5.1": {
+      "steps": 52,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "kick": 9
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "score_at_clear": 18422,
+      "techniques_at_clear": [],
+      "wounds_at_clear": 0,
+      "windups": {
+        "composite": 4,
+        "worker": 1
+      },
+      "swings": {},
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "composite": 1,
+        "worker": 1
+      },
+      "broken": {
+        "crate": 1
+      }
+    },
+    "5.2": {
+      "steps": 105,
+      "least_hp": 46,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "kick": 18,
+        "repair": 2
+      },
+      "damage_received": 120,
+      "patch_damage": 0,
+      "score_at_clear": 21152,
+      "techniques_at_clear": [],
+      "wounds_at_clear": 6,
+      "windups": {
+        "cotton": 7
+      },
+      "swings": {
+        "cotton": 6
+      },
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "cotton": 1
+      },
+      "broken": {
+        "crate": 1
+      }
+    },
+    "5.3": {
+      "steps": 57,
+      "least_hp": 100,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "kick": 10
+      },
+      "damage_received": 0,
+      "patch_damage": 0,
+      "score_at_clear": 22444,
+      "techniques_at_clear": [
+        "bowling"
+      ],
+      "wounds_at_clear": 0,
+      "windups": {
+        "rabbit": 1
+      },
+      "swings": {},
+      "slips": 0,
+      "counters": 0,
+      "throws": 0,
+      "foes_defeated": {
+        "worker": 1,
+        "rabbit": 1
+      },
+      "broken": {
+        "crate": 1,
+        "press": 1
+      }
+    }
+  },
+  "carry": true,
+  "freed": 2,
+  "boss_phases": [
+    [
+      "bunny",
+      0
+    ],
+    [
+      "bunny",
+      1
+    ],
+    [
+      "cotton",
+      0
+    ],
+    [
+      "cotton",
+      1
+    ],
+    [
+      "cotton",
+      2
+    ]
+  ],
+  "story_panels": 21,
+  "errors": [],
+  "failure": null,
+  "url": "http://127.0.0.1:36873/",
+  "title": "Fists of Fluff \u00b7 A Plushmore Crime Story",
+  "final_mode": "ending",
+  "final_score": 22564,
+  "stored_personal_best": 22564,
+  "viewport": [
+    960,
+    540
+  ],
+  "input_sample_frames": 8,
+  "game_files_sha256": "2c813c602254e80ff9671e2d04c66211f825814688a5613a0ba8db108659e87e"
+}

@@ -1,0 +1,462 @@
+{"stage": 1, "wave": 1, "t": 0.95, "type": "action", "action": "grab", "x": 427, "y": 559}
+{"stage": 1, "wave": 1, "t": 1.267, "type": "action", "action": "punch", "x": 433, "y": 559}
+{"stage": 1, "wave": 1, "t": 1.267, "type": "throw"}
+{"stage": 1, "wave": 1, "t": 1.35, "type": "landed", "foe": "rat", "hp": 15, "amount": 30}
+{"stage": 1, "wave": 1, "t": 1.35, "type": "broken", "prop": "chair"}
+{"stage": 1, "wave": 1, "t": 1.35, "type": "landed", "foe": "rat", "hp": 3, "amount": 12}
+{"stage": 1, "wave": 1, "t": 1.4, "type": "landed", "foe": "rat", "hp": 17, "amount": 28}
+{"stage": 1, "wave": 1, "t": 1.967, "type": "windup", "foe": "rat", "duration": 0.51}
+{"stage": 1, "wave": 1, "t": 2.017, "type": "action", "action": "grab", "x": 521, "y": 584}
+{"stage": 1, "wave": 1, "t": 2.283, "type": "action", "action": "grab", "x": 550, "y": 585}
+{"stage": 1, "wave": 1, "t": 2.6, "type": "action", "action": "punch", "x": 550, "y": 585}
+{"stage": 1, "wave": 1, "t": 2.6, "type": "throw"}
+{"stage": 1, "wave": 1, "t": 2.683, "type": "landed", "foe": "rat", "hp": 0, "amount": 17}
+{"stage": 1, "wave": 1, "t": 2.683, "type": "landed", "foe": "rat", "hp": 0, "amount": 3}
+{"stage": 1, "wave": 1, "t": 2.683, "type": "clear", "score": 1110, "techniques": ["furniture", "bowling"], "wounds": 0}
+{"stage": 1, "wave": 1, "t": 2.983, "type": "broken", "prop": "crate"}
+{"stage": 1, "wave": 2, "t": 4.667, "type": "action", "action": "punch", "x": 968, "y": 559}
+{"stage": 1, "wave": 2, "t": 4.7, "type": "landed", "foe": "monkey", "hp": 17, "amount": 32}
+{"stage": 1, "wave": 2, "t": 4.933, "type": "action", "action": "punch", "x": 1012, "y": 559}
+{"stage": 1, "wave": 2, "t": 4.967, "type": "landed", "foe": "monkey", "hp": 0, "amount": 17}
+{"stage": 1, "wave": 2, "t": 5.3, "type": "action", "action": "punch", "x": 1072, "y": 590}
+{"stage": 1, "wave": 2, "t": 5.367, "type": "landed", "foe": "bulldog", "hp": 64, "amount": 32}
+{"stage": 1, "wave": 2, "t": 5.683, "type": "action", "action": "punch", "x": 1127, "y": 591}
+{"stage": 1, "wave": 2, "t": 5.717, "type": "landed", "foe": "bulldog", "hp": 32, "amount": 32}
+{"stage": 1, "wave": 2, "t": 5.95, "type": "action", "action": "grab", "x": 1150, "y": 591}
+{"stage": 1, "wave": 2, "t": 6.267, "type": "action", "action": "punch", "x": 1156, "y": 591}
+{"stage": 1, "wave": 2, "t": 6.267, "type": "throw"}
+{"stage": 1, "wave": 2, "t": 6.35, "type": "landed", "foe": "bulldog", "hp": 2, "amount": 30}
+{"stage": 1, "wave": 2, "t": 7.417, "type": "action", "action": "punch", "x": 1353, "y": 591}
+{"stage": 1, "wave": 2, "t": 7.45, "type": "landed", "foe": "bulldog", "hp": 0, "amount": 2}
+{"stage": 1, "wave": 2, "t": 7.45, "type": "clear", "score": 2450, "techniques": ["club"], "wounds": 0}
+{"stage": 1, "wave": 3, "t": 8.85, "type": "action", "action": "grab", "x": 1678, "y": 549}
+{"stage": 1, "wave": 3, "t": 9.167, "type": "action", "action": "punch", "x": 1685, "y": 549}
+{"stage": 1, "wave": 3, "t": 9.167, "type": "throw"}
+{"stage": 1, "wave": 3, "t": 9.25, "type": "landed", "foe": "rabbit", "hp": 31, "amount": 30}
+{"stage": 1, "wave": 3, "t": 9.267, "type": "landed", "foe": "rat", "hp": 17, "amount": 28}
+{"stage": 1, "wave": 3, "t": 9.533, "type": "landed", "foe": "bulldog", "hp": 68, "amount": 28}
+{"stage": 1, "wave": 3, "t": 9.767, "type": "action", "action": "punch", "x": 1736, "y": 569}
+{"stage": 1, "wave": 3, "t": 9.8, "type": "landed", "foe": "rat", "hp": 2, "amount": 15}
+{"stage": 1, "wave": 3, "t": 10.033, "type": "action", "action": "grab", "x": 1779, "y": 576}
+{"stage": 1, "wave": 3, "t": 10.35, "type": "action", "action": "punch", "x": 1785, "y": 576}
+{"stage": 1, "wave": 3, "t": 10.35, "type": "throw"}
+{"stage": 1, "wave": 3, "t": 10.433, "type": "landed", "foe": "rat", "hp": 0, "amount": 2}
+{"stage": 1, "wave": 3, "t": 10.433, "type": "broken", "prop": "chair"}
+{"stage": 1, "wave": 3, "t": 10.5, "type": "landed", "foe": "bulldog", "hp": 40, "amount": 28}
+{"stage": 1, "wave": 3, "t": 10.533, "type": "landed", "foe": "rabbit", "hp": 3, "amount": 28}
+{"stage": 1, "wave": 3, "t": 11.067, "type": "action", "action": "grab", "x": 1864, "y": 605}
+{"stage": 1, "wave": 3, "t": 11.067, "type": "windup", "foe": "bulldog", "duration": 0.68}
+{"stage": 1, "wave": 3, "t": 11.333, "type": "action", "action": "grab", "x": 1901, "y": 605}
+{"stage": 1, "wave": 3, "t": 11.65, "type": "action", "action": "punch", "x": 1901, "y": 605}
+{"stage": 1, "wave": 3, "t": 11.65, "type": "throw"}
+{"stage": 1, "wave": 3, "t": 11.733, "type": "landed", "foe": "bulldog", "hp": 10, "amount": 30}
+{"stage": 1, "wave": 3, "t": 12.3, "type": "landed", "foe": "bulldog", "hp": 0, "amount": 10}
+{"stage": 1, "wave": 3, "t": 12.417, "type": "action", "action": "grab", "x": 1891, "y": 539}
+{"stage": 1, "wave": 3, "t": 12.733, "type": "action", "action": "punch", "x": 1891, "y": 534}
+{"stage": 1, "wave": 3, "t": 12.733, "type": "throw"}
+{"stage": 1, "wave": 3, "t": 12.817, "type": "landed", "foe": "rabbit", "hp": 0, "amount": 3}
+{"stage": 1, "wave": 3, "t": 12.817, "type": "clear", "score": 4232, "techniques": ["bowling", "furniture"], "wounds": 0}
+{"stage": 2, "wave": 1, "t": 1.067, "type": "action", "action": "grab", "x": 459, "y": 556}
+{"stage": 2, "wave": 1, "t": 1.383, "type": "action", "action": "punch", "x": 467, "y": 556}
+{"stage": 2, "wave": 1, "t": 1.383, "type": "throw"}
+{"stage": 2, "wave": 1, "t": 1.467, "type": "landed", "foe": "clown", "hp": 38, "amount": 30}
+{"stage": 2, "wave": 1, "t": 1.467, "type": "broken", "prop": "crate"}
+{"stage": 2, "wave": 1, "t": 1.467, "type": "landed", "foe": "clown", "hp": 26, "amount": 12}
+{"stage": 2, "wave": 1, "t": 2.15, "type": "action", "action": "grab", "x": 481, "y": 613}
+{"stage": 2, "wave": 1, "t": 2.467, "type": "action", "action": "punch", "x": 481, "y": 618}
+{"stage": 2, "wave": 1, "t": 2.467, "type": "throw"}
+{"stage": 2, "wave": 1, "t": 2.55, "type": "landed", "foe": "rat", "hp": 15, "amount": 30}
+{"stage": 2, "wave": 1, "t": 2.667, "type": "landed", "foe": "clown", "hp": 0, "amount": 26}
+{"stage": 2, "wave": 1, "t": 3.6, "type": "action", "action": "punch", "x": 673, "y": 618}
+{"stage": 2, "wave": 1, "t": 3.633, "type": "landed", "foe": "rat", "hp": 0, "amount": 15}
+{"stage": 2, "wave": 1, "t": 3.633, "type": "clear", "score": 5480, "techniques": ["furniture", "bowling"], "wounds": 0}
+{"stage": 2, "wave": 2, "t": 4.917, "type": "action", "action": "punch", "x": 967, "y": 569}
+{"stage": 2, "wave": 2, "t": 4.95, "type": "landed", "foe": "monkey", "hp": 34, "amount": 15}
+{"stage": 2, "wave": 2, "t": 5.183, "type": "action", "action": "grab", "x": 1012, "y": 569}
+{"stage": 2, "wave": 2, "t": 5.5, "type": "action", "action": "punch", "x": 1018, "y": 569}
+{"stage": 2, "wave": 2, "t": 5.5, "type": "throw"}
+{"stage": 2, "wave": 2, "t": 5.583, "type": "landed", "foe": "monkey", "hp": 4, "amount": 30}
+{"stage": 2, "wave": 2, "t": 5.583, "type": "broken", "prop": "chair"}
+{"stage": 2, "wave": 2, "t": 5.583, "type": "landed", "foe": "monkey", "hp": 0, "amount": 4}
+{"stage": 2, "wave": 2, "t": 6.2, "type": "action", "action": "grab", "x": 1026, "y": 626}
+{"stage": 2, "wave": 2, "t": 6.517, "type": "action", "action": "punch", "x": 1026, "y": 631}
+{"stage": 2, "wave": 2, "t": 6.517, "type": "throw"}
+{"stage": 2, "wave": 2, "t": 6.6, "type": "landed", "foe": "rabbit", "hp": 31, "amount": 30}
+{"stage": 2, "wave": 2, "t": 7.533, "type": "windup", "foe": "rabbit", "duration": 0.51}
+{"stage": 2, "wave": 2, "t": 7.683, "type": "action", "action": "punch", "x": 1225, "y": 631}
+{"stage": 2, "wave": 2, "t": 7.717, "type": "landed", "foe": "rabbit", "hp": 16, "amount": 15}
+{"stage": 2, "wave": 2, "t": 7.95, "type": "action", "action": "grab", "x": 1270, "y": 631}
+{"stage": 2, "wave": 2, "t": 8.267, "type": "action", "action": "punch", "x": 1276, "y": 631}
+{"stage": 2, "wave": 2, "t": 8.267, "type": "throw"}
+{"stage": 2, "wave": 2, "t": 8.35, "type": "landed", "foe": "rabbit", "hp": 0, "amount": 16}
+{"stage": 2, "wave": 2, "t": 8.35, "type": "clear", "score": 6610, "techniques": ["furniture"], "wounds": 0}
+{"stage": 2, "wave": 3, "t": 10.167, "type": "action", "action": "grab", "x": 1332, "y": 605}
+{"stage": 2, "wave": 3, "t": 10.483, "type": "action", "action": "punch", "x": 1325, "y": 605}
+{"stage": 2, "wave": 3, "t": 10.483, "type": "throw"}
+{"stage": 2, "wave": 3, "t": 10.567, "type": "landed", "foe": "clown", "hp": 38, "amount": 30}
+{"stage": 2, "wave": 3, "t": 11.65, "type": "action", "action": "punch", "x": 1126, "y": 605}
+{"stage": 2, "wave": 3, "t": 11.683, "type": "landed", "foe": "clown", "hp": 23, "amount": 15}
+{"stage": 2, "wave": 3, "t": 11.917, "type": "action", "action": "grab", "x": 1081, "y": 605}
+{"stage": 2, "wave": 3, "t": 12.083, "type": "windup", "foe": "clown", "duration": 0.85}
+{"stage": 2, "wave": 3, "t": 12.183, "type": "action", "action": "grab", "x": 1056, "y": 605}
+{"stage": 2, "wave": 3, "t": 12.5, "type": "action", "action": "punch", "x": 1056, "y": 605}
+{"stage": 2, "wave": 3, "t": 12.5, "type": "throw"}
+{"stage": 2, "wave": 3, "t": 12.583, "type": "landed", "foe": "clown", "hp": 0, "amount": 23}
+{"stage": 2, "wave": 3, "t": 14.1, "type": "windup", "foe": "rabbit", "duration": 0.51}
+{"stage": 2, "wave": 3, "t": 14.267, "type": "action", "action": "punch", "x": 1411, "y": 605}
+{"stage": 2, "wave": 3, "t": 14.3, "type": "landed", "foe": "rabbit", "hp": 29, "amount": 32}
+{"stage": 2, "wave": 3, "t": 14.3, "type": "landed", "foe": "worker", "hp": 44, "amount": 32}
+{"stage": 2, "wave": 3, "t": 14.533, "type": "action", "action": "grab", "x": 1456, "y": 605}
+{"stage": 2, "wave": 3, "t": 14.85, "type": "action", "action": "punch", "x": 1460, "y": 605}
+{"stage": 2, "wave": 3, "t": 14.85, "type": "throw"}
+{"stage": 2, "wave": 3, "t": 14.933, "type": "landed", "foe": "rabbit", "hp": 0, "amount": 29}
+{"stage": 2, "wave": 3, "t": 14.933, "type": "landed", "foe": "worker", "hp": 16, "amount": 28}
+{"stage": 2, "wave": 3, "t": 15.117, "type": "broken", "prop": "crate"}
+{"stage": 2, "wave": 3, "t": 15.4, "type": "action", "action": "punch", "x": 1511, "y": 605}
+{"stage": 2, "wave": 3, "t": 15.433, "type": "landed", "foe": "worker", "hp": 0, "amount": 16}
+{"stage": 2, "wave": 3, "t": 15.433, "type": "clear", "score": 8510, "techniques": ["club", "bowling", "furniture"], "wounds": 0}
+{"stage": 3, "wave": 1, "t": 0.95, "type": "action", "action": "grab", "x": 427, "y": 559}
+{"stage": 3, "wave": 1, "t": 1.267, "type": "action", "action": "punch", "x": 433, "y": 559}
+{"stage": 3, "wave": 1, "t": 1.267, "type": "throw"}
+{"stage": 3, "wave": 1, "t": 1.35, "type": "landed", "foe": "rabbit", "hp": 31, "amount": 30}
+{"stage": 3, "wave": 1, "t": 1.35, "type": "broken", "prop": "crate"}
+{"stage": 3, "wave": 1, "t": 1.35, "type": "landed", "foe": "rabbit", "hp": 19, "amount": 12}
+{"stage": 3, "wave": 1, "t": 2, "type": "action", "action": "grab", "x": 457, "y": 612}
+{"stage": 3, "wave": 1, "t": 2.317, "type": "action", "action": "punch", "x": 457, "y": 618}
+{"stage": 3, "wave": 1, "t": 2.317, "type": "throw"}
+{"stage": 3, "wave": 1, "t": 2.4, "type": "landed", "foe": "monkey", "hp": 19, "amount": 30}
+{"stage": 3, "wave": 1, "t": 2.483, "type": "landed", "foe": "rabbit", "hp": 0, "amount": 19}
+{"stage": 3, "wave": 1, "t": 3.35, "type": "windup", "foe": "monkey", "duration": 0.51}
+{"stage": 3, "wave": 1, "t": 3.467, "type": "action", "action": "punch", "x": 651, "y": 618}
+{"stage": 3, "wave": 1, "t": 3.5, "type": "landed", "foe": "monkey", "hp": 4, "amount": 15}
+{"stage": 3, "wave": 1, "t": 3.733, "type": "action", "action": "grab", "x": 696, "y": 618}
+{"stage": 3, "wave": 1, "t": 4.05, "type": "action", "action": "punch", "x": 702, "y": 618}
+{"stage": 3, "wave": 1, "t": 4.05, "type": "throw"}
+{"stage": 3, "wave": 1, "t": 4.133, "type": "landed", "foe": "monkey", "hp": 0, "amount": 4}
+{"stage": 3, "wave": 1, "t": 4.133, "type": "clear", "score": 9740, "techniques": ["furniture", "bowling"], "wounds": 0}
+{"stage": 3, "wave": 2, "t": 5.717, "type": "action", "action": "punch", "x": 1008, "y": 550}
+{"stage": 3, "wave": 2, "t": 5.75, "type": "landed", "foe": "bulldog", "hp": 81, "amount": 15}
+{"stage": 3, "wave": 2, "t": 5.983, "type": "action", "action": "punch", "x": 1039, "y": 550}
+{"stage": 3, "wave": 2, "t": 6.017, "type": "landed", "foe": "bulldog", "hp": 66, "amount": 15}
+{"stage": 3, "wave": 2, "t": 6.25, "type": "action", "action": "punch", "x": 1050, "y": 550}
+{"stage": 3, "wave": 2, "t": 6.517, "type": "action", "action": "punch", "x": 1061, "y": 550}
+{"stage": 3, "wave": 2, "t": 6.633, "type": "received", "who": "bear", "amount": 15}
+{"stage": 3, "wave": 2, "t": 6.633, "type": "swing", "foe": "bulldog"}
+{"stage": 3, "wave": 2, "t": 6.85, "type": "action", "action": "punch", "x": 1045, "y": 550}
+{"stage": 3, "wave": 2, "t": 6.883, "type": "landed", "foe": "bulldog", "hp": 51, "amount": 15}
+{"stage": 3, "wave": 2, "t": 7.117, "type": "action", "action": "grab", "x": 1056, "y": 550}
+{"stage": 3, "wave": 2, "t": 7.433, "type": "action", "action": "punch", "x": 1056, "y": 550}
+{"stage": 3, "wave": 2, "t": 7.433, "type": "throw"}
+{"stage": 3, "wave": 2, "t": 7.517, "type": "landed", "foe": "bulldog", "hp": 21, "amount": 30}
+{"stage": 3, "wave": 2, "t": 7.6, "type": "broken", "prop": "crate"}
+{"stage": 3, "wave": 2, "t": 7.6, "type": "landed", "foe": "bulldog", "hp": 9, "amount": 12}
+{"stage": 3, "wave": 2, "t": 7.933, "type": "windup", "foe": "rat", "duration": 0.51}
+{"stage": 3, "wave": 2, "t": 7.983, "type": "action", "action": "grab", "x": 1051, "y": 571}
+{"stage": 3, "wave": 2, "t": 8.183, "type": "action", "action": "grab", "x": 1051, "y": 586}
+{"stage": 3, "wave": 2, "t": 8.183, "type": "landed", "foe": "rat", "hp": 11, "amount": 34}
+{"stage": 3, "wave": 2, "t": 8.55, "type": "action", "action": "grab", "x": 1026, "y": 588}
+{"stage": 3, "wave": 2, "t": 8.867, "type": "action", "action": "punch", "x": 1022, "y": 588}
+{"stage": 3, "wave": 2, "t": 8.867, "type": "throw"}
+{"stage": 3, "wave": 2, "t": 8.95, "type": "landed", "foe": "rat", "hp": 0, "amount": 11}
+{"stage": 3, "wave": 2, "t": 9.667, "type": "action", "action": "punch", "x": 1136, "y": 588}
+{"stage": 3, "wave": 2, "t": 9.7, "type": "landed", "foe": "bulldog", "hp": 0, "amount": 9}
+{"stage": 3, "wave": 2, "t": 9.7, "type": "clear", "score": 10906, "techniques": ["furniture", "borrowed fist"], "wounds": 1}
+{"stage": 3, "wave": 3, "t": 11.917, "type": "action", "action": "punch", "x": 1667, "y": 545}
+{"stage": 3, "wave": 3, "t": 11.95, "type": "landed", "foe": "bunny", "hp": 310, "amount": 15}
+{"stage": 3, "wave": 3, "t": 12.1, "type": "windup", "foe": "bunny", "duration": 0.44}
+{"stage": 3, "wave": 3, "t": 12.183, "type": "action", "action": "punch", "x": 1712, "y": 545}
+{"stage": 3, "wave": 3, "t": 12.217, "type": "landed", "foe": "bunny", "hp": 295, "amount": 15}
+{"stage": 3, "wave": 3, "t": 12.217, "type": "broken", "prop": "chair"}
+{"stage": 3, "wave": 3, "t": 12.45, "type": "action", "action": "punch", "x": 1730, "y": 545}
+{"stage": 3, "wave": 3, "t": 12.483, "type": "landed", "foe": "bunny", "hp": 280, "amount": 15}
+{"stage": 3, "wave": 3, "t": 12.55, "type": "received", "who": "bear", "amount": 17}
+{"stage": 3, "wave": 3, "t": 12.55, "type": "swing", "foe": "bunny"}
+{"stage": 3, "wave": 3, "t": 12.767, "type": "action", "action": "punch", "x": 1714, "y": 545}
+{"stage": 3, "wave": 3, "t": 12.8, "type": "landed", "foe": "bunny", "hp": 265, "amount": 15}
+{"stage": 3, "wave": 3, "t": 13.033, "type": "action", "action": "punch", "x": 1725, "y": 545}
+{"stage": 3, "wave": 3, "t": 13.067, "type": "landed", "foe": "bunny", "hp": 250, "amount": 15}
+{"stage": 3, "wave": 3, "t": 13.3, "type": "action", "action": "punch", "x": 1736, "y": 545}
+{"stage": 3, "wave": 3, "t": 13.333, "type": "landed", "foe": "bunny", "hp": 235, "amount": 15}
+{"stage": 3, "wave": 3, "t": 13.483, "type": "windup", "foe": "bunny", "duration": 0.44}
+{"stage": 3, "wave": 3, "t": 13.567, "type": "action", "action": "punch", "x": 1747, "y": 545}
+{"stage": 3, "wave": 3, "t": 13.6, "type": "landed", "foe": "bunny", "hp": 220, "amount": 15}
+{"stage": 3, "wave": 3, "t": 13.833, "type": "action", "action": "punch", "x": 1758, "y": 545}
+{"stage": 3, "wave": 3, "t": 13.867, "type": "landed", "foe": "bunny", "hp": 205, "amount": 15}
+{"stage": 3, "wave": 3, "t": 13.933, "type": "received", "who": "bear", "amount": 19}
+{"stage": 3, "wave": 3, "t": 13.933, "type": "swing", "foe": "bunny"}
+{"stage": 3, "wave": 3, "t": 14.15, "type": "action", "action": "punch", "x": 1742, "y": 545}
+{"stage": 3, "wave": 3, "t": 14.183, "type": "landed", "foe": "bunny", "hp": 190, "amount": 15}
+{"stage": 3, "wave": 3, "t": 14.417, "type": "action", "action": "punch", "x": 1753, "y": 545}
+{"stage": 3, "wave": 3, "t": 14.45, "type": "landed", "foe": "bunny", "hp": 175, "amount": 15}
+{"stage": 3, "wave": 3, "t": 14.683, "type": "action", "action": "grab", "x": 1764, "y": 545}
+{"stage": 3, "wave": 3, "t": 14.783, "type": "windup", "foe": "bunny", "duration": 0.44}
+{"stage": 3, "wave": 3, "t": 14.95, "type": "action", "action": "grab", "x": 1764, "y": 545}
+{"stage": 3, "wave": 3, "t": 15.267, "type": "action", "action": "punch", "x": 1764, "y": 545}
+{"stage": 3, "wave": 3, "t": 15.267, "type": "throw"}
+{"stage": 3, "wave": 3, "t": 15.35, "type": "landed", "foe": "bunny", "hp": 145, "amount": 30}
+{"stage": 3, "wave": 3, "t": 15.383, "type": "landed", "foe": "rabbit", "hp": 33, "amount": 28}
+{"stage": 3, "wave": 3, "t": 15.8, "type": "windup", "foe": "rabbit", "duration": 0.51}
+{"stage": 3, "wave": 3, "t": 15.983, "type": "action", "action": "punch", "x": 1849, "y": 565}
+{"stage": 3, "wave": 3, "t": 16.017, "type": "landed", "foe": "rabbit", "hp": 1, "amount": 32}
+{"stage": 3, "wave": 3, "t": 16.25, "type": "action", "action": "punch", "x": 1894, "y": 565}
+{"stage": 3, "wave": 3, "t": 16.283, "type": "landed", "foe": "rabbit", "hp": 0, "amount": 1}
+{"stage": 3, "wave": 3, "t": 16.4, "type": "windup", "foe": "bunny", "duration": 0.44}
+{"stage": 3, "wave": 3, "t": 16.617, "type": "action", "action": "punch", "x": 1964, "y": 565}
+{"stage": 3, "wave": 3, "t": 16.683, "type": "landed", "foe": "bunny", "hp": 113, "amount": 32}
+{"stage": 3, "wave": 3, "t": 16.85, "type": "received", "who": "bear", "amount": 19}
+{"stage": 3, "wave": 3, "t": 16.85, "type": "swing", "foe": "bunny"}
+{"stage": 3, "wave": 3, "t": 17.067, "type": "action", "action": "repair", "x": 1976, "y": 565}
+{"stage": 3, "wave": 3, "t": 17.7, "type": "windup", "foe": "bunny", "duration": 0.44}
+{"stage": 3, "wave": 3, "t": 17.717, "type": "action", "action": "grab", "x": 1976, "y": 565}
+{"stage": 3, "wave": 3, "t": 18.033, "type": "action", "action": "punch", "x": 1976, "y": 565}
+{"stage": 3, "wave": 3, "t": 18.033, "type": "throw"}
+{"stage": 3, "wave": 3, "t": 18.117, "type": "landed", "foe": "bunny", "hp": 83, "amount": 30}
+{"stage": 3, "wave": 3, "t": 19.067, "type": "windup", "foe": "bunny", "duration": 0.44}
+{"stage": 3, "wave": 3, "t": 19.333, "type": "action", "action": "grab", "x": 1743, "y": 565}
+{"stage": 3, "wave": 3, "t": 19.65, "type": "action", "action": "punch", "x": 1737, "y": 565}
+{"stage": 3, "wave": 3, "t": 19.65, "type": "throw"}
+{"stage": 3, "wave": 3, "t": 19.733, "type": "landed", "foe": "bunny", "hp": 53, "amount": 30}
+{"stage": 3, "wave": 3, "t": 20.667, "type": "windup", "foe": "bunny", "duration": 0.44}
+{"stage": 3, "wave": 3, "t": 20.933, "type": "action", "action": "grab", "x": 1506, "y": 565}
+{"stage": 3, "wave": 3, "t": 21.25, "type": "action", "action": "punch", "x": 1500, "y": 565}
+{"stage": 3, "wave": 3, "t": 21.25, "type": "throw"}
+{"stage": 3, "wave": 3, "t": 21.333, "type": "landed", "foe": "bunny", "hp": 23, "amount": 30}
+{"stage": 3, "wave": 3, "t": 22.267, "type": "windup", "foe": "bunny", "duration": 0.44}
+{"stage": 3, "wave": 3, "t": 22.533, "type": "action", "action": "grab", "x": 1269, "y": 565}
+{"stage": 3, "wave": 3, "t": 22.85, "type": "action", "action": "punch", "x": 1263, "y": 565}
+{"stage": 3, "wave": 3, "t": 22.85, "type": "throw"}
+{"stage": 3, "wave": 3, "t": 22.933, "type": "landed", "foe": "bunny", "hp": 0, "amount": 23}
+{"stage": 3, "wave": 3, "t": 22.933, "type": "clear", "score": 13542, "techniques": ["bowling", "club"], "wounds": 3}
+{"stage": 4, "wave": 1, "t": 0.95, "type": "action", "action": "punch", "x": 427, "y": 559}
+{"stage": 4, "wave": 1, "t": 0.983, "type": "landed", "foe": "worker", "hp": 61, "amount": 15}
+{"stage": 4, "wave": 1, "t": 1.217, "type": "action", "action": "grab", "x": 472, "y": 559}
+{"stage": 4, "wave": 1, "t": 1.533, "type": "action", "action": "punch", "x": 478, "y": 559}
+{"stage": 4, "wave": 1, "t": 1.533, "type": "throw"}
+{"stage": 4, "wave": 1, "t": 1.617, "type": "landed", "foe": "worker", "hp": 31, "amount": 30}
+{"stage": 4, "wave": 1, "t": 1.617, "type": "broken", "prop": "cage"}
+{"stage": 4, "wave": 1, "t": 1.617, "type": "landed", "foe": "worker", "hp": 19, "amount": 12}
+{"stage": 4, "wave": 1, "t": 2.167, "type": "broken", "prop": "crate"}
+{"stage": 4, "wave": 1, "t": 2.167, "type": "landed", "foe": "worker", "hp": 7, "amount": 12}
+{"stage": 4, "wave": 1, "t": 2.367, "type": "action", "action": "grab", "x": 499, "y": 624}
+{"stage": 4, "wave": 1, "t": 2.683, "type": "action", "action": "punch", "x": 499, "y": 629}
+{"stage": 4, "wave": 1, "t": 2.683, "type": "throw"}
+{"stage": 4, "wave": 1, "t": 2.767, "type": "landed", "foe": "worker", "hp": 46, "amount": 30}
+{"stage": 4, "wave": 1, "t": 3.333, "type": "landed", "foe": "worker", "hp": 27, "amount": 19}
+{"stage": 4, "wave": 1, "t": 3.433, "type": "action", "action": "grab", "x": 577, "y": 583}
+{"stage": 4, "wave": 1, "t": 3.75, "type": "action", "action": "punch", "x": 583, "y": 578}
+{"stage": 4, "wave": 1, "t": 3.75, "type": "throw"}
+{"stage": 4, "wave": 1, "t": 3.833, "type": "landed", "foe": "worker", "hp": 0, "amount": 7}
+{"stage": 4, "wave": 1, "t": 3.9, "type": "landed", "foe": "worker", "hp": 0, "amount": 27}
+{"stage": 4, "wave": 1, "t": 3.9, "type": "clear", "score": 15144, "techniques": ["furniture", "bowling"], "wounds": 0}
+{"stage": 4, "wave": 2, "t": 5.85, "type": "action", "action": "punch", "x": 1007, "y": 564}
+{"stage": 4, "wave": 2, "t": 5.883, "type": "landed", "foe": "composite", "hp": 101, "amount": 15}
+{"stage": 4, "wave": 2, "t": 6.117, "type": "action", "action": "punch", "x": 1038, "y": 564}
+{"stage": 4, "wave": 2, "t": 6.15, "type": "landed", "foe": "composite", "hp": 86, "amount": 15}
+{"stage": 4, "wave": 2, "t": 6.15, "type": "broken", "prop": "washer"}
+{"stage": 4, "wave": 2, "t": 6.383, "type": "action", "action": "punch", "x": 1049, "y": 564}
+{"stage": 4, "wave": 2, "t": 6.65, "type": "action", "action": "punch", "x": 1060, "y": 564}
+{"stage": 4, "wave": 2, "t": 6.767, "type": "received", "who": "bear", "amount": 15}
+{"stage": 4, "wave": 2, "t": 6.767, "type": "swing", "foe": "composite"}
+{"stage": 4, "wave": 2, "t": 6.983, "type": "action", "action": "punch", "x": 1044, "y": 564}
+{"stage": 4, "wave": 2, "t": 7.017, "type": "landed", "foe": "composite", "hp": 71, "amount": 15}
+{"stage": 4, "wave": 2, "t": 7.25, "type": "action", "action": "punch", "x": 1055, "y": 564}
+{"stage": 4, "wave": 2, "t": 7.283, "type": "landed", "foe": "composite", "hp": 56, "amount": 15}
+{"stage": 4, "wave": 2, "t": 7.517, "type": "action", "action": "grab", "x": 1066, "y": 564}
+{"stage": 4, "wave": 2, "t": 7.833, "type": "action", "action": "grab", "x": 1066, "y": 564}
+{"stage": 4, "wave": 2, "t": 7.9, "type": "received", "who": "bear", "amount": 15}
+{"stage": 4, "wave": 2, "t": 7.9, "type": "swing", "foe": "composite"}
+{"stage": 4, "wave": 2, "t": 8.15, "type": "action", "action": "grab", "x": 1053, "y": 564}
+{"stage": 4, "wave": 2, "t": 8.467, "type": "action", "action": "punch", "x": 1056, "y": 564}
+{"stage": 4, "wave": 2, "t": 8.467, "type": "throw"}
+{"stage": 4, "wave": 2, "t": 8.55, "type": "landed", "foe": "composite", "hp": 26, "amount": 30}
+{"stage": 4, "wave": 2, "t": 8.817, "type": "broken", "prop": "cage"}
+{"stage": 4, "wave": 2, "t": 8.817, "type": "landed", "foe": "composite", "hp": 14, "amount": 12}
+{"stage": 4, "wave": 2, "t": 8.85, "type": "windup", "foe": "clown", "duration": 0.85}
+{"stage": 4, "wave": 2, "t": 9.017, "type": "action", "action": "grab", "x": 1046, "y": 592}
+{"stage": 4, "wave": 2, "t": 9.333, "type": "action", "action": "punch", "x": 1046, "y": 596}
+{"stage": 4, "wave": 2, "t": 9.333, "type": "throw"}
+{"stage": 4, "wave": 2, "t": 9.417, "type": "landed", "foe": "clown", "hp": 38, "amount": 30}
+{"stage": 4, "wave": 2, "t": 10.45, "type": "action", "action": "punch", "x": 855, "y": 596}
+{"stage": 4, "wave": 2, "t": 10.483, "type": "landed", "foe": "clown", "hp": 23, "amount": 15}
+{"stage": 4, "wave": 2, "t": 10.717, "type": "action", "action": "grab", "x": 810, "y": 596}
+{"stage": 4, "wave": 2, "t": 11.033, "type": "action", "action": "punch", "x": 804, "y": 596}
+{"stage": 4, "wave": 2, "t": 11.033, "type": "throw"}
+{"stage": 4, "wave": 2, "t": 11.117, "type": "landed", "foe": "clown", "hp": 0, "amount": 23}
+{"stage": 4, "wave": 2, "t": 12.267, "type": "action", "action": "punch", "x": 1023, "y": 596}
+{"stage": 4, "wave": 2, "t": 12.3, "type": "landed", "foe": "composite", "hp": 0, "amount": 14}
+{"stage": 4, "wave": 2, "t": 12.3, "type": "clear", "score": 16588, "techniques": ["furniture"], "wounds": 2}
+{"stage": 4, "wave": 3, "t": 15.033, "type": "action", "action": "grab", "x": 1683, "y": 550}
+{"stage": 4, "wave": 3, "t": 15.35, "type": "action", "action": "punch", "x": 1691, "y": 550}
+{"stage": 4, "wave": 3, "t": 15.35, "type": "throw"}
+{"stage": 4, "wave": 3, "t": 15.433, "type": "landed", "foe": "worker", "hp": 46, "amount": 30}
+{"stage": 4, "wave": 3, "t": 15.433, "type": "broken", "prop": "crate"}
+{"stage": 4, "wave": 3, "t": 15.433, "type": "landed", "foe": "worker", "hp": 34, "amount": 12}
+{"stage": 4, "wave": 3, "t": 15.517, "type": "landed", "foe": "composite", "hp": 88, "amount": 28}
+{"stage": 4, "wave": 3, "t": 15.983, "type": "action", "action": "punch", "x": 1754, "y": 552}
+{"stage": 4, "wave": 3, "t": 16.017, "type": "landed", "foe": "composite", "hp": 73, "amount": 15}
+{"stage": 4, "wave": 3, "t": 16.25, "type": "action", "action": "punch", "x": 1797, "y": 558}
+{"stage": 4, "wave": 3, "t": 16.283, "type": "landed", "foe": "composite", "hp": 58, "amount": 15}
+{"stage": 4, "wave": 3, "t": 16.517, "type": "action", "action": "grab", "x": 1815, "y": 558}
+{"stage": 4, "wave": 3, "t": 16.833, "type": "action", "action": "grab", "x": 1815, "y": 558}
+{"stage": 4, "wave": 3, "t": 16.9, "type": "received", "who": "bear", "amount": 15}
+{"stage": 4, "wave": 3, "t": 16.9, "type": "swing", "foe": "composite"}
+{"stage": 4, "wave": 3, "t": 17.15, "type": "action", "action": "grab", "x": 1801, "y": 558}
+{"stage": 4, "wave": 3, "t": 17.467, "type": "action", "action": "punch", "x": 1801, "y": 558}
+{"stage": 4, "wave": 3, "t": 17.467, "type": "throw"}
+{"stage": 4, "wave": 3, "t": 17.55, "type": "landed", "foe": "composite", "hp": 28, "amount": 30}
+{"stage": 4, "wave": 3, "t": 18.317, "type": "action", "action": "grab", "x": 1772, "y": 640}
+{"stage": 4, "wave": 3, "t": 18.633, "type": "action", "action": "punch", "x": 1762, "y": 645}
+{"stage": 4, "wave": 3, "t": 18.633, "type": "throw"}
+{"stage": 4, "wave": 3, "t": 18.717, "type": "landed", "foe": "worker", "hp": 4, "amount": 30}
+{"stage": 4, "wave": 3, "t": 19.767, "type": "action", "action": "grab", "x": 1542, "y": 645}
+{"stage": 4, "wave": 3, "t": 20.083, "type": "action", "action": "punch", "x": 1534, "y": 645}
+{"stage": 4, "wave": 3, "t": 20.083, "type": "throw"}
+{"stage": 4, "wave": 3, "t": 20.167, "type": "landed", "foe": "worker", "hp": 0, "amount": 4}
+{"stage": 4, "wave": 3, "t": 21.65, "type": "action", "action": "grab", "x": 1803, "y": 645}
+{"stage": 4, "wave": 3, "t": 21.967, "type": "action", "action": "punch", "x": 1800, "y": 645}
+{"stage": 4, "wave": 3, "t": 21.967, "type": "throw"}
+{"stage": 4, "wave": 3, "t": 22.05, "type": "landed", "foe": "composite", "hp": 0, "amount": 28}
+{"stage": 4, "wave": 3, "t": 22.05, "type": "clear", "score": 18060, "techniques": ["furniture", "bowling"], "wounds": 1}
+{"stage": 5, "wave": 1, "t": 0.933, "type": "action", "action": "punch", "x": 425, "y": 553}
+{"stage": 5, "wave": 1, "t": 0.967, "type": "landed", "foe": "worker", "hp": 61, "amount": 15}
+{"stage": 5, "wave": 1, "t": 1.2, "type": "action", "action": "grab", "x": 470, "y": 553}
+{"stage": 5, "wave": 1, "t": 1.517, "type": "action", "action": "punch", "x": 476, "y": 553}
+{"stage": 5, "wave": 1, "t": 1.517, "type": "throw"}
+{"stage": 5, "wave": 1, "t": 1.6, "type": "landed", "foe": "worker", "hp": 31, "amount": 30}
+{"stage": 5, "wave": 1, "t": 1.6, "type": "broken", "prop": "crate"}
+{"stage": 5, "wave": 1, "t": 1.6, "type": "landed", "foe": "worker", "hp": 19, "amount": 12}
+{"stage": 5, "wave": 1, "t": 2.25, "type": "action", "action": "punch", "x": 524, "y": 599}
+{"stage": 5, "wave": 1, "t": 2.283, "type": "landed", "foe": "composite", "hp": 101, "amount": 15}
+{"stage": 5, "wave": 1, "t": 2.517, "type": "action", "action": "punch", "x": 535, "y": 622}
+{"stage": 5, "wave": 1, "t": 2.55, "type": "landed", "foe": "composite", "hp": 86, "amount": 15}
+{"stage": 5, "wave": 1, "t": 2.783, "type": "action", "action": "punch", "x": 546, "y": 627}
+{"stage": 5, "wave": 1, "t": 3.05, "type": "action", "action": "punch", "x": 557, "y": 627}
+{"stage": 5, "wave": 1, "t": 3.167, "type": "received", "who": "bear", "amount": 15}
+{"stage": 5, "wave": 1, "t": 3.167, "type": "swing", "foe": "composite"}
+{"stage": 5, "wave": 1, "t": 3.383, "type": "action", "action": "punch", "x": 541, "y": 627}
+{"stage": 5, "wave": 1, "t": 3.417, "type": "landed", "foe": "composite", "hp": 71, "amount": 15}
+{"stage": 5, "wave": 1, "t": 3.65, "type": "action", "action": "punch", "x": 552, "y": 627}
+{"stage": 5, "wave": 1, "t": 3.683, "type": "landed", "foe": "composite", "hp": 56, "amount": 15}
+{"stage": 5, "wave": 1, "t": 3.917, "type": "action", "action": "grab", "x": 563, "y": 627}
+{"stage": 5, "wave": 1, "t": 4.233, "type": "action", "action": "grab", "x": 563, "y": 627}
+{"stage": 5, "wave": 1, "t": 4.3, "type": "received", "who": "bear", "amount": 15}
+{"stage": 5, "wave": 1, "t": 4.3, "type": "swing", "foe": "composite"}
+{"stage": 5, "wave": 1, "t": 4.55, "type": "action", "action": "grab", "x": 536, "y": 627}
+{"stage": 5, "wave": 1, "t": 4.867, "type": "action", "action": "punch", "x": 536, "y": 627}
+{"stage": 5, "wave": 1, "t": 4.867, "type": "throw"}
+{"stage": 5, "wave": 1, "t": 4.95, "type": "landed", "foe": "composite", "hp": 26, "amount": 30}
+{"stage": 5, "wave": 1, "t": 5.383, "type": "landed", "foe": "composite", "hp": 7, "amount": 19}
+{"stage": 5, "wave": 1, "t": 5.65, "type": "action", "action": "grab", "x": 523, "y": 559}
+{"stage": 5, "wave": 1, "t": 5.967, "type": "action", "action": "punch", "x": 519, "y": 554}
+{"stage": 5, "wave": 1, "t": 5.967, "type": "throw"}
+{"stage": 5, "wave": 1, "t": 6.05, "type": "landed", "foe": "worker", "hp": 0, "amount": 19}
+{"stage": 5, "wave": 1, "t": 6.7, "type": "action", "action": "grab", "x": 603, "y": 572}
+{"stage": 5, "wave": 1, "t": 7.017, "type": "action", "action": "punch", "x": 611, "y": 572}
+{"stage": 5, "wave": 1, "t": 7.017, "type": "throw"}
+{"stage": 5, "wave": 1, "t": 7.1, "type": "landed", "foe": "composite", "hp": 0, "amount": 7}
+{"stage": 5, "wave": 1, "t": 7.1, "type": "clear", "score": 19432, "techniques": ["furniture"], "wounds": 2}
+{"stage": 5, "wave": 1, "t": 7.3, "type": "broken", "prop": "washer"}
+{"stage": 5, "wave": 2, "t": 8.983, "type": "action", "action": "punch", "x": 1004, "y": 551}
+{"stage": 5, "wave": 2, "t": 9.017, "type": "landed", "foe": "cotton", "hp": 420, "amount": 15}
+{"stage": 5, "wave": 2, "t": 9.25, "type": "action", "action": "punch", "x": 1040, "y": 551}
+{"stage": 5, "wave": 2, "t": 9.283, "type": "landed", "foe": "cotton", "hp": 405, "amount": 15}
+{"stage": 5, "wave": 2, "t": 9.433, "type": "windup", "foe": "cotton", "duration": 0.51}
+{"stage": 5, "wave": 2, "t": 9.517, "type": "action", "action": "punch", "x": 1051, "y": 551}
+{"stage": 5, "wave": 2, "t": 9.55, "type": "landed", "foe": "cotton", "hp": 390, "amount": 15}
+{"stage": 5, "wave": 2, "t": 9.783, "type": "action", "action": "punch", "x": 1062, "y": 551}
+{"stage": 5, "wave": 2, "t": 9.817, "type": "landed", "foe": "cotton", "hp": 375, "amount": 15}
+{"stage": 5, "wave": 2, "t": 9.95, "type": "received", "who": "bear", "amount": 18}
+{"stage": 5, "wave": 2, "t": 9.95, "type": "swing", "foe": "cotton"}
+{"stage": 5, "wave": 2, "t": 10.167, "type": "action", "action": "punch", "x": 1046, "y": 551}
+{"stage": 5, "wave": 2, "t": 10.2, "type": "landed", "foe": "cotton", "hp": 360, "amount": 15}
+{"stage": 5, "wave": 2, "t": 10.433, "type": "action", "action": "punch", "x": 1057, "y": 551}
+{"stage": 5, "wave": 2, "t": 10.467, "type": "landed", "foe": "cotton", "hp": 345, "amount": 15}
+{"stage": 5, "wave": 2, "t": 10.7, "type": "action", "action": "punch", "x": 1068, "y": 551}
+{"stage": 5, "wave": 2, "t": 10.733, "type": "landed", "foe": "cotton", "hp": 330, "amount": 15}
+{"stage": 5, "wave": 2, "t": 10.9, "type": "windup", "foe": "cotton", "duration": 0.51}
+{"stage": 5, "wave": 2, "t": 10.967, "type": "action", "action": "punch", "x": 1079, "y": 551}
+{"stage": 5, "wave": 2, "t": 11, "type": "landed", "foe": "cotton", "hp": 315, "amount": 15}
+{"stage": 5, "wave": 2, "t": 11.233, "type": "action", "action": "punch", "x": 1090, "y": 551}
+{"stage": 5, "wave": 2, "t": 11.267, "type": "landed", "foe": "cotton", "hp": 300, "amount": 15}
+{"stage": 5, "wave": 2, "t": 11.417, "type": "received", "who": "bear", "amount": 18}
+{"stage": 5, "wave": 2, "t": 11.417, "type": "swing", "foe": "cotton"}
+{"stage": 5, "wave": 2, "t": 11.633, "type": "action", "action": "punch", "x": 1074, "y": 551}
+{"stage": 5, "wave": 2, "t": 11.667, "type": "landed", "foe": "cotton", "hp": 285, "amount": 15}
+{"stage": 5, "wave": 2, "t": 11.9, "type": "action", "action": "punch", "x": 1085, "y": 551}
+{"stage": 5, "wave": 2, "t": 11.933, "type": "landed", "foe": "cotton", "hp": 270, "amount": 15}
+{"stage": 5, "wave": 2, "t": 12.167, "type": "action", "action": "punch", "x": 1096, "y": 551}
+{"stage": 5, "wave": 2, "t": 12.2, "type": "landed", "foe": "cotton", "hp": 255, "amount": 15}
+{"stage": 5, "wave": 2, "t": 12.367, "type": "windup", "foe": "cotton", "duration": 0.51}
+{"stage": 5, "wave": 2, "t": 12.433, "type": "action", "action": "punch", "x": 1107, "y": 551}
+{"stage": 5, "wave": 2, "t": 12.467, "type": "landed", "foe": "cotton", "hp": 240, "amount": 15}
+{"stage": 5, "wave": 2, "t": 12.7, "type": "action", "action": "punch", "x": 1118, "y": 551}
+{"stage": 5, "wave": 2, "t": 12.733, "type": "landed", "foe": "cotton", "hp": 225, "amount": 15}
+{"stage": 5, "wave": 2, "t": 12.733, "type": "broken", "prop": "crate"}
+{"stage": 5, "wave": 2, "t": 12.883, "type": "received", "who": "bear", "amount": 20}
+{"stage": 5, "wave": 2, "t": 12.883, "type": "swing", "foe": "cotton"}
+{"stage": 5, "wave": 2, "t": 13.1, "type": "action", "action": "repair", "x": 1102, "y": 551}
+{"stage": 5, "wave": 2, "t": 13.75, "type": "action", "action": "grab", "x": 1102, "y": 551}
+{"stage": 5, "wave": 2, "t": 14.067, "type": "action", "action": "punch", "x": 1102, "y": 551}
+{"stage": 5, "wave": 2, "t": 14.067, "type": "throw"}
+{"stage": 5, "wave": 2, "t": 14.15, "type": "landed", "foe": "cotton", "hp": 195, "amount": 30}
+{"stage": 5, "wave": 2, "t": 15.117, "type": "windup", "foe": "cotton", "duration": 0.51}
+{"stage": 5, "wave": 2, "t": 15.317, "type": "action", "action": "grab", "x": 1326, "y": 551}
+{"stage": 5, "wave": 2, "t": 15.633, "type": "action", "action": "punch", "x": 1333, "y": 551}
+{"stage": 5, "wave": 2, "t": 15.633, "type": "throw"}
+{"stage": 5, "wave": 2, "t": 15.717, "type": "landed", "foe": "cotton", "hp": 165, "amount": 30}
+{"stage": 5, "wave": 2, "t": 15.883, "type": "landed", "foe": "cotton", "hp": 146, "amount": 19}
+{"stage": 5, "wave": 2, "t": 16.183, "type": "action", "action": "punch", "x": 1379, "y": 551}
+{"stage": 5, "wave": 2, "t": 16.217, "type": "landed", "foe": "cotton", "hp": 131, "amount": 15}
+{"stage": 5, "wave": 2, "t": 16.367, "type": "windup", "foe": "cotton", "duration": 0.51}
+{"stage": 5, "wave": 2, "t": 16.45, "type": "action", "action": "grab", "x": 1405, "y": 551}
+{"stage": 5, "wave": 2, "t": 16.767, "type": "action", "action": "punch", "x": 1405, "y": 551}
+{"stage": 5, "wave": 2, "t": 16.767, "type": "throw"}
+{"stage": 5, "wave": 2, "t": 16.85, "type": "landed", "foe": "cotton", "hp": 101, "amount": 30}
+{"stage": 5, "wave": 2, "t": 16.883, "type": "landed", "foe": "cotton", "hp": 82, "amount": 19}
+{"stage": 5, "wave": 2, "t": 17.317, "type": "action", "action": "punch", "x": 1405, "y": 551}
+{"stage": 5, "wave": 2, "t": 17.35, "type": "landed", "foe": "cotton", "hp": 67, "amount": 15}
+{"stage": 5, "wave": 2, "t": 17.5, "type": "windup", "foe": "cotton", "duration": 0.51}
+{"stage": 5, "wave": 2, "t": 17.583, "type": "action", "action": "grab", "x": 1416, "y": 551}
+{"stage": 5, "wave": 2, "t": 17.9, "type": "action", "action": "punch", "x": 1416, "y": 551}
+{"stage": 5, "wave": 2, "t": 17.9, "type": "throw"}
+{"stage": 5, "wave": 2, "t": 17.983, "type": "landed", "foe": "cotton", "hp": 37, "amount": 30}
+{"stage": 5, "wave": 2, "t": 18, "type": "landed", "foe": "cotton", "hp": 18, "amount": 19}
+{"stage": 5, "wave": 2, "t": 18.45, "type": "action", "action": "punch", "x": 1416, "y": 551}
+{"stage": 5, "wave": 2, "t": 18.483, "type": "landed", "foe": "cotton", "hp": 3, "amount": 15}
+{"stage": 5, "wave": 2, "t": 18.633, "type": "windup", "foe": "cotton", "duration": 0.51}
+{"stage": 5, "wave": 2, "t": 18.717, "type": "action", "action": "grab", "x": 1427, "y": 551}
+{"stage": 5, "wave": 2, "t": 19.033, "type": "action", "action": "punch", "x": 1427, "y": 551}
+{"stage": 5, "wave": 2, "t": 19.033, "type": "throw"}
+{"stage": 5, "wave": 2, "t": 19.117, "type": "landed", "foe": "cotton", "hp": 0, "amount": 3}
+{"stage": 5, "wave": 2, "t": 19.117, "type": "clear", "score": 22282, "techniques": [], "wounds": 3}
+{"stage": 5, "wave": 3, "t": 19.55, "type": "landed", "foe": "worker", "hp": 67, "amount": 9}
+{"stage": 5, "wave": 3, "t": 19.683, "type": "broken", "prop": "crate"}
+{"stage": 5, "wave": 3, "t": 20.417, "type": "action", "action": "punch", "x": 1684, "y": 551}
+{"stage": 5, "wave": 3, "t": 20.45, "type": "landed", "foe": "worker", "hp": 52, "amount": 15}
+{"stage": 5, "wave": 3, "t": 20.683, "type": "action", "action": "grab", "x": 1729, "y": 551}
+{"stage": 5, "wave": 3, "t": 21, "type": "action", "action": "punch", "x": 1735, "y": 551}
+{"stage": 5, "wave": 3, "t": 21, "type": "throw"}
+{"stage": 5, "wave": 3, "t": 21.083, "type": "landed", "foe": "worker", "hp": 22, "amount": 30}
+{"stage": 5, "wave": 3, "t": 21.367, "type": "landed", "foe": "worker", "hp": 10, "amount": 12}
+{"stage": 5, "wave": 3, "t": 21.85, "type": "action", "action": "grab", "x": 1711, "y": 633}
+{"stage": 5, "wave": 3, "t": 22.167, "type": "action", "action": "punch", "x": 1711, "y": 638}
+{"stage": 5, "wave": 3, "t": 22.167, "type": "throw"}
+{"stage": 5, "wave": 3, "t": 22.25, "type": "landed", "foe": "rabbit", "hp": 31, "amount": 30}
+{"stage": 5, "wave": 3, "t": 22.667, "type": "landed", "foe": "worker", "hp": 1, "amount": 9}
+{"stage": 5, "wave": 3, "t": 23.183, "type": "windup", "foe": "rabbit", "duration": 0.51}
+{"stage": 5, "wave": 3, "t": 23.45, "type": "action", "action": "grab", "x": 1483, "y": 638}
+{"stage": 5, "wave": 3, "t": 23.767, "type": "action", "action": "punch", "x": 1475, "y": 638}
+{"stage": 5, "wave": 3, "t": 23.767, "type": "throw"}
+{"stage": 5, "wave": 3, "t": 23.85, "type": "landed", "foe": "rabbit", "hp": 1, "amount": 30}
+{"stage": 5, "wave": 3, "t": 24.783, "type": "windup", "foe": "rabbit", "duration": 0.51}
+{"stage": 5, "wave": 3, "t": 25.05, "type": "action", "action": "grab", "x": 1247, "y": 638}
+{"stage": 5, "wave": 3, "t": 25.367, "type": "action", "action": "punch", "x": 1239, "y": 638}
+{"stage": 5, "wave": 3, "t": 25.367, "type": "throw"}
+{"stage": 5, "wave": 3, "t": 25.45, "type": "landed", "foe": "rabbit", "hp": 0, "amount": 1}
+{"stage": 5, "wave": 3, "t": 25.783, "type": "landed", "foe": "worker", "hp": 0, "amount": 1}
+{"stage": 5, "wave": 3, "t": 25.783, "type": "clear", "score": 23574, "techniques": ["furniture"], "wounds": 0}
+{"stage": 5, "wave": 3, "t": 28.5, "type": "action", "action": "punch", "x": 1912, "y": 570}
+{"stage": 5, "wave": 3, "t": 28.767, "type": "action", "action": "punch", "x": 1951, "y": 570}
+{"stage": 5, "wave": 3, "t": 29.033, "type": "action", "action": "punch", "x": 1963, "y": 570}
+{"stage": 5, "wave": 3, "t": 29.3, "type": "action", "action": "punch", "x": 1974, "y": 570}
+{"stage": 5, "wave": 3, "t": 29.333, "type": "broken", "prop": "press"}
