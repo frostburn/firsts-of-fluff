@@ -319,6 +319,8 @@ class PuppetStage {
     if (!dying && weight) angle = weight * (e.impactDir || 1) * e.face * (0.25 + 0.19 * Math.sin(impact * 15));
     const air = e.flight > 0 ? 1 - e.flight / 0.58 : 0;
     const landing = Math.max(0, (e.landing || 0) / 0.24);
+    const sling = g.p.sling?.e === e ? g.p.sling.age / 6 : 0;
+    if (sling) angle = -sling * 0.6;
     if (air) angle = e.launchDir * e.face * (0.25 + 2.65 * Math.sin(air * Math.PI));
     this.figure(
       e.unsewn ? "unsewn" : e.type + (strike ? "-strike" : ""),
@@ -328,7 +330,7 @@ class PuppetStage {
       e.face,
       angle,
       1 + bounce + (wind ? 0.025 + tension * 0.105 : 0) + buckle * 0.21 + landing * 0.28,
-      lift,
+      lift + sling * 26,
       dying && !air ? FO.clamp(e.dead / 0.35, 0, 1) : 1,
       air ? 0.48 : 0,
     );
@@ -369,7 +371,7 @@ class PuppetStage {
     const p = g.p,
       h = 197 * (0.95 + (p.y - 500) / 900);
     let name = p.pose;
-    if (g.holding) name = "grab";
+    if (g.holding || p.sling) name = "grab";
     const stride = p.stride || 0;
     const gait = p.pose === "idle" ? Math.min(1, Math.hypot(p.vx || 0, p.vy || 0) / 230) : 0;
     if (name === "idle" && gait > 0.36 && Math.cos(stride) > -0.25) name = "walk";

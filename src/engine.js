@@ -272,18 +272,26 @@ class Belt {
     const p = this.p,
       e = this.holding;
     this.holding = null;
-    e.x = p.x + p.face * 65;
+    p.sling = { e, face: p.face, age: 0, lane: p.inputY || 0 };
+    e.stun = 0.3;
+    p.cd = 0.54;
+    p.inv = 0.3;
+    this.pose("throw", 0.46);
+    this.sound("grab");
+  }
+  releaseThrow(s) {
+    const p = this.p, e = s.e;
+    e.x = p.x + s.face * 40;
     e.y = p.y;
     e.flight = 0.58;
-    e.launchDir = p.face;
+    e.launchDir = s.face;
+    e.launchY = s.lane * 145;
     e.wall = false;
     e.struck = new Set();
-    this.damage(e, 30, p.face, 690);
-    e.slide = p.face * 690;
+    this.damage(e, 30, s.face, 690);
+    e.slide = s.face * 690;
     e.stun = 0.85;
-    p.cd = 0.5;
-    p.inv = 0.3;
-    this.pose("throw", 0.42);
+    p.sling = null;
     this.sound("kick");
     this.message("Throw", 0.7);
   }
@@ -396,6 +404,12 @@ class Belt {
     e.cd -= dt;
     e.stun -= dt;
     e.swing = Math.max(0, (e.swing || 0) - dt);
+    if (this.p.sling?.e === e) {
+      const s = this.p.sling;
+      e.x = this.p.x + s.face * (74 - 9 * s.age);
+      e.y = this.p.y;
+      return;
+    }
     if (e === this.holding) {
       e.x = this.p.x + this.p.face * 74;
       e.y = this.p.y;
@@ -405,6 +419,7 @@ class Belt {
       e.x += e.slide * dt;
       e.slide *= Math.exp(-dt * (e.flight > 0 ? 1.9 : 7));
       if (e.flight > 0) {
+        e.y = FO.clamp(e.y + e.launchY * dt, 505, 661);
         for (const o of this.props)
           if (
             o.hp > 0 &&
@@ -636,6 +651,7 @@ class Belt {
       if (action) this.attack(action, Boolean(this.buffered));
       this.buffered = null;
     }
+    if (p.sling && ++p.sling.age >= 6) this.releaseThrow(p.sling);
     if (p.strike) {
       const s = p.strike;
       s.age++;

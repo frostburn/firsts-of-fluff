@@ -50,3 +50,7 @@ At the first factory lock the foreground prisoner hid nearly all of Bear. Tested
 ### 13 · A fist with a second owner
 
 The discarded rectangle in the earlier strip looked like debris; equipping took the nearby chair leg. The bulldog now loses the same paw seen on its intact cel, loses five attack power, and leaves a retrievable projectile. The same L now collects it; J lobbed it back for the kill in the follow-up. Limited the fitted seam to the bulldog so every loss has matching art. Next: separate the gather, release and secondary collision in a throw.
+
+### 14 · Gather, sling, collide
+
+The first test throw immediately charged both chair and release damage on frame 20. Six gathering frames and an actual release point now give three readable events: held at 20, thrown at 25, through wood by 33, opponent hit by 41. Vertical input steers the initial lane of flight. Kept the short gather after examining the independent street recording.
