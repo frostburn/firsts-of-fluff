@@ -98,3 +98,7 @@ In a two-rat line, each jab damaged both bodies on the same frame and a kick rep
 ### 25 · Reward an encounter worth replaying
 
 The clear fixture still taught punching while the opponent lay defeated. Clears now replace stale tutorials with the outcome. A clean room earns 250, and each distinct successful advanced technique earns 100 once per room. Overkill no longer inflates the score. The ending retains the best completed campaign locally. A short repeatable encounter is the unit of mastery; repeated use of one trick does not farm the bonus.
+
+### 26 · Give the rescue its own movement and sound
+
+The child hung upright over Bear's face with a second floating ground shadow. The walk home now cradles the existing child cel across the forearm; its small sway follows Bear's planted stride. The four-note family phrase introduced at the club returns without drums, then returns in the uprising bass. The same rightward input covers exactly the same distance. Kept the short playable walk between the two story scenes.

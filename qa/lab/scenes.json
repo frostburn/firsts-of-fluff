@@ -1026,5 +1026,50 @@
         15
       ]
     ]
+  },
+  "carry": {
+    "stage": 3,
+    "wave": 2,
+    "setup": "g.enemies=[];g.active=false;g.carry=true;g.freed=2;g.p.x=1810;g.camera=1810;g.props.forEach(o=>{if(o.type==='cage')o.hp=0});g.updateGoal()",
+    "steps": [
+      [
+        "",
+        3
+      ],
+      [
+        "d",
+        9
+      ],
+      [
+        "d",
+        8
+      ],
+      [
+        "d",
+        8
+      ],
+      [
+        "d",
+        8
+      ],
+      [
+        "d",
+        8
+      ],
+      [
+        "d",
+        8
+      ],
+      [
+        "",
+        8
+      ]
+    ],
+    "crop": [
+      505,
+      225,
+      825,
+      467
+    ]
   }
 }

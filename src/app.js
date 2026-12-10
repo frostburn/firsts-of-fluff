@@ -467,7 +467,7 @@ function frame(time) {
     }
     if (state.mode === "play") {
       stageView.paint(state.game);
-      audio.play(state.stage);
+      audio.play(state.stage, state.game);
       hudTick += elapsed;
       if (hudTick > 0.06) {
         hudTick = 0;

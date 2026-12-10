@@ -427,10 +427,10 @@ class PuppetStage {
     const p = g.p,
       h = 197 * (0.95 + (p.y - 500) / 900);
     let name = p.pose;
-    if (g.holding || p.sling) name = "grab";
+    if (g.holding || p.sling || g.carry) name = "grab";
     const stride = p.stride || 0;
     const gait = p.pose === "idle" ? Math.min(1, Math.hypot(p.vx || 0, p.vy || 0) / 230) : 0;
-    if (name === "idle" && gait > 0.36) name = this.walkCel(stride);
+    if ((name === "idle" || g.carry) && gait > 0.36) name = this.walkCel(stride);
     const strike = p.strike;
     let reach = 0, coil = 0;
     if (strike) {
@@ -463,15 +463,14 @@ class PuppetStage {
       c.moveTo(-2,4); c.quadraticCurveTo(13, 30 * (1-knot), hand, -8);
       c.stroke(); c.restore();
     }
-    if (g.carry)
-      this.figure(
-        "brother",
-        p.x + 31 * p.face,
-        p.y - h * 0.28,
-        h * 0.61,
-        -p.face,
-        0.4,
-      );
+    if (g.carry) {
+      // The child's weight hangs from the forearm. Its shadow belongs to Bear.
+      const c=this.c, child=this.art.brother, size=h*0.52;
+      c.save(); c.translate(p.x+29*p.face, p.y-h*0.49-bob*0.8);
+      c.scale(-p.face,1); c.rotate(-0.88+0.045*Math.sin(stride));
+      const w=size*child.width/child.height;
+      c.drawImage(child,-w/2,-size*0.53,w,size); c.restore();
+    }
     if (p.loaner) this.paw(p.x + p.face*44,p.y-h*0.52,p.face*0.25);
     if (p.club > 0) {
       const c = this.c;

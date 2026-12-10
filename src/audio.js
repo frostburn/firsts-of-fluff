@@ -110,13 +110,34 @@ class Soundtrack {
       this.tone(294, 0.3, 0.16, "triangle", 294, 0.15);
     } else this.hiss(0.13, 0.25, 1450);
   }
-  play(stage) {
+  play(stage, game) {
     if (!this.on || !this.ctx || this.ctx.state !== "running") return;
     const t = this.ctx.currentTime;
     if (t < this.next) return;
+    const scene = game?.carry ? "home" : game?.revolt ? "revolt" : game?.active ? "fight" : "quiet";
+    if (scene !== this.scene) {
+      this.scene = scene;
+      if (scene === "home") this.beat = 0;
+    }
     const i = this.beat++ % 32,
       base = [55, 65.41, 49, 58.27][Math.floor(i / 8)];
     this.next = t + (i % 2 ? 0.27 : 0.37);
+    // A four-note family phrase returns without drums on the walk home.
+    const melody = [293.66, 349.23, 329.63, 220];
+    if (scene === "home" || scene === "quiet") {
+      this.next = t + 0.35;
+      if (i % 8 === 0) this.tone(base,0.82,0.16,"sine");
+      if (i % 4 === 1) {
+        const f=melody[Math.floor(i/4)%4];
+        this.tone(f, scene === "home" ? 0.78 : 0.43, 0.115,"sine");
+        this.tone(2*f,0.32,0.025,"triangle",2*f,0.018);
+      }
+      return;
+    }
+    if (scene === "revolt" && i % 4 === 1)
+      this.tone(melody[Math.floor(i/4)%4]*0.5,0.33,0.13,"triangle");
+    else if (stage === 0 && i % 8 === 5)
+      this.tone(melody[Math.floor(i/8)]*0.5,0.29,0.09,"sine");
     if (i % 2 === 0)
       this.tone(
         base * [1, 1.5, 1.2, 1.335][(i / 2) % 4],
