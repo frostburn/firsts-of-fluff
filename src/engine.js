@@ -251,6 +251,7 @@ class Belt {
     e.x = p.x + p.face * 65;
     e.y = p.y;
     e.flight = 0.58;
+    e.launchDir = p.face;
     e.wall = false;
     e.struck = new Set();
     this.damage(e, 30, p.face, 690);
@@ -393,7 +394,9 @@ class Belt {
           ) {
             e.struck.add(o);
             this.breakProp(o, 65);
-            this.damage(e, 12, Math.sign(e.slide), 180);
+            const momentum = e.slide;
+            this.damage(e, 12, Math.sign(momentum), 180);
+            e.slide = momentum * 0.78;
           }
         for (const other of this.enemies)
           if (
@@ -414,6 +417,10 @@ class Belt {
         }
       }
     }
+    if (e.flight > 0 && e.flight <= dt) {
+      e.landing = 0.24;
+      this.sound("plop");
+    } else e.landing = Math.max(0, (e.landing || 0) - dt);
     e.flight = Math.max(0, e.flight - dt);
     e.x = FO.clamp(e.x, 25, this.limit());
     if (e.hp <= 0) {

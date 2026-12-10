@@ -233,7 +233,7 @@ class PuppetStage {
     c.ellipse(x, y - 2, h * 0.31, h * 0.052, 0, 0, Math.PI * 2);
     c.fill();
   }
-  figure(key, x, y, h, face, lean = 0, stretch = 1, lift = 0, alpha = 1) {
+  figure(key, x, y, h, face, lean = 0, stretch = 1, lift = 0, alpha = 1, pivot = 0) {
     const c = this.c,
       im = this.art[key];
     this.shadow(x, y, h);
@@ -241,7 +241,9 @@ class PuppetStage {
     c.globalAlpha = alpha;
     c.translate(x, y - lift);
     c.scale(face * stretch, 1 / stretch);
+    c.translate(0, -h * pivot);
     c.rotate(lean);
+    c.translate(0, h * pivot);
     const w = (h * im.width) / im.height;
     c.drawImage(im, -w / 2, -h, w, h);
     c.restore();
@@ -281,6 +283,9 @@ class PuppetStage {
     const weight = (e.impactSize || 0) * Math.max(0, 1 - impact / 0.34);
     const buckle = weight * Math.cos(impact * 24);
     if (!dying && weight) angle = weight * (e.impactDir || 1) * e.face * (0.25 + 0.19 * Math.sin(impact * 15));
+    const air = e.flight > 0 ? 1 - e.flight / 0.58 : 0;
+    const landing = Math.max(0, (e.landing || 0) / 0.24);
+    if (air) angle = e.launchDir * e.face * (0.25 + 2.65 * Math.sin(air * Math.PI));
     this.figure(
       e.type + (strike ? "-strike" : ""),
       e.x,
@@ -288,9 +293,10 @@ class PuppetStage {
       h,
       e.face,
       angle,
-      1 + bounce + (wind ? 0.04 : 0) + buckle * 0.21,
+      1 + bounce + (wind ? 0.04 : 0) + buckle * 0.21 + landing * 0.28,
       lift,
-      dying ? FO.clamp(e.dead / 0.35, 0, 1) : 1,
+      dying && !air ? FO.clamp(e.dead / 0.35, 0, 1) : 1,
+      air ? 0.48 : 0,
     );
     if (e.hp > 0 && e.hp < e.max * 0.68) {
       const c = this.c,

@@ -18,3 +18,7 @@ Holding J previously delivered the finisher automatically. In the 150-health fix
 ### 05 · Impact through the body
 
 Frame strips showed the rat sliding upright after a kick. A damped recoil folds the torso at contact and rebounds while momentum carries the feet. Punch and kick now use two and four freeze frames, respectively. Kept the kick damage, reduced shake to two units. Next: a thrown body still floats standing up.
+
+### 06 · Throw arc and the second impact
+
+Before, the rat flew in a standing pose and a chair collision swallowed most of its momentum. Added centre-of-body tumble, planted shadow and landing squash. In the seeded throw the chair broke at release and the second rat was hit by frame 33 versus 53. Keep the heavy landing; stage a better chair position later to give both impacts room.
