@@ -102,3 +102,7 @@ The clear fixture still taught punching while the opponent lay defeated. Clears 
 ### 26 · Give the rescue its own movement and sound
 
 The child hung upright over Bear's face with a second floating ground shadow. The walk home now cradles the existing child cel across the forearm; its small sway follows Bear's planted stride. The four-note family phrase introduced at the club returns without drums, then returns in the uprising bass. The same rightward input covers exactly the same distance. Kept the short playable walk between the two story scenes.
+
+### 27 · Keep the puppets in proportion
+
+Independent players found Bear was stretched 1.55× horizontally at 2560×720. Centered the playable arena within the camera's supported aspect bounds and fitted the narrow transition sizes. The repeated captures measure a 1.000 x/y ratio in both ultrawide windows and within 0.0004 of unity in two narrow windows. The four recorded handheld touch cases pass. This is the final production candidate.
