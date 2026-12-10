@@ -259,20 +259,27 @@ class PuppetStage {
     const lift =
       e.flight > 0 ? Math.sin(Math.PI * (1 - e.flight / 0.58)) * 85 : 0;
     const bounce = e.walk && !wind ? Math.sin(e.step * 10) * 0.012 : 0;
+    const tension = wind ? 1 - e.wind / e.maxWind : 0;
     if (wind) {
       if (e.type === "cotton" && e.phase > 0)
         this.label("EVADE THE SHOCKWAVE", e.x, e.y - h - 14, "#ffd9a1");
       const c = this.c;
-      c.strokeStyle = "#e49d63";
-      c.lineWidth = 3;
-      c.beginPath();
-      c.ellipse(e.x + e.face * 42, e.y - 2, 75, 12, 0, 0, Math.PI * 2);
-      c.stroke();
+      const long = ["bunny","monkey","rabbit"].includes(e.type) ? 164 : e.type === "cotton" ? 156 : 108;
+      const start = e.x + e.face * 15, end = e.x + e.face * long;
+      c.lineCap = "round";
+      c.strokeStyle = "#271e1a";
+      c.lineWidth = 6;
+      c.beginPath(); c.moveTo(start,e.y); c.lineTo(end,e.y); c.stroke();
+      c.strokeStyle = "#e8bb87";
+      c.lineWidth = 2;
+      c.setLineDash([5,5]); c.stroke(); c.setLineDash([]);
+      c.beginPath(); c.moveTo(start,e.y); c.lineTo(start+(end-start)*tension,e.y); c.stroke();
+      c.beginPath(); c.moveTo(end-e.face*7,e.y-5); c.lineTo(end,e.y); c.lineTo(end-e.face*7,e.y+5); c.stroke();
     }
     let angle = dying
       ? -(1 - Math.max(0, e.dead) / 0.64) * 1.25
       : wind
-        ? -0.12
+        ? -0.06 - tension * 0.21
         : e.stun > 0
           ? -0.15
           : strike
@@ -293,7 +300,7 @@ class PuppetStage {
       h,
       e.face,
       angle,
-      1 + bounce + (wind ? 0.04 : 0) + buckle * 0.21 + landing * 0.28,
+      1 + bounce + (wind ? 0.025 + tension * 0.105 : 0) + buckle * 0.21 + landing * 0.28,
       lift,
       dying && !air ? FO.clamp(e.dead / 0.35, 0, 1) : 1,
       air ? 0.48 : 0,

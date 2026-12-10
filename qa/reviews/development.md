@@ -26,3 +26,7 @@ Before, the rat flew in a standing pose and a chair collision swallowed most of 
 ### 07 · The second racketeer takes the long way
 
 Two rats converged into one outline and shared a windup. A rear attacker now crosses the open lane around the leader, giving the player a choice to intercept or reposition. Frame 60 shows two distinct silhouettes, and the same stationary control still lost eight HP. Next: make the first rat's windup readable without relying on a color change.
+
+### 08 · Show the direction and time of a threat
+
+The old ring was identical at frames 1 and 31. The rat now gathers into its shoulder while a stitched line fills along the committed direction; heavier enemies have a lower cloth-pull cue. Stationary control still takes eight damage at the same time. Next: let bosses reach those windups.

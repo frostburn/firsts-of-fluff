@@ -508,6 +508,7 @@ class Belt {
               ? 0.44
               : 0.51;
       e.maxWind = e.wind;
+      this.sound(e.max >= 90 ? "strain" : "windup");
       return;
     }
     // A second fighter circles via the open lane while the first occupies the front.

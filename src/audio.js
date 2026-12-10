@@ -67,6 +67,10 @@ class Soundtrack {
         0.7,
         id === "wood" ? 1600 : 860,
       );
+    } else if (id === "windup" || id === "strain") {
+      const low = id === "strain";
+      this.tone(low ? 125 : 240, low ? 0.24 : 0.15, 0.12, "triangle", low ? 172 : 350);
+      this.hiss(0.09, 0.13, 930);
     } else if (id === "button" || id === "pickup" || id === "repair") {
       this.tone(650, 0.1, 0.13, "triangle", 1150);
       this.tone(1370, 0.12, 0.08, "sine", 1000, 0.065);
