@@ -42,3 +42,15 @@ The same opening grapple now lifts and rotates the racketeer through a broad arc
 The throw still contacts the bystander within the first two captured frames in this naturally crowded opening. There is physical logic to this because the rats start close, but the chair and bystander damage compete for the same instant. This remains a staging weakness. Likewise, the new directional telegraph is easier to decode in open space. At close range the lead rat's warning can still run through Bear's feet and behind the second attacker. One timed action film is a more useful readability test here than a still showing the warning alone.
 
 I also approached the first wind-up through the normal controls in all 15 baseline save slots. The 4.1 cage and 4.2 washer render over substantial parts of fighters during these attacks. See the baseline encounter gallery for the full HUD and each opening contact. These isolated scenes complement the independent full campaign runs; they establish visibility at an observed instant, not campaign difficulty.
+
+## Third review · cycle 15, 13ef521
+
+I repeated the grapple against the original pair. The first detectable bystander HP change now occurs on frame 6, compared with frame 2 at both earlier checkpoints. The inverted cap, visible ground shadow, and compressed landing divide the throw into readable beats. The two rats still look identical when they stand up. Their separate paths improve crowd legibility.
+
+The all-encounter gallery shows the foreground cutaway working in the two factory contacts previously flagged: Bear and the workers are visible through the cage in 4.1, and the fighters read ahead of the washer in 4.2. The trade-off is that an occluding prop can all but disappear while a fighter overlaps it. This is most acceptable when combat is active and the interaction label returns as the sightline clears.
+
+I also played the second street checkpoint to exercise the bulldog's detached fist. The bulldog reached 21 HP. Bear picked up the paw, retreated from the pack, turned and lobbed it at a 24 HP monkey. The projectile spanned eight simulation frames from input to confirmation. At point-blank range the same projectile can resolve before the first sampled frame. The available room changes the staging and usefulness of the move. This specific gag now works as a decision with an on-screen consequence. Physical comedy moves to **4** in this exchange, **3** across the sampled encounters.
+
+Offline renditions of hit, hurt and grab now have distinct attacks and measured peaks of −15.15, −20.18 and −21.50 dBFS. The baseline produced the same waveform recipe and −13.39 dBFS peak for all three. Audio moves from **2 to 3** on cue differentiation. This was an instrumented check and a listening reel for a human reviewer. Device audibility and fatigue remain unmeasured.
+
+**Priority before release.** Validate the final crowd, late-stage machinery and HUD together at portrait and landscape sizes. Keep an actual speed recording alongside the deterministic frame study: a slow-motion gag can sell a move that lasts too briefly to register in normal play.
