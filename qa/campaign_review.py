@@ -11,7 +11,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 QA = Path(__file__).parent
-STYLES = ("jabber", "wrestler", "outfighter")
+STYLES = ("jabber", "boxer", "wrestler", "outfighter")
 
 class QuietServer(SimpleHTTPRequestHandler):
     def log_message(self, *args):
@@ -46,21 +46,21 @@ def decide(s, style):
     wanted = set()
     if abs(dy)>12:
         wanted.add("s" if dy>0 else "w")
-    stand = {"jabber":83,"wrestler":65,"outfighter":111}[style]
+    stand = {"jabber":83,"boxer":83,"wrestler":65,"outfighter":111}[style]
     if distance>stand or (distance>10 and dx*p["face"]<0):
         wanted.add("d" if dx>0 else "a")
     if style=="outfighter" and foes:
         threat = next((e for e in foes if 0 < e["wind"] < 0.32 and abs(e["x"]-p["x"])<157 and abs(e["y"]-p["y"])<42), None)
         if threat and p["cd"]<0.09:
             return {"s" if p["y"]<582 else "w","Space"}
-    if distance<({"jabber":126,"wrestler":117,"outfighter":143}[style]) and abs(dy)<45:
+    if distance<({"jabber":126,"boxer":126,"wrestler":117,"outfighter":143}[style]) and abs(dy)<45:
         if style=="wrestler" and foes and distance<99 and not target["air"] and (
             target["max"]<90 or target["hp"]<target["max"]*.54 or target["stunned"]
         ):
             wanted.add("l")
         elif style=="outfighter":
             wanted.add("k")
-        else:
+        elif style!="boxer" or p["cd"]<0.13:
             wanted.add("j")
     return wanted
 

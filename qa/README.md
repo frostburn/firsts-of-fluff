@@ -11,6 +11,7 @@ Set `CHROMIUM` to choose another Chromium executable. A local HTTP server on an 
 The browser receives Playwright keyboard events and clicks. Its animation clock runs at 60 Hz. A fixed seed controls Math.random. The agent observes the simulation every eight frames and only changes held keys when its intent changes. The observer wraps engine methods to record results. It does not grant health, place enemies, set positions, call the simulation step or advance campaign state. Audio synthesis runs with the browser output muted.
 
 * **Jabber** closes, faces a target and holds punch.
+* **Boxer** uses the same spacing and releases the punch button during recovery, pressing again in the buffer window to confirm the next blow.
 * **Wrestler** closes to grab range, weakens heavy opponents, throws available targets and punches when a grab is unavailable.
 * **Outfighter** works at kick range and evades an imminent, nearby windup when the recovery window permits.
 
