@@ -1,0 +1,16 @@
+Encounter (0, 0) score 0
+Encounter (0, 1) score 1110
+Encounter (0, 2) score 2080
+Encounter (1, 0) score 3762
+Encounter (1, 1) score 4690
+Encounter (1, 2) score 5600
+Encounter (2, 0) score 6950
+Encounter (2, 1) score 7860
+Encounter (2, 2) score 8826
+Encounter (3, 0) score 11142
+Encounter (3, 1) score 12524
+Encounter (3, 2) score 14218
+Encounter (4, 0) score 15590
+Encounter (4, 1) score 17212
+Encounter (4, 2) score 19849
+{"completed": true, "encounters": 15, "losses": 0, "throws": 1, "freed": 2, "boss_phases": [["bunny", 0], ["bunny", 1], ["cotton", 0], ["cotton", 1], ["cotton", 2]], "console": []}
