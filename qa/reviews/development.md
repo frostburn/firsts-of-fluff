@@ -78,3 +78,7 @@ A survivor missed in wave one could require a walk back across two cleared rooms
 ### 20 · Teach the move at its first useful moment
 
 The prior opener listed six buttons yet gave no cue about lane alignment, the deliberate second tap, or an aimed throw. The same browser sequence now gets a short lineup prompt on entry, a timing cue after actual contact and an aim cue in the hold. A collateral hit earns a single dry line. Moved the first chair into the approach lane and updated the pause manual. Next: verify this direction on complete campaigns and pursue remaining reviewer findings.
+
+### 21 · Patch stops when cornered
+
+The complete nursery tours exposed a regression in the fixture-based verdict for pass 17: mobile players outran the clown with zero cost. Compared two variants in independent nursery runs. A nearby collector plus a frightened stop produced 18 escort damage for the frontliner and zero for the guardian, while a partial slow produced zero for both. Retained the stop until the player interrupts or clears the collector.
