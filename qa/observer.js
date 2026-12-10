@@ -36,7 +36,8 @@ window.installObserver = function installObserver() {
     if (before>0 && e.wind<=0 && e.swing>0) record(g, 'swing', {foe:e.type});
     return result;
   });
-  track('sound', (g, run, name) => { if (name==='clear' || name==='slip') record(g, name, {}); return run(); });
+  track('sound', (g, run, name) => { if (name==='clear') record(g, name, {score:g.score, techniques:[...(g.techniques || [])], wounds:g.wounds ?? null});
+    if (name==='slip') record(g, name, {}); return run(); });
   track('message', (g, run, text) => { if (text==='Seam counter') record(g, 'counter', {}); return run(); });
   track('attack', (g, run, action) => {
     record(g, 'action', {action, x: Math.round(g.p.x), y: Math.round(g.p.y)});
@@ -63,7 +64,7 @@ window.installObserver = function installObserver() {
   });
   window.observeCampaign = () => {
     const g = state.game, mode = state.mode;
-    if (!g || mode !== 'play') return {mode, events:events.splice(0)};
+    if (!g || mode !== 'play') return {mode, score:g?.score ?? null, events:events.splice(0)};
     const {x,y,hp,face,thread,cd} = g.p;
     return {mode, stage:g.stage + 1, wave:g.wave + 1, t:g.time,
       player:{x,y,hp,face,thread,cd}, active:g.active, holding:!!g.holding,

@@ -149,7 +149,12 @@ def summarize_encounters(encounters, events):
             for e in relevant
             if e["type"] == "received" and e["who"] == "patch"
         )
-        m["cleared"] |= any(e["type"] == "clear" for e in relevant)
+        clear_event = next((e for e in reversed(relevant) if e["type"] == "clear"), None)
+        if clear_event:
+            m["cleared"] = True
+            m["score_at_clear"] = clear_event["score"]
+            m["techniques_at_clear"] = clear_event["techniques"]
+            m["wounds_at_clear"] = clear_event["wounds"]
         m["windups"] = dict(
             Counter(e["foe"] for e in relevant if e["type"] == "windup")
         )
@@ -341,6 +346,8 @@ def run(browser, url, out, style, seed, max_ticks, capture, start, end, fingerpr
         "url": url,
         "title": page.title(),
         "final_mode": mode,
+        "final_score": s.get("score"),
+        "stored_personal_best": page.evaluate("storage.read('best.v2')"),
         "viewport": [960, 540],
         "input_sample_frames": 8,
         "game_files_sha256": fingerprint,
