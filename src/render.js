@@ -325,11 +325,12 @@ class PuppetStage {
       h = 197 * (0.95 + (p.y - 500) / 900);
     let name = p.pose;
     if (g.holding) name = "grab";
-    else if (name === "idle" && p.walk)
-      name = Math.sin(g.time * 14) > -0.35 ? "walk" : "idle";
+    const stride = p.stride || 0;
+    const gait = p.pose === "idle" ? Math.min(1, Math.hypot(p.vx || 0, p.vy || 0) / 230) : 0;
+    if (name === "idle" && gait > 0.36 && Math.cos(stride) > -0.25) name = "walk";
     const bob =
       p.walk && p.pose === "idle"
-        ? Math.abs(Math.sin(g.time * 8)) * 4
+        ? Math.abs(Math.sin(stride)) * 5 * gait
         : Math.sin(g.time * 3) * 1.25;
     this.figure(
       name,
@@ -337,8 +338,8 @@ class PuppetStage {
       p.y,
       h,
       p.face,
-      p.dash > 0 ? 0.16 : 0,
-      1,
+      p.dash > 0 ? 0.16 : gait * (0.035 + 0.026 * Math.cos(stride)),
+      1 + gait * Math.cos(2 * stride) * 0.027,
       bob,
       p.inv > 0 && p.pose === "hurt" ? 0.75 : 1,
     );

@@ -517,12 +517,18 @@ class Belt {
     const speed =
       (this.carry ? 165 : this.holding ? 115 : 252) *
       (p.poseTime > 0 && p.pose !== "walk" ? 0.34 : 1);
+    // Start on the first input frame, settle through two short foot plants.
+    const targetVX = dx * speed * (dy ? 0.78 : 1);
+    const targetVY = dy * speed * 0.67;
+    p.vx = (p.vx || 0) + (targetVX - (p.vx || 0)) * (dx ? 0.62 : 0.55);
+    p.vy = (p.vy || 0) + (targetVY - (p.vy || 0)) * (dy ? 0.62 : 0.55);
+    p.stride = (p.stride || 0) + Math.hypot(p.vx, p.vy) * dt / 19;
     if (p.dash > 0) {
       p.dash -= dt;
       p.x += p.face * 515 * dt;
     }
-    p.x = FO.clamp(p.x + dx * dt * speed * (dy ? 0.78 : 1), 28, this.limit());
-    p.y = FO.clamp(p.y + dy * dt * speed * 0.67, 505, 661);
+    p.x = FO.clamp(p.x + dt * p.vx, 28, this.limit());
+    p.y = FO.clamp(p.y + dt * p.vy, 505, 661);
     if (this.holding) {
       this.grabTime -= dt;
       if (this.grabTime <= 0) this.toss();
