@@ -1,0 +1,56 @@
+{
+  "completed": true,
+  "style": "wrestler",
+  "seed": 73,
+  "frames": 600,
+  "losses": 0,
+  "encounters": {
+    "5.2": {
+      "steps": 76,
+      "least_hp": 55,
+      "end_hp": 100,
+      "cleared": true,
+      "actions": {
+        "punch": 17,
+        "repair": 1,
+        "grab": 4
+      },
+      "damage_received": 58,
+      "patch_damage": 0,
+      "throws": 4,
+      "foes_defeated": {
+        "cotton": 1
+      },
+      "broken": {
+        "crate": 1
+      }
+    }
+  },
+  "carry": false,
+  "freed": 0,
+  "boss_phases": [
+    [
+      "cotton",
+      0
+    ],
+    [
+      "cotton",
+      1
+    ],
+    [
+      "cotton",
+      2
+    ]
+  ],
+  "story_panels": 0,
+  "errors": [],
+  "failure": null,
+  "url": "http://127.0.0.1:46217/",
+  "title": "Fists of Fluff \u00b7 A Plushmore Crime Story",
+  "final_mode": "play",
+  "viewport": [
+    960,
+    540
+  ],
+  "input_sample_frames": 8
+}
