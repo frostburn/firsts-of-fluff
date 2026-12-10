@@ -299,9 +299,9 @@ function overlay(type, reason) {
     const info = [
       ["Move on the belt", "WASD / arrows"],
       ["Punch · chain three hits", "J"],
-      ["Kick · knock back", "K"],
+      ["Kick · make space", "K"],
       ["Grapple / throw / equip", "L"],
-      ["Evade", "Space"],
+      ["Evade · hold a direction", "Space"],
       ["Emergency stitch", "R"],
       ["Pause", "Esc / P"],
     ];
@@ -313,7 +313,7 @@ function overlay(type, reason) {
             "<div><dt>" + a + "</dt><dd><kbd>" + b + "</kbd></dd></div>",
         )
         .join("") +
-      '</dl><p class="guide-tip">Line up with your target. Weaken heavy toys before grabbing. Attack again to throw. Break chairs for clubs and crates for thread. Walk over loose filling to recover.</p>';
+      '</dl><p class="guide-tip">Tap punch in rhythm for the three-hit finish. Evade just before contact to expose a seam for a counter or a heavy grab. Aim a throw into furniture or another toy. Grab a loose bulldog paw and punch to lob it. Stitch in cover; each of the two knots restores up to 20 health.</p>';
     showModal("Field manual", "Controls", body, [
       [
         "Back",

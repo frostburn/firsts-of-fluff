@@ -43,6 +43,7 @@ class Belt {
     this.holding = null;
     this.finished = false;
     this.buffered = null;
+    this.taught = new Set();
     this.carry = false;
     this.revolt = false;
     this.notice = "";
@@ -55,6 +56,7 @@ class Belt {
         }
     if (stage === 4 && wave === 2) this.revolt = true;
     this.spawnWave();
+    if (this.stage === 0 && this.wave === 0) this.message("Line up your feet with the racketeer’s.", 3.2);
     this.updateGoal();
   }
   spawn(type, x, y) {
@@ -228,7 +230,7 @@ class Belt {
         this.holding = e;
         e.wind = 0;
         this.grabTime = 1.6;
-        this.message("Grappled  ·  attack to throw", 1.2);
+        this.message("Aim at a chair or a toy. Attack to throw.", 1.6);
         this.sound("grab");
       } else if (e) this.message("Too heavy  ·  stagger or weaken first", 1.2);
       return;
@@ -273,6 +275,10 @@ class Belt {
       }
     s.landed = hit;
     p.lastLanded = hit && !kick;
+    if (this.stage === 0 && this.wave === 0 && hit && !kick && !this.taught.has("chain")) {
+      this.taught.add("chain");
+      this.message("Tap punch again as Bear draws back.", 2.4);
+    }
     if (hit) {
       this.hitstop = (kick || finisher || club ? 4 : 2) / 60;
       this.shake = kick || finisher ? 2 : 0;
@@ -304,7 +310,7 @@ class Belt {
     e.stun = 0.85;
     p.sling = null;
     this.sound("kick");
-    this.message("Throw", 0.7);
+    this.message("Throw", 0.55);
   }
   damage(e, amount, dir, force) {
     if (e.hp <= 0) return;
@@ -458,6 +464,7 @@ class Belt {
           ) {
             e.struck.add(other);
             this.damage(other, 28, Math.sign(e.slide), 300);
+            this.message("Two birds. One very soft stone.", 1.8);
           }
         if (!e.wall && (e.x < 35 || e.x > this.limit() - 15)) {
           e.wall = true;

@@ -74,3 +74,7 @@ The old 44-unit painted rectangle hurt Bear across 70 units of depth and stayed 
 ### 19 · Rescue without a full-floor backtrack
 
 A survivor missed in wave one could require a walk back across two cleared rooms after the clothesline. Each section now releases its next encounter after its local lock opens. An old wave-three save with a closed lock still works: its nearest live lock gains a direction marker and stays reachable. Use the same rule for all old cage-state combinations.
+
+### 20 · Teach the move at its first useful moment
+
+The prior opener listed six buttons yet gave no cue about lane alignment, the deliberate second tap, or an aimed throw. The same browser sequence now gets a short lineup prompt on entry, a timing cue after actual contact and an aim cue in the hold. A collateral hit earns a single dry line. Moved the first chair into the approach lane and updated the pause manual. Next: verify this direction on complete campaigns and pursue remaining reviewer findings.

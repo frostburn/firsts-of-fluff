@@ -463,10 +463,11 @@ class PuppetStage {
       x = d.x,
       y = d.y - 8 + Math.sin(t * 4 + d.x) * 2.5;
     this.shadow(x, d.y, 44);
+    const equip = window.matchMedia("(pointer: coarse)").matches ? "GRAB" : "L";
     if (d.type === "paw") {
       const fall = Math.max(0, 1-d.age/0.55);
       this.paw(x, y-12-fall*90, (1-fall)*3.3);
-      if (fall === 0) this.label("L · BORROW", x, y-39, "#f2cd84");
+      if (fall === 0) this.label(equip + " · BORROW", x, y-39, "#f2cd84");
     } else if (d.type === "fluff") {
       for (let i = 0; i < 7; i++) {
         c.fillStyle = i % 2 ? "#d8cbb5" : "#eae2d4";
@@ -481,7 +482,7 @@ class PuppetStage {
       c.fillStyle = "#b2845c";
       c.fillRect(-22, -4, 45, 9);
       c.restore();
-      this.label("L · EQUIP", x, y - 18, "#f2cd84");
+      this.label(equip + " · EQUIP", x, y - 18, "#f2cd84");
     } else {
       c.fillStyle = "#d5b278";
       c.fillRect(x - 9, y - 12, 18, 3);

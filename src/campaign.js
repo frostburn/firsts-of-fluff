@@ -27,7 +27,7 @@ FO.stages = [
       ["rabbit", "rat", "bulldog"],
     ],
     props: [
-      ["chair", 500, 578],
+      ["chair", 525, 611],
       ["crate", 830, 550],
       ["window", 1400, 532],
       ["chair", 1850, 610],
