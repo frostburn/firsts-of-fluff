@@ -193,7 +193,7 @@ class Belt {
     let nearby = this.enemies
       .filter((e) => e.hp > 0 && Math.abs(e.y - p.y) < 52)
       .sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x));
-    if (nearby[0] && Math.abs(nearby[0].x - p.x) < 64)
+    if (!p.inputX && nearby[0] && Math.abs(nearby[0].x - p.x) < 64)
       p.face = Math.sign(nearby[0].x - p.x) || p.face;
     const forward = (e, range) =>
       Math.abs(e.y - p.y) < 55 &&
@@ -255,7 +255,8 @@ class Belt {
     const { kick, club, finisher, damage, reach, face } = s;
     const forward = (o) => Math.abs(o.y - p.y) < 52 &&
       (o.x - p.x) * face >= -18 && (o.x - p.x) * face < reach;
-    const nearby = this.enemies.filter(e => e.hp > 0);
+    const nearby = this.enemies.filter(e => e.hp > 0 && forward(e,reach+12))
+      .sort((a,b) => Math.abs(a.x-p.x)-Math.abs(b.x-p.x));
     p.x = FO.clamp(p.x + face * (kick ? 8 : 11), 28, this.limit());
     let hit = false;
     for (const e of nearby)
@@ -265,7 +266,7 @@ class Belt {
           this.sound("pad");
           this.message("Padded guard  ·  kick the seam", 0.85);
           hit = true;
-          continue;
+          break;
         }
         const brokeGuard = e.guard > 0;
         const counter = e.exposed > 0 || brokeGuard;
@@ -286,7 +287,9 @@ class Belt {
             this.sound("strain");
           }
         } else e.pressure = 0;
+        if (kick && !e.wind) e.bump = { age: 0, dir: face };
         hit = true;
+        if (!finisher && !club) break;
       }
     for (const o of this.props)
       if (o.hp > 0 && forward(o, reach)) {
@@ -456,6 +459,18 @@ class Belt {
       e.x = this.p.x + this.p.face * 74;
       e.y = this.p.y;
       return;
+    }
+    if (e.bump) {
+      const bump = e.bump;
+      bump.age += dt;
+      const other = bump.age > 0.045 && this.enemies.find(t => t !== e && t.hp > 0 &&
+        (t.x-e.x)*bump.dir > -9 && (t.x-e.x)*bump.dir < 50 && Math.abs(t.y-e.y)<34);
+      if (other) {
+        this.damage(other, 14, bump.dir, 175);
+        e.slide *= 0.55;
+        this.sound("plop");
+      }
+      if (other || bump.age > 0.27 || e.flight > 0) e.bump=null;
     }
     if (Math.abs(e.slide) > 5) {
       e.x += e.slide * dt;

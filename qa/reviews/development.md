@@ -90,3 +90,7 @@ The close crop still alternated a frozen stride with a fighting guard. Sampled e
 ### 23 · Read the padded guard
 
 A held jab beat a fresh bulldog without letting it start a swing. Padded enemies now brace after two light contacts and advertise the shoulder check. The same 131-frame hold took 15 damage and left 36 HP. Substituting K at the tell tore the seam for 37 damage with no injury and made the paw available. Retained the counterplay over a flat HP increase.
+
+### 24 · Separate a jab from crowd control
+
+In a two-rat line, each jab damaged both bodies on the same frame and a kick repeated the same hit. The nearest body now intercepts ordinary jabs. A kick drives that body into the bystander for a smaller delayed second impact; a hook or club still sweeps the group. The paired line strips and HP timelines show separate consequences for the same three commands. Explicit directional input also wins over automatic facing.
