@@ -60,7 +60,22 @@ class Soundtrack {
   }
   fx(id) {
     if (!this.on || !this.ctx) return;
-    if (["hit", "kick", "hurt", "wood", "grab", "collapse"].includes(id)) {
+    if (id === "hit" || id === "hook") {
+      this.tone(id === "hook" ? 114 : 162, 0.095, 0.55, "sine", 48);
+      this.hiss(0.055, 0.43, 1350);
+      if (id === "hook") this.tone(470, 0.095, 0.13, "triangle", 260, 0.055);
+    } else if (id === "hurt") {
+      this.tone(220,0.22,0.29,"triangle",76);
+      this.tone(116,0.19,0.28,"sine",47,0.035);
+      this.hiss(0.12,0.35,690);
+    } else if (id === "grab") {
+      this.hiss(0.095,0.4,2700);
+      this.tone(360,0.065,0.17,"triangle",176,0.055);
+    } else if (id === "pop" || id === "plop") {
+      const high = id === "pop";
+      this.tone(high ? 470 : 132,0.12,0.36,"sine",high ? 160 : 46);
+      this.tone(high ? 690 : 300,0.105,0.13,"triangle",190,0.07);
+    } else if (["kick", "wood", "collapse"].includes(id)) {
       this.tone(id === "kick" ? 123 : 152, 0.14, 0.67, "sine", 40);
       this.hiss(
         id === "collapse" ? 0.8 : 0.15,
@@ -77,7 +92,10 @@ class Soundtrack {
       const low = id === "strain";
       this.tone(low ? 125 : 240, low ? 0.24 : 0.15, 0.12, "triangle", low ? 172 : 350);
       this.hiss(0.09, 0.13, 930);
-    } else if (id === "button" || id === "pickup" || id === "repair") {
+    } else if (id === "button") {
+      this.tone(1720,0.045,0.1,"sine",1600);
+      this.tone(1320,0.055,0.075,"triangle",1150,0.096);
+    } else if (id === "pickup" || id === "repair") {
       this.tone(650, 0.1, 0.13, "triangle", 1150);
       this.tone(1370, 0.12, 0.08, "sine", 1000, 0.065);
     } else if (id === "squeak") this.tone(750, 0.13, 0.14, "sine", 270);

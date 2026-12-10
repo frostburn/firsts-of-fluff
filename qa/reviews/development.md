@@ -54,3 +54,7 @@ The discarded rectangle in the earlier strip looked like debris; equipping took 
 ### 14 · Gather, sling, collide
 
 The first test throw immediately charged both chair and release damage on frame 20. Six gathering frames and an actual release point now give three readable events: held at 20, thrown at 25, through wood by 33, opponent hit by 41. Vertical input steers the initial lane of flight. Kept the short gather after examining the independent street recording.
+
+### 15 · Tell hits apart by ear
+
+The earlier hit, hurt and grab used the same sound recipe. Kept the impact bass for outgoing force, gave injury a descending two-part pitch, and made grabs short cloth catches. The recorded 13-cue reel now has distinct envelopes for these, a button, a popped paw and its landing. The same browser grab/throw trace retained its outcomes. Automated level checks do not judge listening comfort.

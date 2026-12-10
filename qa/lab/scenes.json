@@ -615,5 +615,50 @@
         12
       ]
     ]
+  },
+  "press": {
+    "stage": 4,
+    "wave": 2,
+    "setup": "g.enemies=[];g.props.forEach(o=>{if(o.type==='press'){g.p.x=o.x-94;g.p.y=o.y;g.camera=g.p.x;o.hp=56}});g.revolt=true;g.updateGoal()",
+    "steps": [
+      [
+        "",
+        5
+      ],
+      [
+        "k",
+        8
+      ],
+      [
+        "",
+        25
+      ],
+      [
+        "k",
+        8
+      ],
+      [
+        "",
+        24
+      ],
+      [
+        "j",
+        4
+      ],
+      [
+        "",
+        15
+      ],
+      [
+        "d",
+        19
+      ]
+    ],
+    "crop": [
+      440,
+      165,
+      950,
+      485
+    ]
   }
 }

@@ -265,7 +265,7 @@ class Belt {
     if (hit) {
       this.hitstop = (kick || finisher || club ? 4 : 2) / 60;
       this.shake = kick || finisher ? 2 : 0;
-      this.sound(club ? "wood" : kick ? "kick" : "hit");
+      this.sound(club ? "wood" : kick ? "kick" : finisher ? "hook" : "hit");
     } else this.sound("swish");
   }
   toss() {
