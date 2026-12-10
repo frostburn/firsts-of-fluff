@@ -34,3 +34,7 @@ The old ring was identical at frames 1 and 31. The rat now gathers into its shou
 ### 09 · A boss can answer pressure
 
 Removing the boss cooldown reset initially produced rushes that sailed behind a stationary target. Rejected that result. Locking travel distance during the tell left Bear at 64 HP after 225 jab frames, versus 100 before, with unchanged boss health. Bunny can be punished in grounded recovery. Next: make a narrowly timed evade lead into an intentional reply.
+
+### 10 · Slip and catch the loose seam
+
+A late dodge used to avoid the swing but swallowed the reply at frames 46–51. The same keys now produce an exposed seam and a 27-damage counter at frame 51, from behind the rat. Early escapes retain normal recovery. Kept the timed reward without adding an input. Next: repairs are instantaneous and overstate their result.

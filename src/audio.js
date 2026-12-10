@@ -67,6 +67,9 @@ class Soundtrack {
         0.7,
         id === "wood" ? 1600 : 860,
       );
+    } else if (id === "slip") {
+      this.tone(470, 0.085, 0.13, "sine", 930);
+      this.tone(745, 0.12, 0.09, "triangle", 745, 0.07);
     } else if (id === "windup" || id === "strain") {
       const low = id === "strain";
       this.tone(low ? 125 : 240, low ? 0.24 : 0.15, 0.12, "triangle", low ? 172 : 350);

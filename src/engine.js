@@ -157,6 +157,7 @@ class Belt {
       const length = Math.hypot(p.inputX, p.inputY) || 1;
       p.dashX = (p.inputX || (p.inputY ? 0 : p.face)) / length;
       p.dashY = (p.inputY || 0) / length;
+      p.dashStart = { x: p.x, y: p.y };
       p.inv = 0.25;
       p.dash = 0.25;
       p.cd = 0.55;
@@ -194,7 +195,7 @@ class Belt {
       this.pose("grab", 0.28);
       p.cd = 0.3;
       const e = nearby.find((e) => forward(e, 105));
-      if (e && (e.max < 90 || e.hp < e.max * 0.57 || e.stun > 0.16)) {
+      if (e && (e.max < 90 || e.hp < e.max * 0.57 || e.stun > 0.16 || e.exposed > 0)) {
         this.holding = e;
         e.wind = 0;
         this.grabTime = 1.6;
@@ -228,7 +229,12 @@ class Belt {
     let hit = false;
     for (const e of nearby)
       if (forward(e, reach)) {
-        this.damage(e, damage, face, kick || club || finisher ? 275 : 78);
+        const counter = e.exposed > 0;
+        this.damage(e, damage + (counter ? 12 : 0), face, kick || club || finisher ? 275 : 78);
+        if (counter) {
+          e.exposed = 0;
+          this.message("Seam counter", 0.75);
+        }
         hit = true;
       }
     for (const o of this.props)
@@ -428,6 +434,7 @@ class Belt {
       e.dead -= dt;
       return;
     }
+    e.exposed = Math.max(0, (e.exposed || 0) - dt);
     e.recovery = Math.max(0, (e.recovery || 0) - dt);
     if (e.stun > 0 || e.flight > 0 || e.recovery > 0) return;
     const p = this.p,
@@ -464,6 +471,13 @@ class Belt {
       e.wind -= dt;
       if (e.wind <= 0) {
         e.swing = 0.28;
+        if (t === p && p.dash > 0.065 && p.dashStart &&
+            Math.abs(p.dashStart.x - e.x) < 169 && Math.abs(p.dashStart.y - e.y) < 44) {
+          e.exposed = 0.78;
+          p.cd = Math.min(p.cd, Math.max(0, p.dash) + 0.035);
+          this.sound("slip");
+          this.message("Loose seam  ·  counter or grab", 0.85);
+        }
         if (e.type === "cotton" && e.phase > 0) {
           this.shake = 8;
           this.burst(e.x, e.y - 35, 19);
