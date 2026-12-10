@@ -4,20 +4,24 @@ A five-stage, single-player belt-scrolling beat ’em up set in Plushmore, a cit
 
 ## Play
 
-Extract the browser ZIP, then open **index.html** in a modern browser. This single HTML file embeds the artwork, font, sound synthesis and game code. It can also be served from any static web server. A keyboard or a multitouch screen is supported. Landscape gives touch players a wider view of approaching enemies.
+[Download the portable game](https://github.com/frostburn/firsts-of-fluff/raw/68736fe3a3f8a0f9c57be2d583e1d778d134733e/release/fists-of-fluff-browser.zip), extract the ZIP, and open **Fists of Fluff/index.html** in a modern browser. This single HTML file embeds the artwork, font, sound synthesis and game code. A keyboard or a multitouch screen is supported. Landscape gives touch players a wider view of approaching enemies.
 
 | Action | Keyboard |
 | --- | --- |
 | Move across the street or between lanes | WASD or arrow keys |
-| Punch and chain a three-hit combination | J |
+| Hold for a jab or tap during recovery to chain three hits | J |
 | Kick | K |
-| Grab or pick up a broken chair leg | L |
+| Grab a toy, equip a chair leg, or borrow a loose paw | L |
 | Throw a held enemy | J, K or L |
-| Evade in the facing direction | Space |
-| Spend a spool to repair up to 40 health | R |
+| Evade in the movement direction (or forward from standing) | Space |
+| Spend a spool and tie two interruptible knots, up to 20 health each | R |
 | Pause | P or Esc |
 
-Stay in the same lane as your target. Weaken heavy toys or catch them staggered to grapple. A thrown toy can break furniture, strike another fighter or hit a wall. Walk over loose filling to recover and break crates for repair thread. Rescue both prisoners by striking their cage locks.
+Line up your feet with your target. A jab catches the closest fighter. A kick can drive that fighter into someone behind them. A confirmed hook or a club can sweep the group. Kick a padded guard, or evade late and counter the exposed seam. A bulldog with a split seam drops its fist. Grab it and punch to lob it back.
+
+The end of each encounter pays 250 points for coming through unhurt, including Patch when he is under your protection. Each distinct advanced technique used successfully pays another 100. Your best completed campaign score is stored on the current browser and origin.
+
+Weaken heavy toys or catch them staggered to grapple. A thrown toy can break furniture, strike another fighter or hit a wall. Walk over loose filling to recover and break crates for repair thread. Rescue both prisoners by striking their cage locks.
 
 The game saves at each encounter when the browser permits local storage. **Continue campaign** restores the encounter with full health and two spools. Leaving or losing a fight returns you to its beginning. Sound preferences persist on the same origin. On a shared computer, starting a new campaign replaces the previous checkpoint.
 

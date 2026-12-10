@@ -16,7 +16,7 @@ with sync_playwright() as pw:
     assert page.evaluate("audio.ctx.state")== 'running'
     page.clock.run_for(9000)
     assert page.evaluate("state.game.p.hp < 100 && state.mode==='play'")
-    before=page.evaluate('state.game.p.hp');page.keyboard.down('r');page.clock.run_for(100);page.keyboard.up('r')
+    before=page.evaluate('state.game.p.hp');page.keyboard.down('r');page.clock.run_for(100);page.keyboard.up('r');page.clock.run_for(350)
     assert page.evaluate('state.game.p.hp')>before and page.evaluate('state.game.p.thread')==1
     page.clock.run_for(750)
     page.keyboard.down('Space');page.clock.run_for(100)

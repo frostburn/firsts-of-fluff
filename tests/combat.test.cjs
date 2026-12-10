@@ -87,6 +87,8 @@ test("loose filling restores health and a spent spool repairs a seam", () => {
   tick(game, 0.3);
   assert.equal(game.p.hp, 44);
   game.attack("repair");
+  assert.equal(game.p.hp, 44);
+  tick(game, 0.48);
   assert.equal(game.p.hp, 84);
   assert.equal(game.p.thread, 1);
 });
@@ -97,4 +99,59 @@ test("an attack tapped during recovery survives until the next available frame",
   tick(game, 0.1);
   assert.equal(game.p.pose, "kick");
   assert.equal(game.buffered, null);
+});
+
+test("jab waits for contact and the nearest target screens the back fighter", () => {
+  const { game } = round();
+  const [front, back] = game.enemies;
+  Object.assign(front, { x: 305, y: 579, stun: 1 });
+  Object.assign(back, { x: 330, y: 579, stun: 1 });
+  game.queueAction("punch");
+  tick(game, 1 / 60);
+  assert.equal(front.hp, front.max);
+  tick(game, 2 / 60);
+  assert.equal(front.hp, front.max - 15);
+  assert.equal(back.hp, back.max);
+});
+
+test("opened bulldog seam leaves one usable paw and reduces its power", () => {
+  const { game } = round(0, 1);
+  const dog = game.enemies.find(e => e.type === "bulldog");
+  const power = dog.power;
+  game.damage(dog, 72, 1, 200);
+  game.damage(dog, 1, 1, 100);
+  const paws = game.drops.filter(d => d.type === "paw");
+  assert.equal(paws.length, 1);
+  assert.equal(dog.power, power - 5);
+  Object.assign(game.p, { x: paws[0].x, y: paws[0].y });
+  game.attack("grab");
+  assert.ok(game.p.loaner);
+  tick(game, 0.21);
+  game.attack("punch");
+  assert.equal(game.p.loaner, false);
+  assert.equal(game.paws.length, 1);
+});
+
+test("an interrupted stitch banks only completed knots", () => {
+  const { game } = round();
+  Object.assign(game.p, { hp: 40, inv: 0 });
+  game.attack("repair");
+  tick(game, 0.22);
+  assert.equal(game.p.hp, 60);
+  game.hurt(game.p, 9, -1);
+  tick(game, 0.5);
+  assert.equal(game.p.hp, 51);
+  assert.equal(game.p.thread, 1);
+});
+
+test("factory clear waits for the local lock and advances after it opens", () => {
+  const { game } = round(3);
+  game.enemies = [];
+  game.p.x = 780;
+  tick(game, 0.1);
+  assert.equal(game.wave, 0);
+  assert.equal(game.rescueLock().x, 530);
+  game.breakProp(game.rescueLock(), 40);
+  tick(game, 0.1);
+  assert.equal(game.wave, 1);
 });
