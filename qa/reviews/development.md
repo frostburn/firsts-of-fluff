@@ -6,3 +6,7 @@ Street keyboard reversal moved on frame one (2.6 units), with 3.3 units of settl
 ### 02 · A committed sidestep
 
 The old up-evade drifted right and then shot left when A was pressed. Locking its vector at takeoff held X=360 for the full up-step and reached the back lane. A compressed guard reads more clearly than the walking cel. Next: contact timing.
+
+### 03 · Windup, contact, recovery
+
+The baseline punch removed 17 health on frame one before the eye had a chance to see the attack. A three-frame jab answers immediately with a windup; damage arrives on frame three. Contact and retraction now share the simulation timeline. Kept three frames over a slower six-frame jab. Next: distinguish chained hits.

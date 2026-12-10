@@ -213,11 +213,20 @@ class Belt {
     p.cd = kick ? 0.45 : finisher ? 0.37 : 0.25;
     this.pose(kick ? "kick" : "punch", p.cd * 0.86);
     if (club) p.club--;
-    p.x = FO.clamp(p.x + p.face * (kick ? 8 : 11), 28, this.limit());
+    p.strike = { kick, club, finisher, damage, reach, face: p.face, age: 0,
+      contact: kick ? 6 : finisher ? 5 : 3, total: p.cd, landed: false };
+  }
+  strikeContact(s) {
+    const p = this.p;
+    const { kick, club, finisher, damage, reach, face } = s;
+    const forward = (o) => Math.abs(o.y - p.y) < 52 &&
+      (o.x - p.x) * face >= -18 && (o.x - p.x) * face < reach;
+    const nearby = this.enemies.filter(e => e.hp > 0);
+    p.x = FO.clamp(p.x + face * (kick ? 8 : 11), 28, this.limit());
     let hit = false;
     for (const e of nearby)
       if (forward(e, reach)) {
-        this.damage(e, damage, p.face, kick || club || finisher ? 275 : 78);
+        this.damage(e, damage, face, kick || club || finisher ? 275 : 78);
         hit = true;
       }
     for (const o of this.props)
@@ -225,6 +234,7 @@ class Belt {
         this.breakProp(o, damage);
         hit = true;
       }
+    s.landed = hit;
     if (hit) {
       this.hitstop = 0.045;
       this.shake = kick ? 7 : 4;
@@ -326,6 +336,7 @@ class Belt {
       target.hp = Math.max(0, target.hp - damage);
       target.inv = 0.82;
       target.cd = Math.max(target.cd, 0.21);
+      target.strike = null;
       this.pose("hurt", 0.23);
       target.x = FO.clamp(target.x + dir * 27, 28, this.limit());
       if (this.holding) {
@@ -518,7 +529,7 @@ class Belt {
     p.walk = !!(dx || dy);
     p.inputX = dx;
     p.inputY = dy;
-    if (dx && !(p.dash > 0)) p.face = dx;
+    if (dx && !(p.dash > 0) && !p.strike) p.face = dx;
     const speed =
       (this.carry ? 165 : this.holding ? 115 : 252) *
       (p.poseTime > 0 && p.pose !== "walk" ? 0.34 : 1);
@@ -547,6 +558,12 @@ class Belt {
         this.buffered?.action || FO.actions.find((name) => keys.has(name));
       if (action) this.attack(action);
       this.buffered = null;
+    }
+    if (p.strike) {
+      const s = p.strike;
+      s.age++;
+      if (s.age === s.contact) this.strikeContact(s);
+      if (s.age / 60 >= s.total) p.strike = null;
     }
     if (this.stage === 1 || this.stage === 2) {
       esc.x += (p.x - 83 - esc.x) * Math.min(1, dt * 3);

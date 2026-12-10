@@ -328,6 +328,13 @@ class PuppetStage {
     const stride = p.stride || 0;
     const gait = p.pose === "idle" ? Math.min(1, Math.hypot(p.vx || 0, p.vy || 0) / 230) : 0;
     if (name === "idle" && gait > 0.36 && Math.cos(stride) > -0.25) name = "walk";
+    const strike = p.strike;
+    let reach = 0, coil = 0;
+    if (strike) {
+      coil = strike.age < strike.contact ? strike.age / strike.contact : 0;
+      reach = strike.age >= strike.contact ? Math.max(0, 1 - (strike.age - strike.contact) / 8) : 0;
+      name = reach > 0.12 ? (strike.kick ? "kick" : "punch") : "idle";
+    }
     const tuck = p.dash > 0 ? Math.sin(Math.PI * Math.max(0, 1 - p.dash / 0.25)) : 0;
     if (p.dash > 0) name = "idle";
     const bob =
@@ -340,8 +347,8 @@ class PuppetStage {
       p.y,
       h,
       p.face,
-      p.dash > 0 ? 0.16 : gait * (0.035 + 0.026 * Math.cos(stride)),
-      1 + gait * Math.cos(2 * stride) * 0.027 + tuck * 0.22,
+      p.dash > 0 ? 0.16 : -coil * 0.095 + reach * 0.09 + gait * (0.035 + 0.026 * Math.cos(stride)),
+      1 + gait * Math.cos(2 * stride) * 0.027 + tuck * 0.22 + coil * 0.07 + reach * 0.035,
       bob + tuck * 5,
       p.inv > 0 && p.pose === "hurt" ? 0.75 : 1,
     );
