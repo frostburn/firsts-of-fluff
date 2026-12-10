@@ -34,7 +34,7 @@ with sync_playwright() as pw:
         for k in sorted(want-held):page.keyboard.down(k)
         held=want
         page.evaluate('n=>driveFrames(n)',n)
-        s=page.evaluate("""()=>{const p=g.p;return {frame:labFrame,mode:state.mode,x:+p.x.toFixed(1),y:+p.y.toFixed(1),face:p.face,hp:p.hp,thread:p.thread,pose:p.pose,chain:p.chain,dash:+(p.dash||0).toFixed(2),holding:!!g.holding,hitstop:+g.hitstop.toFixed(3),enemies:g.enemies.map(e=>({type:e.type,x:+e.x.toFixed(1),y:+e.y.toFixed(1),hp:e.hp,wind:+e.wind.toFixed(2),flight:+e.flight.toFixed(2)})),props:g.props.map(o=>[o.type,o.hp]),drops:g.drops.map(d=>d.type),goal:g.goal,notice:g.notice,events:eventsSeen.splice(0)}}""")
+        s=page.evaluate("""()=>{const p=g.p;return {frame:labFrame,mode:state.mode,x:+p.x.toFixed(1),y:+p.y.toFixed(1),face:p.face,hp:p.hp,thread:p.thread,escort:g.escort.hp,pose:p.pose,chain:p.chain,dash:+(p.dash||0).toFixed(2),holding:!!g.holding,hitstop:+g.hitstop.toFixed(3),enemies:g.enemies.map(e=>({type:e.type,x:+e.x.toFixed(1),y:+e.y.toFixed(1),hp:e.hp,wind:+e.wind.toFixed(2),flight:+e.flight.toFixed(2)})),props:g.props.map(o=>[o.type,o.hp]),drops:g.drops.map(d=>d.type),goal:g.goal,notice:g.notice,events:eventsSeen.splice(0)}}""")
         samples.append(s)
         pixels=page.evaluate("document.querySelector('canvas').toDataURL('image/jpeg',.84).split(',')[1]")
         im=Image.open(io.BytesIO(base64.b64decode(pixels))).convert('RGB')

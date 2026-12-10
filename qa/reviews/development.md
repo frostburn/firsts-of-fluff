@@ -62,3 +62,7 @@ The earlier hit, hurt and grab used the same sound recipe. Kept the impact bass 
 ### 16 · Let the player bring down the press
 
 The final hit removed the machine instantly. The foreground cutaway also made it nearly vanish at striking distance in the previous checkpoint. Kept the press solid behind actors, split its existing art at the housing, and let the casting tilt and fall onto its base as the survivors watch from fixed positions. Identical damage, win gate and escape route; frame 108 retains the wreck.
+
+### 17 · Make Patch's escort matter
+
+The rear clown now enters with Patch's warning and pursues him until Bear intervenes. The same forward-only sequence cost Patch 18 HP; all independent baseline policies had gone through without protecting him. Kept a grace period after an interception. Other nursery fights still give the player space. Next: the vent hurts feet outside its painted box.

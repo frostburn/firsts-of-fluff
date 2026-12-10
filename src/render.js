@@ -357,6 +357,8 @@ class PuppetStage {
       dying && !air ? FO.clamp(e.dead / 0.35, 0, 1) : 1,
       air ? 0.48 : 0,
     );
+    if (e.hp > 0 && e.collector && e.huntsPatch && g.escort.hp > 0)
+      this.label("AFTER PATCH", e.x, e.y-h-21, "#e5ba85");
     if (e.hp > 0 && e.hp < e.max * 0.68) {
       const c = this.c,
         px = e.x - e.face * h * 0.09,

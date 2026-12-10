@@ -82,9 +82,14 @@ class Belt {
   }
   spawnWave() {
     this.active = true;
-    this.data.groups[this.wave].forEach((t, i) =>
-      this.spawn(t, this.p.x + 360 + i * 105, 556 + i * 30),
-    );
+    this.data.groups[this.wave].forEach((t, i) => {
+      const collector = this.stage === 1 && this.wave === 2 && t === "clown";
+      this.spawn(t, this.p.x + (collector ? -286 : 360 + i * 105), collector ? 555 : 556 + i * 30);
+      if (collector) {
+        this.enemies.at(-1).collector = true;
+        this.message("PATCH  /  Bear, behind us!", 2.8);
+      }
+    });
     if (this.stage === 4 && this.wave === 2) {
       this.revolt = true;
       this.message("VELVET  /  The doors are open. Bring that press down!", 5);
@@ -303,6 +308,7 @@ class Belt {
       e.wind > 0 && (e.max >= 300 || (e.type === "bulldog" && force < 200));
     if (!braced) e.wind = 0;
     e.flank = null;
+    if (e.collector) e.distracted = 2.6;
     e.impactAge = 0;
     e.impactSize = braced ? 0.34 : force > 200 ? 1 : 0.60;
     e.impactDir = dir;
@@ -470,10 +476,12 @@ class Belt {
     if (e.stun > 0 || e.flight > 0 || e.recovery > 0) return;
     const p = this.p,
       guard = this.escort;
-    const huntsPatch =
+    e.distracted = Math.max(0, (e.distracted || 0) - dt);
+    const huntsPatch = (e.collector && !e.distracted) || (!e.collector &&
       this.stage === 1 &&
       ["clown", "worker"].includes(e.type) &&
-      Math.abs(e.x - p.x) > 105;
+      Math.abs(e.x - p.x) > 105);
+    e.huntsPatch = huntsPatch;
     const t = huntsPatch ? guard : p,
       dx = t.x - e.x,
       dy = t.y - e.y;
@@ -662,7 +670,8 @@ class Belt {
       if (s.age / 60 >= s.total) p.strike = null;
     }
     if (this.stage === 1 || this.stage === 2) {
-      esc.x += (p.x - 83 - esc.x) * Math.min(1, dt * 3);
+      const cornered = this.enemies.some(e => e.collector && e.hp > 0 && !e.distracted && Math.abs(e.x-esc.x) < 112);
+      esc.x += (p.x - 83 - esc.x) * (cornered ? 0.18 : 1) * Math.min(1, dt * 3);
       esc.y += (p.y - 12 - esc.y) * Math.min(1, dt * 3);
     }
     for (const e of this.enemies) {
