@@ -347,7 +347,7 @@ class PuppetStage {
       p.y,
       h,
       p.face,
-      p.dash > 0 ? 0.16 : -coil * 0.095 + reach * 0.09 + gait * (0.035 + 0.026 * Math.cos(stride)),
+      p.dash > 0 ? 0.16 : -coil * (strike?.finisher ? 0.2 : 0.095) + reach * (strike?.finisher ? 0.19 : p.chain === 1 ? -0.07 : 0.09) + gait * (0.035 + 0.026 * Math.cos(stride)),
       1 + gait * Math.cos(2 * stride) * 0.027 + tuck * 0.22 + coil * 0.07 + reach * 0.035,
       bob + tuck * 5,
       p.inv > 0 && p.pose === "hurt" ? 0.75 : 1,

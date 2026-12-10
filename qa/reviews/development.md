@@ -10,3 +10,7 @@ The old up-evade drifted right and then shot left when A was pressed. Locking it
 ### 03 · Windup, contact, recovery
 
 The baseline punch removed 17 health on frame one before the eye had a chance to see the attack. A three-frame jab answers immediately with a windup; damage arrives on frame three. Contact and retraction now share the simulation timeline. Kept three frames over a slower six-frame jab. Next: distinguish chained hits.
+
+### 04 · Confirming a combination
+
+Holding J previously delivered the finisher automatically. In the 150-health fixture, three taps now dealt 15, 20 and 34; sustained input produced 15 per jab. The root and strike angle identify the hook. Preserved autorepeat for basic jabs. Next: the receiver still looks upright and unaffected.

@@ -135,7 +135,7 @@ class Belt {
   queueAction(action) {
     this.buffered = { action, until: this.time + 0.16 };
   }
-  attack(a) {
+  attack(a, deliberate = true) {
     const p = this.p;
     if (p.cd > 0 || this.finished || this.carry) return;
     if (a === "repair") {
@@ -205,10 +205,12 @@ class Belt {
     }
     const kick = a === "kick",
       club = p.club > 0 && !kick;
-    p.chain = !kick && p.chainTime > 0 ? (p.chain + 1) % 3 : 0;
+    // Held input remains a convenient jab. A fresh press confirms a combination.
+    p.chain = !kick && deliberate && p.lastLanded && p.chainTime > 0 ? (p.chain + 1) % 3 : 0;
+    p.lastLanded = false;
     p.chainTime = 0.65;
     const finisher = !kick && p.chain === 2,
-      damage = club ? 32 : kick ? 25 : finisher ? 29 : 17;
+      damage = club ? 32 : kick ? 25 : finisher ? 34 : p.chain === 1 ? 20 : 15;
     const reach = club ? 161 : kick ? 143 : 123;
     p.cd = kick ? 0.45 : finisher ? 0.37 : 0.25;
     this.pose(kick ? "kick" : "punch", p.cd * 0.86);
@@ -235,6 +237,7 @@ class Belt {
         hit = true;
       }
     s.landed = hit;
+    p.lastLanded = hit && !kick;
     if (hit) {
       this.hitstop = 0.045;
       this.shake = kick ? 7 : 4;
@@ -556,7 +559,7 @@ class Belt {
     if (p.cd <= 0) {
       const action =
         this.buffered?.action || FO.actions.find((name) => keys.has(name));
-      if (action) this.attack(action);
+      if (action) this.attack(action, Boolean(this.buffered));
       this.buffered = null;
     }
     if (p.strike) {
